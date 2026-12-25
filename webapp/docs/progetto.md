@@ -65,7 +65,7 @@ cambiamento nella scena.
 
 - «Avanti» è sempre attivo. Una pressione = una battuta, sempre: se un'animazione è in corso si completa e si va avanti.
 - Il testo non cambia mai da solo. L'animazione parte, si ferma e lascia una traccia; «Rivedi» la ripete.
-- Una cosa accesa per volta: il resto della scena scende al 38% di luce (mai sotto il 30%).
+- Una cosa accesa per volta: il resto della scena scende al 55% del suo colore (mai sotto il 45%), così si riconosce ancora dove si è.
 - Le etichette sono in HTML, a corpo fisso, al massimo 4, con le lettere a, b, c richiamate nel testo.
 - Le domande sono **previsioni** (prima del momento chiave) e **verifiche** (su un caso nuovo): tre opzioni, ognuna con la sua spiegazione. Niente punti,
   niente serie, niente tempo. Non bloccano mai «Avanti».

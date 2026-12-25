@@ -25,13 +25,19 @@ Un solo tema scuro per l'app e per le scene; la «carta» chiara serve solo a **
 | `--text-1` | 0.940 0.014 82 | 0.225 0.018 45 | titoli e testo di studio |
 | `--text-2` | 0.835 0.018 75 | 0.375 0.020 45 | testo secondario |
 | `--text-3` | 0.765 0.022 70 | 0.465 0.020 45 | note e unità, mai sotto 14 px |
-| `--accent` | 0.79 0.115 *h* | 0.45 0.115 *h* | l'argomento: comando principale, fili, lettere |
+| `--accent` | 0.79 0.115 *h* | 0.45 0.092 *h* | l'argomento: comando principale, fili, lettere |
 | `--on-accent` | 0.140 0.010 48 | bianco | testo sull'accento |
 | `--accent-wash` | accento al 16% su `--surface-1` | 11% | selezione |
-| `--good` `--warn` `--bad` | 0.80 0.13 150 · 0.84 0.13 85 · 0.75 0.14 25 | 0.46 0.11 150 · 0.50 0.105 78 · 0.48 0.16 25 | solo stati |
+| `--good` `--warn` `--bad` | 0.86 0.17 150 · 0.88 0.16 92 · 0.71 0.17 26 | 0.50 0.14 148 · 0.50 0.104 72 · 0.40 0.155 28 | solo stati, sempre con un'icona o una parola |
 
-Tinta *h* di ogni argomento: `transformer` 22 · `lab` 78 · `rag` 165 · `diffusion` 345 · `audio` 305 · `modern-llm` 240 · `future` 105 · `inference` 200.
+Tinta *h* di ogni argomento: `transformer` 22 · `lab` 90 · `rag` 286 · `diffusion` 333 · `audio` 310 · `modern-llm` 357 · `future` 121 · `inference` 152.
 L'accento si sceglie con `[data-tab]` su `<html>`: cambia argomento, cambia la luce.
+
+**Un accento non somiglia mai a un dato.** L'accento sta sempre sullo schermo insieme ai pesi e alle attention, mentre due accenti insieme non si vedono quasi mai (solo nella Mappa,
+dove ognuno ha il nome accanto). Un filo azzurro sopra i pesi si leggerebbe «negativo», una lettera verde acqua «attention alta». Perciò conta prima di tutto la distanza dai colori dei
+dati, e per questo gli argomenti stanno in famiglie: rossi per i modelli di linguaggio, ocra per la bilancia del Laboratorio, viola e rosa per ricerca, immagini e audio, verdi per i due
+argomenti nuovi. Vale lo stesso per gli stati: un po' più chiari o più scuri di ogni accento, e diversi tra loro anche per chi non vede il rosso e il verde. Lo controlla
+`tests/accents.test.mjs`.
 
 Le vecchie famiglie `--neutral-*` e `--night-*` (superfici e testi scritti prima di questo sistema) hanno preso la tinta calda **con la stessa luminosità**, quindi gli stessi contrasti.
 Codice nuovo: solo i token di questa tabella.
@@ -45,6 +51,9 @@ Codice nuovo: solo i token di questa tabella.
 | Categorie e serie | `--series-1…8`, in ordine fisso | mai più di 8, mai un significato nuovo per un colore già usato nella stessa vista |
 | Percorso di cui si parla | l'accento dell'argomento | uno per volta |
 | Oggetti fisici | `materials` di `theme.js` | scheda, rame, oro, silicio… |
+
+**Nel codice** la struttura la dà il peso del carattere, i commenti sono grigi e il colore resta per la riga di cui si parla: un tema con l'azzurro sui numeri e l'arancio sui nomi
+userebbe i colori dei pesi per dire altro.
 
 Legenda e scena leggono la stessa tabella. Il colore non è mai l'unico segnale: c'è sempre una forma, una lettera o un numero. Per `THREE` i colori stanno in `js/core/theme.js` come `"#rrggbb"`;
 un test controlla che coincidano con `css/tokens.css`.
@@ -113,7 +122,14 @@ un'ombra di contatto già pronta (il teatro completo costa circa 6 volte tanto).
 
 **Camera**: campo visivo 30-35° nei quadri (meno deformazione), leggermente dall'alto; ogni tappa finisce su una vista ferma in cui i numeri si leggono.
 
-**Tone mapping** solo nelle scene di oggetti fisici e solo `NeutralToneMapping`, che non sposta le tinte; i materiali-dato hanno `toneMapped: false`.
+**Il riflettore** porta il resto della scena al 55% del suo colore *sullo schermo*, mai sotto il 45%: le cose spente si riconoscono ancora (un peso pieno resta a circa 3,8:1). Lo stesso
+38% che in luce lineare andrebbe bene, applicato ai colori dello schermo lascerebbe 2,4:1. Le etichette non si spengono.
+
+**Curva dei toni** solo nelle scene di oggetti fisici e solo quella «a spalla» (`js/core/quadro/tone.js`): fino a 0,8 il colore del tema arriva intatto, sopra si comprime senza cambiare
+tinta. `NeutralToneMapping` toglie il 4% di luce che una stanza bianca riflette su un oggetto lucido: al buio il silicio `#1a2029` diventava `#020f1d` e le schede verde acido. I materiali
+dei dati hanno `toneMapped: false`.
+
+**Luce sui metalli**: la variante `hardware` del palco usa `stage.workLight`, meno gialla; con la luce del teatro l'alluminio sembrerebbe ottone.
 
 ## 7. Prima di dire «fatto»
 

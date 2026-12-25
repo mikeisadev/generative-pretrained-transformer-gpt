@@ -68,8 +68,8 @@ ui.freeRect();                             // { left, top, width, height } in px
 // scena alternativa disegnata al posto di quella del tab (la usano i quadri)
 host.show(scene);  host.show(null);  host.activeScene;  host.overridden;    // con una scena alternativa host.pick() → []
 
-// riflettore: tutto scende a `level` di luce tranne gli oggetti dati. null = luce piena
-host.spotlight([object3D, …], { level: 0.38, duration: 0.35 });
+// riflettore: tutto scende a `level` del suo colore sullo schermo tranne gli oggetti dati. null = luce piena
+host.spotlight([object3D, …], { level: 0.55, duration: 0.35 });
 
 // disegno solo quando serve (i tab non migrati restano «sempre»)
 host.renderMode = "always" | "demand";   host.invalidate();   const release = host.keepAlive("motivo");
@@ -300,7 +300,7 @@ Prima di usarli nella lezione vanno guardati, perché saltando dritti al passo l
 
 1. La scheda della lezione vive in `#lesson-root`, fratello di `#app`: **mai** dentro `.tab` (con una rappresentazione aperta `reps.css` nasconde tutto ciò che c'è lì).
 2. Con una rappresentazione aperta i voli si scartano: prima `reps.show("main")` e `director.noteUserIntent()`, poi il volo. L'indirizzo si aggiorna **prima** di chiedere il volo.
-3. Niente tone mapping sulle scene con dati: ACES cambia l'83-95% dei pixel e la legenda non corrisponde più. Ambiente, ombre e bloom solo nelle scene di oggetti fisici.
+3. Niente tone mapping sulle scene con dati: ACES cambia l'83-95% dei pixel e la legenda non corrisponde più. Nelle scene di oggetti fisici solo la curva «a spalla» (`js/core/quadro/tone.js`); ambiente e ombre calcolate solo lì, bloom mai.
 4. Colori solo da `theme.js` e `tokens.css`; `.set("#…")`, mai `.setHex("#…")`.
 5. Testo non nostro (file caricati, input dello studente) solo con `textContent`. Mai `innerHTML`.
 6. Un `THREE.Color`, `Vector3` o array creato a ogni frame è un difetto.
