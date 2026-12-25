@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Ho finito il tab inferenza, prova a usarlo tu e dimmi se si capisce",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Com'è venuta la modalità Lezione sul telefono?",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "fai un giro completo come se non avessi mai visto il sito",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Controlla che lo zoom server → silicio non faccia perdere chi guarda",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Prima di chiudere il lavoro verifica che funzioni tutto nel browser",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Un amico dice che non ha capito da dove cominciare, controlla",
+    "should_trigger": true,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Misura quante chiamate di disegno fa la scena del server",
+    "should_trigger": false,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Riscrivi l'introduzione del tab inferenza",
+    "should_trigger": false,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Lancia la suite dei test",
+    "should_trigger": false,
+    "expected_skill": null
+  },
+  {
+    "query": "Controlla che i numeri del tab hardware siano giusti",
+    "should_trigger": false,
+    "expected_skill": "fatti-e-fonti"
+  }
+]

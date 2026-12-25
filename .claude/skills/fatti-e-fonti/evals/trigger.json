@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Aggiungi la scheda della GPU B300 con memoria, banda e consumo",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Nel tab inferenza c'è scritto che la DDR5 fa 614 GB/s per CPU, è giusto?",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Che cosa sappiamo davvero dell'architettura di Jev? mettilo nel tab",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "due articoli dicono cose diverse sui parametri attivi di DeepSeek, quale mettiamo?",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Calcola quanta energia costa generare mille token e mostralo",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Scrivi il pannello Fonti del tab nuovo",
+    "should_trigger": true,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Mostra i pesi veri della head 2 dopo 500 passi di training",
+    "should_trigger": false,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "Riscrivi in modo più semplice la frase sulla banda della memoria",
+    "should_trigger": false,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Quanti fotogrammi al secondo fa la scena del server?",
+    "should_trigger": false,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Qual è la capitale della Francia?",
+    "should_trigger": false,
+    "expected_skill": null
+  }
+]

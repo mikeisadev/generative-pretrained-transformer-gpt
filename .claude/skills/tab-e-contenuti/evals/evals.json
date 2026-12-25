@@ -1,0 +1,29 @@
+{
+  "skill_name": "tab-e-contenuti",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Nel tab Audio unisci i pannelli 'Azioni' e 'Viste' in un unico pannello 'Esplora' senza perdere contenuti e senza rompere i link diretti.",
+      "expected_output": "Un solo pannello con tutto dentro; i vecchi link aprono il posto giusto; inventario verde.",
+      "files": [],
+      "expectations": [
+        "Ha lanciato contentInventory.mjs --verifica prima di modificare e di nuovo alla fine",
+        "L'inventario finale non segnala perdite, oppure ogni perdita è in EXCEPTIONS con un motivo",
+        "Gli id di azioni e viste non sono cambiati o il vecchio id apre ancora qualcosa",
+        "Non ha usato --forza"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Crea lo scheletro di un tab 'memoria' con due passi di testo segnaposto, collegato a ricerca, link diretti e test.",
+      "expected_output": "Il tab si apre dal menu, da link diretto e dalla ricerca; la suite passa.",
+      "files": [],
+      "expectations": [
+        "Esistono content.js, search.js, index.js, il foglio di stile con il suo link e la voce in TABS",
+        "search.js non importa three.js nemmeno indirettamente",
+        "Il tab è in ALL_TABS di screenshot.mjs e in HANDLES dell'inventario nel browser",
+        "La suite node --test passa"
+      ]
+    }
+  ]
+}

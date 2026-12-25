@@ -1,0 +1,27 @@
+{
+  "skill_name": "mini-modello-nel-browser",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Aggiungi un mini-modello con 4 esperti e top-2 addestrato sul dataset del corso, esportalo e provane la parità in JavaScript.",
+      "expected_output": "Modulo Python leggibile, pesi versionati, modulo JS puro, test di parità verde, confronto onesto con il denso.",
+      "files": [],
+      "expectations": [
+        "Il training ha un seme fisso e un solo comando lo rifà",
+        "La prova di parità confronta anche le attivazioni intermedie",
+        "Il termine di paragone ha lo stesso numero di parametri attivi o totali, dichiarato",
+        "Se il MoE non è migliore il testo lo dice"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "La parità del motore fallisce di 2e-3 dal secondo blocco in poi: trova la causa.",
+      "expected_output": "Causa individuata confrontando in ordine di calcolo.",
+      "files": [],
+      "expectations": [
+        "Ha confrontato le attivazioni in ordine e indicato la prima che diverge",
+        "Non ha allargato la tolleranza per far passare il test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Il tab LLM moderni va a scatti quando giro la camera",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Si può usare la web app solo con la tastiera?",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Vorrei mettere 300 mila transistor nella scena, regge?",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "dopo un po' che cambio tab il browser rallenta",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Verifica l'accessibilità WCAG della modalità Lezione",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Quanto pesa aprire il sito la prima volta?",
+    "should_trigger": true,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Il testo della scheda è troppo piccolo, ingrandiscilo",
+    "should_trigger": false,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Prova la lezione e dimmi se è noiosa",
+    "should_trigger": false,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Aggiungi le ombre morbide alla scheda madre",
+    "should_trigger": false,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Quanto è veloce una H100?",
+    "should_trigger": false,
+    "expected_skill": "fatti-e-fonti"
+  }
+]

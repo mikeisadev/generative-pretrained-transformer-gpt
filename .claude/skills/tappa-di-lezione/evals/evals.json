@@ -1,0 +1,28 @@
+{
+  "skill_name": "tappa-di-lezione",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Trasforma il passo head.mask del Transformer in una tappa di lezione completa (dati, non codice della scena).",
+      "expected_output": "Una tappa con previsione, 3-5 battute, analogia con il limite, verifica con tre spiegazioni, approfondimenti.",
+      "files": [],
+      "expectations": [
+        "Ogni battuta descrive un solo cambiamento visibile",
+        "La verifica ha tre opzioni e una spiegazione per ognuna, e usa un caso non presente nel testo",
+        "L'analogia ha sia 'holds' sia 'breaks', e il limite è vero",
+        "Il passo originale è intatto, in 'covers' e in 'deep'"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Le didascalie dell'azione 'Ricerca' del RAG sono troppo fitte: riscrivile perché si leggano mentre la scena si muove.",
+      "expected_output": "Didascalie brevi, una cosa per frase, coerenti con ciò che si vede.",
+      "files": [],
+      "expectations": [
+        "Nessuna didascalia nomina qualcosa che non è inquadrato in quel passo",
+        "I numeri restano quelli calcolati, non scritti a mano",
+        "Le frasi tolte sono finite altrove o dichiarate in EXCEPTIONS"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skill_name": "fatti-e-fonti",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prepara i fatti sulla memoria di una H200 (capacità, banda, numero di pile, larghezza del bus) nel formato comune.",
+      "expected_output": "Fatti con fonte, certezza, data, unità; discrepanze annotate.",
+      "files": [],
+      "expectations": [
+        "Ogni fatto non calcolato ha almeno una fonte con indirizzo",
+        "La certezza è alta solo con lettura diretta o due fonti concordi",
+        "Il conto larghezza × velocità = banda è presente e torna entro pochi punti percentuali",
+        "Le pagine non apribili sono elencate per il riscontro finale"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Verifica i numeri del testo del passo inf.kv e correggi ciò che non è sostenuto.",
+      "expected_output": "Elenco delle affermazioni con esito, correzioni agganciate a una fonte.",
+      "files": [],
+      "expectations": [
+        "Ha scomposto il testo in affermazioni verificabili",
+        "Ogni affermazione ha uno dei quattro esiti",
+        "Nessun numero nuovo compare senza fonte"
+      ]
+    }
+  ]
+}

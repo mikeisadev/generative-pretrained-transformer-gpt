@@ -32,7 +32,8 @@ L'app contiene tantissimo (141 passi, 52 azioni animate, 146 viste, 119 framment
 
 Attorno ci sono due aiuti:
 
-- **Mappa**: la pagina d'ingresso. Otto argomenti, i capitoli, quanto durano, dove sei arrivato, «Comincia» o «Riprendi».
+- **Mappa**: la pagina d'ingresso. A sinistra l'elenco degli otto argomenti (percorso principale numerato, tre rami), quanto durano, dove sei arrivato, «Comincia» o «Riprendi». Attorno, il teatro anatomico in 3D: sulle gradinate otto
+  **reperti**, uno per argomento, al buio; la luce va su quello che stai guardando. «Quanto tempo hai?» sceglie un percorso: Tutto, Essenziale, Costruttore di app, Creativo, Una sera.
 - **Leggi**: la stessa lezione come testo, generata dagli stessi dati. Serve a chi non può vedere la scena, a chi vuole ripassare in fretta, a chi stampa.
 
 **Niente va perso.** Tutto ciò che c'è oggi resta raggiungibile in Esplora e in «Approfondisci». Lo garantisce il test
@@ -59,7 +60,7 @@ sono rami che si possono aprire quando si vuole.
 
 ### 4.1 Come è fatta
 
-`argomento → capitoli → tappe → battute`. Una **tappa** ha una sola idea e dura 1,5-3 minuti; una **battuta** è una frase di 15-40 parole con un solo
+`argomento → capitoli → tappe → battute`. Una **tappa** ha una sola idea e dura 1,5-3 minuti; una **battuta** è una frase di 12-45 parole (ideale 28) con un solo
 cambiamento nella scena.
 
 - «Avanti» è sempre attivo. Una pressione = una battuta, sempre: se un'animazione è in corso si completa e si va avanti.
@@ -146,9 +147,12 @@ Ogni agente modifica **solo** i file della propria riga. Chi ha bisogno di un ca
 | B1 Palcoscenico | `js/core/{sceneHost,director,layout,navigation,navMath,viewport,quality}.js`, `js/core/stage/`, `css/callouts.css`, `tests/{stage,navigation,viewport,quality}*` |
 | B2 Quadri | `js/core/quadro/`, `css/quadro.css`, `docs/kit-dei-quadri.md`, `tests/quadro*`, il quadro campione `js/tabs/transformer/quadri/query-key-value.js` |
 | C Lezioni, dati e motore | `js/core/mode.js`, `js/core/lesson/*.js`, `js/core/search.js`, `js/core/ui/player.js`, `js/shared/thread.js`, `tests/lesson*` |
-| D Guscio e Mappa | `index.html`, `js/app.js`, `js/core/shell/`, `js/core/ui/{palette,share}.js`, `css/{shell,map,palette}.css`, `tests/shell*` |
-| E Scheda della lezione | `js/core/lesson/ui/`, `css/{lesson,read}.css` |
-| F Esplora | `js/core/ui/{sidebar,menu,codePanel,charts,navPad,repSwitch}.js`, `js/core/{lod,representations}.js`, i loro fogli di stile |
+| D1 Guscio | `index.html`, `js/app.js`, `js/core/shell/` (tranne `map/` e `paths.js`), `js/core/ui/{palette,share}.js`, `css/{shell,palette}.css`, `tests/shell*` |
+| D2 Mappa | `js/core/shell/map/`, `js/core/shell/paths.js`, `css/map.css`, `tests/{map,paths}*` |
+| E1 Scheda della lezione | `js/core/lesson/ui/` (tranne i file di E2), `css/lesson.css`, `tests/lesson-ui*` |
+| E2 Approfondisci, Leggi, voce | `js/core/lesson/ui/{deep,more,reader,narration,keysHelp}.js`, `css/{deep,read}.css`, `tests/{deep,reader,narration}*` |
+| F1 Indice e colonna destra | `js/core/layout.js`, `js/core/ui/{sidebar,menu,dock,codePanel,charts}.js`, `css/{sidebar,dock,code,charts}.css` |
+| F2 Barra in basso, player, Esperimenti | `js/core/ui/{toolbar,repSwitch,navPad,player}.js`, `js/core/{lod,representations}.js`, `js/core/quadro/{explore,tab}.js`, `css/{toolbar,nav,player,reps}.css` |
 | Un argomento | `js/tabs/<id>/`, `css/tabs/<id>*.css`, `tests/<id>*.test.mjs`, `data/<id>/` |
 
 Ordine: A, B1, B2, C insieme → D, E, F insieme (e intanto i quadri dei tab nuovi, provati nella pagina `tests/quadro-demo.html`) → una prova completa su due capitoli del
@@ -161,3 +165,4 @@ Transformer, con revisione → tutti gli argomenti → verifica finale.
 3. Le soglie del §7 sono misurate, non dichiarate.
 4. Ogni numero nuovo ha una fonte o un conto; ciò che non è pubblico è detto.
 5. Tutto si usa anche da tastiera, da telefono e con «riduci movimento».
+6. Chi cambia un contratto, un percorso o il titolo di una sezione aggiorna nello stesso lavoro la skill che li cita (`.claude/skills/`, controllate da `tests/test_skills.py`).

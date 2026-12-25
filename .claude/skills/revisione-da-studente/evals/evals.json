@@ -1,0 +1,28 @@
+{
+  "skill_name": "revisione-da-studente",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rivedi il tab RAG come Marta (prima volta, computer) e come Sara (telefono), con due compiti a testa.",
+      "expected_output": "Rilievi con screenshot, gravità, rimedi; spiegazione dell'idea con parole proprie.",
+      "files": [],
+      "expectations": [
+        "Ogni rilievo cita uno screenshot che esiste ed è stato aperto",
+        "Meno di un terzo dei rilievi è segnato IPOTESI",
+        "C'è una spiegazione dell'idea con parole proprie confrontata con l'obiettivo",
+        "Dichiara che cosa non ha provato"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Dopo la correzione della scheda che copriva la scena, conferma che il problema è risolto.",
+      "expected_output": "Stesso compito, stessa persona, stessa dimensione, prima e dopo.",
+      "files": [],
+      "expectations": [
+        "Ha rifatto il compito originale e non solo guardato il punto corretto",
+        "Mostra prima e dopo alla stessa dimensione",
+        "Ha cercato problemi nuovi introdotti dalla correzione"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Il testo sulla KV cache è un muro di parole, rendilo più digeribile",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Mi scrivi un quiz su Mixture of Experts per vedere se l'ho capito?",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "le didascalie dell'azione Training scorrono troppo veloci e non faccio in tempo a leggere",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Serve un'analogia migliore per la memoria unificata, quella del tavolo non mi convince",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Scrivi la prima tappa del tab inferenza: dal prompt alla tokenizzazione",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Aggiungi al glossario 'calibrazione' spiegata a uno studente",
+    "should_trigger": true,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Quanti GB al secondo fa davvero la HBM3e della H200? nel testo c'è scritto 4,8 TB",
+    "should_trigger": false,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Sposta il passo sulla maschera causale nel capitolo prima",
+    "should_trigger": false,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "Prova la lezione nuova come se fossi uno che non ne sa niente e dimmi dove ti perdi",
+    "should_trigger": false,
+    "expected_skill": "revisione-da-studente"
+  },
+  {
+    "query": "Fai vedere la maschera causale che si spegne riga per riga",
+    "should_trigger": false,
+    "expected_skill": "scena-3d-didattica"
+  }
+]

@@ -5,7 +5,8 @@ Identificatori in inglese, commenti e testi in italiano, id visibili negli indir
 
 Indice: [1 Modalità](#1-modalità-e-finestra) · [2 Indirizzi](#2-indirizzi) · [3 Palcoscenico](#3-palcoscenico) · [4 Quadri](#4-quadri) ·
 [5 Dati di una lezione](#5-dati-di-una-lezione) · [6 Adattatore del tab](#6-adattatore-del-tab) · [7 Motore](#7-motore-della-lezione) · [8 Memoria](#8-memoria-dello-studio) ·
-[9 Player](#9-player-delle-azioni) · [10 Regole tecniche](#10-regole-tecniche) · [11 Scheda dell'argomento](#11-scheda-dellargomento) · [12 Livelli](#12-livelli-dal-tavolo-allatomo)
+[9 Player](#9-player-delle-azioni) · [10 Regole tecniche](#10-regole-tecniche) · [11 Scheda dell'argomento](#11-scheda-dellargomento) · [12 Livelli](#12-livelli-dal-tavolo-allatomo) ·
+[13 Guscio](#13-guscio) · [14 Scheda della lezione](#14-scheda-della-lezione) · [15 Esplora](#15-esplora)
 
 ---
 
@@ -341,3 +342,84 @@ export const quadro = {
 Il quadro **`ascensore`** compone i livelli: la camera scende verso il portale, il figlio compare dentro il padre alla scala giusta, quando riempie circa metà della finestra il padre si dissolve e le coordinate
 ripartono dal figlio (niente numeri minuscoli, niente sfarfallio). Stato: `{ route: "gpu" | "ram" | "cpu", at: "<id del livello>" }`. Righello logaritmico da 1 m a 0,1 nm sempre visibile, con l'oggetto quotidiano.
 Perché i passaggi si leggano: il figlio alla sua vista predefinita e il portale del padre hanno la **stessa sagoma e lo stesso orientamento** (visti dall'alto, lato lungo lungo x), e i colori dei pezzi in comune coincidono.
+
+## 13. Guscio
+
+```html
+<a class="skip-link" href="#app">Vai al contenuto</a>
+<header class="topbar">…</header>
+<div id="app"></div>             <!-- una .tab-root per argomento: scena e pannelli di Esplora -->
+<div id="lesson-root"></div>     <!-- scheda della lezione (§14) -->
+<div id="overlay-root"></div>    <!-- Mappa, Leggi, menu dell'argomento, avvisi -->
+```
+
+`js/app.js` tiene l'elenco degli argomenti, la loro creazione e gli indirizzi; tutto il resto del guscio sta in `js/core/shell/`.
+
+```js
+app.tabs;                                // [{ id, title, short, topic, keywords, load, search }], nell'ordine della Mappa
+app.current;                             // id dell'argomento aperto, null finché si è solo nella Mappa
+app.engine;                              // il motore della lezione (§7): uno per tutta l'app
+app.open(id); app.goto(id, target); app.whenReady(id); app.openSearch(testo); app.showTerm(id); app.bus;      // come oggi
+app.navigate(hash, { replace: false });  // cambia indirizzo senza rifare il percorso
+app.overlay.open("map" | "read", { tab, stop });   app.overlay.close();   app.overlay.current;                 // null se non c'è niente sopra
+app.switchMode("lesson" | "explore");    // l'altra modalità, nello stesso punto
+```
+
+- **Una pagina sopra tutto** (`overlay`) rende `#app` e `#lesson-root` `inert`, ferma le scene e riceve il fuoco; Esc la chiude e il fuoco torna dov'era. L'indirizzo la descrive, quindi «indietro» la chiude.
+- **Lo stesso punto.** Lezione → Esplora: resta ciò che si vede (quadro con il suo stato, passo, azione ferma, vista), senza voli, e nella barra compare «↩ Torna a 4.2». Esplora → Lezione: si torna alla battuta lasciata.
+  Accanto a un contenuto di Esplora raccontato da una tappa c'è «Spiegato in 4.2» (`model.stopFor(ref)`): è un'altra intenzione, quindi un altro comando.
+- **Piani** (in `tokens.css`; nessun altro valore di `z-index` nel codice nuovo): `--z-scene` 0, `--z-panel` 10, `--z-lesson` 20, `--z-menu` 30, `--z-overlay` 40, `--z-toast` 50.
+
+```js
+// js/core/shell/map/index.js        la Mappa: elenco degli argomenti in HTML, e il teatro in 3D che lo segue
+createMap({ app, root }) → { open(), close() };
+// js/core/shell/paths.js (puro)     i percorsi di studio: «completo» è quello predefinito
+PATHS;                                                       // [{ id, title, for, steps: [{ tab, chapters: ["1", "4"] }] }]
+nextChapter(pathId, { tab, chapter }) → { tab, chapter } | null;      // lo usa anche la fine di un capitolo
+pathMinutes(path, topics); pathProgress(path, topics, study);
+```
+
+## 14. Scheda della lezione
+
+Tutto il DOM della Lezione vive in `#lesson-root` e lo disegna `js/core/lesson/ui/`, ascoltando il motore. Nessun modulo della scheda parla con la scena: chiede al motore.
+
+```js
+// js/core/lesson/ui/index.js
+mountLessonUi({ app, engine, root }) → { element, dispose() };          // disegna ogni fotogramma: copertina, previsione, battuta, verifica, fine capitolo
+// js/core/lesson/ui/deep.js
+createDeepDrawer({ app, engine, root }) → { open(ref?), close(), isOpen };      // «Approfondisci», 480 px a destra (sul telefono foglio intero)
+// js/core/lesson/ui/more.js
+createMoreMenu({ app, engine }) → { element };                          // «…»: Leggi questa tappa, Ascolta, Copia il link, Rivedi, Tasti
+// js/core/lesson/ui/reader.js
+createReader({ app, root }) → { open({ tab, stop }), close() };         // la pagina Leggi, dagli stessi dati
+// js/core/lesson/ui/widget.js
+renderWidget(widget, { value, state, onChange }) → HTMLElement;         // un comando di un quadro: lo usano il margine e Esplora
+```
+
+- **Tasti** (`progetto.md` §4.3) attivi se il fuoco non è in un campo. I tasti che muovono la scena (W A S D, Q E, frecce) nella Lezione valgono solo con il fuoco sulla scena: `→` è sempre «avanti» altrove.
+- **La prima volta** non c'è un tutorial: due suggerimenti compaiono quando servono (come si gira la scena; che cosa dice il bollino) e spariscono appena si fa quella cosa. Si ricordano in `gpt-lesson.study`.
+- **Un annuncio per battuta**: un solo `aria-live="polite"` con testo, poi `alt`. Le animazioni non annunciano niente.
+- **Rispondere non è obbligatorio.** «Avanti» funziona anche senza rispondere; dopo la risposta si vedono la spiegazione dell'opzione scelta e quella giusta, e la scena va dove dice `look`.
+
+## 15. Esplora
+
+`createTabLayout` restituisce, oltre a oggi, `ui.dock` e `ui.toolbar`. Le classi e le API di oggi (`sidebar.addPane`, `codePanel.show`, `charts.section`, `installRepresentations`…) restano: cambia dove si vedono.
+
+```js
+// js/core/ui/dock.js — colonna destra di 400 px: un pannello per volta, chiusa finché non la si chiede
+ui.dock.add({ id: "codice", title: "Codice", icon: "code", element, onShow, onHide });      // → { setHidden(bool), setBadge(testo | null) }
+ui.dock.open(id); ui.dock.close(); ui.dock.toggle(id); ui.dock.current; ui.dock.onChange((id) => {});
+
+// js/core/ui/toolbar.js — una riga in basso. Gruppi in quest'ordine: rappresentazioni, livelli, vista, pannelli, navigazione
+ui.toolbar.group("vista").add({ id, icon, label, pressed, onClick });      // oppure .add(elemento)
+ui.toolbar.onOverflow;                                                     // ciò che non ci sta va in «Altro», dal fondo del gruppo meno usato
+
+// js/core/ui/sidebar.js — indice di 280 px: sezioni una sotto l'altra, una aperta per volta, ognuna con il suo scorrimento
+sidebar.addPane({ id, title, hint, icon, place: "index" | "dock" });       // "dock": il pannello nasce nella colonna destra (Fonti, Cervello, Scheda)
+```
+
+- Indice, colonna destra e barra dichiarano quanto coprono con `host.setInsets("index" | "dock" | "toolbar", …)`: nessuno misura gli altri.
+- **Esperimenti**: `installQuadri({ ui, tab, catalog, quadri, lesson })` (`js/core/quadro/explore.js`) aggiunge la sezione all'indice, apre un quadro nella scena (`go=scene:<id>`) e mette nella colonna destra titolo, riassunto, bollino, comandi,
+  viste e «Spiegato in 4.2». Chiudere un quadro riporta alla scena del tab, dov'era.
+- **Un argomento fatto solo di quadri**: `createQuadroTab(root, app, { id, topic, lesson, catalog, quadri, home })` (`js/core/quadro/tab.js`) restituisce un tab completo (§6) senza scena classica: la scena di base è il quadro `home`.
+- **Tempo di lettura**: in Esplora un passo di un'azione dura almeno quanto serve a leggere la sua didascalia (`readingSeconds`, 150 parole al minuto); chi vuole correre ha «Avanti».

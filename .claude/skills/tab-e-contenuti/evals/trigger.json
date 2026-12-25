@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Aggiungi un nuovo tab alla web app che parla delle architetture del futuro, con Jev in evidenza",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "La sidebar del RAG ha troppe schede: accorpa Viste e Azioni in un pannello solo",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "riordina il tab Audio, è un caos, però non voglio perdere niente",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "Rinomina il passo hnsw.why in 'Perché serve un indice' e spostalo prima della costruzione",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "Dopo le modifiche di ieri il link #modern-llm/go=step:inf.kv non apre più niente, sistemalo",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "Porta i passi del Transformer nella modalità Lezione",
+    "should_trigger": true,
+    "expected_skill": "tab-e-contenuti"
+  },
+  {
+    "query": "Riscrivi il passo sulla softmax, è troppo difficile per chi inizia",
+    "should_trigger": false,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Nel tab RAG il grafo HNSW si vede male da vicino, le etichette si sovrappongono",
+    "should_trigger": false,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Il pulsante Grafici copre il selettore dello zoom a 1100 px",
+    "should_trigger": false,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Correggi il refuso 'attenzzione' nel README",
+    "should_trigger": false,
+    "expected_skill": null
+  }
+]

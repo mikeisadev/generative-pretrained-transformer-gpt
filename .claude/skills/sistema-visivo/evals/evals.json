@@ -1,0 +1,28 @@
+{
+  "skill_name": "sistema-visivo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Crea il componente 'selettore della modalità' (Lezione, Esplora) per la barra in alto.",
+      "expected_output": "Componente nel nucleo, accessibile, con tutti gli stati e solo token.",
+      "files": [],
+      "expectations": [
+        "Nessun colore o corpo di testo scritto fuori dai token",
+        "Si usa da tastiera e ha un nome accessibile",
+        "Esiste una pagina di prova con tutti gli stati",
+        "Ha controllato 1600×900, 1100×800 e 390×844 con screenshot aperti"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Il pannello dei grafici e la scheda della lezione si sovrappongono a 1280×800: risolvi.",
+      "expected_output": "Una regola di posizione, non uno spostamento a mano.",
+      "files": [],
+      "expectations": [
+        "Ha letto la tabella 'Chi sta dove' prima di intervenire",
+        "La soluzione vale per tutti i tab",
+        "Nessuna nuova sovrapposizione alle altre dimensioni"
+      ]
+    }
+  ]
+}

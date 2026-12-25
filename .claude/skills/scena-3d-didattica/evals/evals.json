@@ -1,0 +1,29 @@
+{
+  "skill_name": "scena-3d-didattica",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Costruisci il quadro che mostra la KV cache che cresce token dopo token e il confronto con il ricalcolo completo.",
+      "expected_output": "Stato puro con test in Node, animazione avanti e indietro, etichetta di fedeltà, vista finale ferma.",
+      "files": [],
+      "expectations": [
+        "Lo stato sta in un modulo che non importa three.js e ha un test",
+        "set(stato, { animate: false }) chiamato in ordine sparso dà sempre l'immagine giusta",
+        "Ha aperto e descritto almeno tre screenshot (inizio, metà, fine)",
+        "La scheda della scena è compilata"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Crea il passaggio di scala dal die della GPU a uno SM.",
+      "expected_output": "Due piani con unità proprie, cornice annunciatrice, righello.",
+      "files": [],
+      "expectations": [
+        "Ogni piano ha un gruppo con unità sue, non coordinate in metri di tutto il server",
+        "Un oggetto del piano precedente resta visibile all'arrivo",
+        "Con riduci movimento non c'è volo",
+        "Le misure usate hanno una fonte o l'etichetta schematico"
+      ]
+    }
+  ]
+}

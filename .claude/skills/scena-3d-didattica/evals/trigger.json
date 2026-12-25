@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Costruisci la scheda madre con le due CPU, i 24 moduli di RAM e le 8 GPU, e falla smontare pezzo per pezzo",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "voglio uno zoom continuo dalla GPU fino al singolo transistor",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "La scena del MoE è piatta e non si capisce quali esperti si accendono",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Aggiungi un'animazione che mostri come la query incontra le key",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Cliccando su un chunk spostato non succede niente, eppure prima funzionava",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Fai vedere le attivazioni di Jev neurone per neurone",
+    "should_trigger": true,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "La scena del cervello va a scatti sul mio portatile",
+    "should_trigger": false,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "La scheda della lezione è troppo larga sul telefono",
+    "should_trigger": false,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Quante Tensor Core ha la H100 e dove sono nel die?",
+    "should_trigger": false,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Fai un grafico a barre della loss per run nel pannello Grafici",
+    "should_trigger": false,
+    "expected_skill": "sistema-visivo"
+  }
+]

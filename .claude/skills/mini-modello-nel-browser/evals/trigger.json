@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Voglio che la scena di Mamba usi un modello vero, non una simulazione",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "Addestra un piccolo MoE sul dataset di Shakespeare e fammi vedere quali esperti si specializzano",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "I numeri della head nel browser non coincidono con quelli di PyTorch",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "Porta nel browser una testa tipizzata come quelle di Jev, piccola ma funzionante",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "possiamo far girare davvero la diffusione di testo nella pagina?",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "Aggiungi un secondo set di pesi in webapp/data",
+    "should_trigger": true,
+    "expected_skill": "mini-modello-nel-browser"
+  },
+  {
+    "query": "Quanti parametri ha Kimi K3.1 Pro e quanti sono attivi?",
+    "should_trigger": false,
+    "expected_skill": "fatti-e-fonti"
+  },
+  {
+    "query": "Colora i neuroni in base all'attivazione e falli pulsare",
+    "should_trigger": false,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Il motore JS ci mette 80 ms a token e blocca l'animazione",
+    "should_trigger": false,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Spiega a parole come funziona un MoE",
+    "should_trigger": false,
+    "expected_skill": "tappa-di-lezione"
+  }
+]

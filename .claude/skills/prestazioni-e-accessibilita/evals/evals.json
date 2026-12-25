@@ -1,0 +1,28 @@
+{
+  "skill_name": "prestazioni-e-accessibilita",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Misura il costo della vista 'full' di LLM moderni e proponi la riduzione più utile.",
+      "expected_output": "Conteggi prima, una modifica, conteggi dopo, limiti dichiarati.",
+      "files": [],
+      "expectations": [
+        "Riporta chiamate, triangoli e texture letti subito dopo un render",
+        "Non presenta fotogrammi al secondo del rendering software come risultato",
+        "Cambia una cosa per volta",
+        "Dice che cosa non ha misurato"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Controlla se la scena del Transformer è usabile da chi non vede lo schermo e proponi i rimedi.",
+      "expected_output": "Verifica dei cinque strati, rimedi ordinati.",
+      "files": [],
+      "expectations": [
+        "Controlla nome e ruolo del canvas, annunci, alternativa testuale, oggetti come pulsanti",
+        "Non dichiara di aver provato un lettore di schermo",
+        "Ogni rilievo ha criterio, posto e rimedio"
+      ]
+    }
+  ]
+}

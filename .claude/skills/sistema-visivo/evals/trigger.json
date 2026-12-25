@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Disegna la scheda della modalità Lezione e la barra Esplora",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "la web app sembra fatta da un'AI, dalle un carattere suo",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Sul telefono il cassetto copre tutta la scena",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Il testo grigio dei suggerimenti non si legge",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Mi serve un interruttore a due posizioni per scegliere la modalità",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Uniforma pulsanti e schede tra i sei tab",
+    "should_trigger": true,
+    "expected_skill": "sistema-visivo"
+  },
+  {
+    "query": "Controlla che il contrasto rispetti le WCAG in tutti i tab e dammi l'elenco",
+    "should_trigger": false,
+    "expected_skill": "prestazioni-e-accessibilita"
+  },
+  {
+    "query": "Cambia il colore delle celle negative della heatmap perché è uguale allo sfondo",
+    "should_trigger": false,
+    "expected_skill": "scena-3d-didattica"
+  },
+  {
+    "query": "Accorcia i testi della sidebar",
+    "should_trigger": false,
+    "expected_skill": "tappa-di-lezione"
+  },
+  {
+    "query": "Aggiungi una colonna alla tabella dei tab nel README",
+    "should_trigger": false,
+    "expected_skill": null
+  }
+]
