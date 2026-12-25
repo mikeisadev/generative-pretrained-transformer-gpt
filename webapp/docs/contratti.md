@@ -5,7 +5,7 @@ Identificatori in inglese, commenti e testi in italiano, id visibili negli indir
 
 Indice: [1 Modalità](#1-modalità-e-finestra) · [2 Indirizzi](#2-indirizzi) · [3 Palcoscenico](#3-palcoscenico) · [4 Quadri](#4-quadri) ·
 [5 Dati di una lezione](#5-dati-di-una-lezione) · [6 Adattatore del tab](#6-adattatore-del-tab) · [7 Motore](#7-motore-della-lezione) · [8 Memoria](#8-memoria-dello-studio) ·
-[9 Player](#9-player-delle-azioni) · [10 Regole tecniche](#10-regole-tecniche)
+[9 Player](#9-player-delle-azioni) · [10 Regole tecniche](#10-regole-tecniche) · [11 Scheda dell'argomento](#11-scheda-dellargomento) · [12 Livelli](#12-livelli-dal-tavolo-allatomo)
 
 ---
 
@@ -165,11 +165,12 @@ export const lesson = {
   cover: { quadro: "indovina-la-lettera", state: {…}, view: "frase" },      // la scena dietro la copertina
   chapters: [chapter1, chapter2, …],
 };
+// Nel file si scrive solo ciò che non sta già nella scheda dell'argomento (§11):
+//   export const lesson = composeLesson(topic, { cover, chapters: [chapter1, chapter2, …] });
 
 export const chapter4 = {
-  id: "4", title: "L'attention", question: "Come fa un token a sapere che cosa viene prima?",
+  id: "4",                           // titolo, domanda e scala arrivano dalla scheda
   takeaway: "Ogni token cerca, tra quelli prima, ciò che gli serve, e ne porta a casa una media pesata.",
-  scale: "model",                    // text | model | numbers | frontier | machine | silicon
   stops: [ … ],
 };
 
@@ -300,3 +301,43 @@ Prima di usarli nella lezione vanno guardati, perché saltando dritti al passo l
 6. Un `THREE.Color`, `Vector3` o array creato a ogni frame è un difetto.
 7. Alcuni test leggono i sorgenti: `installRepresentations` sta dopo i pannelli e prima di «Fonti»; `goto` comincia da `reps.goto`.
 8. Chi riscrive un testo di oggi lo dichiara in `EXCEPTIONS` di `tests/contentInventory.mjs` con prima, dopo e perché.
+
+## 11. Scheda dell'argomento
+
+`js/tabs/<id>/topic.js`: ciò che la Mappa, il menu e la copertina mostrano **prima** di caricare la lezione. Pochi KB, solo dati, nessun import.
+
+```js
+export const topic = {
+  id: "transformer", title: "Transformer", short: "Transformer",     // short: per la barra, al massimo 11 caratteri
+  path: "main",                          // "main" il percorso principale | "branch" un ramo che si apre quando si vuole
+  question: "…?", promise: "Alla fine saprai …", goals: ["Raccontare …", …], needs: ["…", …],
+  next: "lab",                           // argomento successivo, null alla fine
+  chapters: [{ id: "1", title: "…", question: "…?", minutes: 6, stops: 4, scale: "text" }, …],
+};                                       // scale: text | model | numbers | frontier | machine | silicon
+```
+
+`js/core/lesson/compose.js` unisce scheda e capitoli nella forma del §5. `tests/topics.test.mjs` controlla che tappe e minuti della scheda corrispondano alla lezione vera: chi aggiunge o toglie una
+tappa aggiorna la scheda nello stesso lavoro.
+
+## 12. Livelli: dal tavolo all'atomo
+
+Nell'argomento Inferenza ogni pezzo fisico è un **livello**: un quadro normale (§4) che dichiara quanto è grande davvero e dove, dentro di lui, abita il livello più piccolo.
+
+```js
+export const quadro = {
+  id: "sm", title: "Un'officina: lo Streaming Multiprocessor", truth: "schema",
+  meters: 2.8e-3,                        // misura vera del lato maggiore, che nella scena vale 10 unità
+  everyday: "un granello di sabbia",     // oggetto quotidiano della stessa taglia
+  faithful: "Proporzioni dai documenti di NVIDIA; la disposizione interna è nostra.",     // che cosa è fedele e che cosa no
+  async create(ctx) {
+    return {
+      /* … come ogni quadro … */
+      portals: { "tensor-core": { at: object3D, size: 0.93 } },     // dove abita il figlio e quanto misura il suo lato, in unità di questa scena
+    };
+  },
+};
+```
+
+Il quadro **`ascensore`** compone i livelli: la camera scende verso il portale, il figlio compare dentro il padre alla scala giusta, quando riempie circa metà della finestra il padre si dissolve e le coordinate
+ripartono dal figlio (niente numeri minuscoli, niente sfarfallio). Stato: `{ route: "gpu" | "ram" | "cpu", at: "<id del livello>" }`. Righello logaritmico da 1 m a 0,1 nm sempre visibile, con l'oggetto quotidiano.
+Perché i passaggi si leggano: il figlio alla sua vista predefinita e il portale del padre hanno la **stessa sagoma e lo stesso orientamento** (visti dall'alto, lato lungo lungo x), e i colori dei pezzi in comune coincidono.
