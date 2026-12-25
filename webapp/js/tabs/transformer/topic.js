@@ -19,7 +19,7 @@ export const topic = {
   ],
   next: "lab",
   chapters: [
-    { id: "1", title: "Il gioco della prossima lettera", question: "Come si indovina la lettera che viene dopo?", minutes: 6, stops: 4, scale: "text" },
+    { id: "1", title: "Il gioco della prossima lettera", question: "Come si indovina la lettera che viene dopo?", minutes: 8, stops: 4, scale: "text" },
     { id: "2", title: "Dalle lettere ai numeri", question: "Un computer fa solo conti: come gli do una lettera?", minutes: 7, stops: 5, scale: "model" },
     { id: "3", title: "Perché guardarsi indietro", question: "Basta l'ultima lettera per indovinare la prossima?", minutes: 6, stops: 4, scale: "model" },
     { id: "4", title: "L'attention, una head alla volta", question: "Come sceglie ogni lettera chi ascoltare?", minutes: 10, stops: 6, scale: "model" },

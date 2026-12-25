@@ -536,6 +536,139 @@ export const GLOSSARY = [
     go: step("reas.cot"),
     related: ["rlhf", "tool-calling"],
   },
+  // --- le parole della matematica che servono, spiegate con quello che fanno
+  {
+    id: "vettore",
+    term: "Vettore",
+    aliases: ["vector", "fila di numeri"],
+    definition:
+      "Una fila ordinata di numeri. Nel nostro GPT ogni lettera, mentre attraversa il modello, è un vettore di 64 numeri: cambiano i valori, mai la lunghezza.",
+    analogy: "Come la scheda di un'auto usata: chilometri, anno, prezzo. Ogni posto della fila ha un suo significato, e due schede si confrontano voce per voce.",
+    tab: "transformer",
+    go: step("embedding.token"),
+    related: ["matrice", "tensore", "prodotto-scalare"],
+  },
+  {
+    id: "matrice",
+    term: "Matrice",
+    aliases: ["matrix", "tabella di numeri", "prodotto matriciale", "matmul"],
+    definition:
+      "Una tabella di numeri con righe e colonne. Moltiplicarla per un vettore vuol dire confrontare il vettore con ogni riga e ottenere un risultato per riga.",
+    analogy: "Come una giuria: ogni riga è un giudice con i suoi criteri, legge la stessa scheda e dà il suo voto.",
+    tab: "transformer",
+    go: step("trick.matmul"),
+    related: ["vettore", "prodotto-scalare", "proiezione"],
+  },
+  {
+    id: "tensore",
+    term: "Tensore",
+    aliases: ["tensor", "forma", "shape"],
+    definition:
+      "Un contenitore di numeri con un nome e una forma. Con una dimensione è una fila (vettore), con due è una tabella (matrice), con tre è una pila di tabelle. I pesi di un modello sono salvati così.",
+    analogy: "Come una cassettiera con l'etichetta: il nome dice che cosa contiene, la forma quanti cassetti ha per lato.",
+    tab: "transformer",
+    go: step("weights.all"),
+    related: ["vettore", "matrice", "parametri"],
+  },
+  {
+    id: "prodotto-scalare",
+    term: "Prodotto scalare",
+    aliases: ["dot product", "punteggio di somiglianza"],
+    definition:
+      "Si moltiplicano due vettori posto per posto e si sommano i risultati: esce un numero solo. È alto quando i due vettori hanno valori grandi, e dello stesso segno, negli stessi posti.",
+    analogy: "Come confrontare due liste di gusti voce per voce: ogni voce su cui siete d'accordo alza il punteggio, ogni disaccordo lo abbassa.",
+    tab: "transformer",
+    go: step("head.scores"),
+    related: ["vettore", "qkv", "similarita-coseno"],
+  },
+  {
+    id: "proiezione",
+    term: "Proiezione",
+    aliases: ["projection", "strato lineare", "linear"],
+    definition:
+      "Una moltiplicazione per una matrice che cambia quanti numeri ci sono: da 64 a 16 in una head, da 256 a 64 all'uscita del feed-forward. Riassume o allarga, secondo i pesi appresi.",
+    analogy: "Come passare da un questionario di 64 domande a un giudizio in 16 voci: ogni voce mescola le risposte a modo suo.",
+    tab: "transformer",
+    go: step("mha.proj"),
+    related: ["matrice", "head", "feed-forward"],
+  },
+  {
+    id: "varianza",
+    term: "Varianza",
+    aliases: ["variance", "deviazione standard"],
+    definition:
+      "Dice quanto i numeri sono sparsi attorno alla loro media. Con varianza 1 stanno quasi tutti tra −2 e 2; con varianza 100 arrivano a decine.",
+    analogy: "Come due classi con la stessa media del 7: in una hanno tutti 7, nell'altra ci sono dei 4 e dei 10.",
+    tab: "transformer",
+    go: step("block.layernorm"),
+    related: ["layernorm", "softmax"],
+  },
+  {
+    id: "relu",
+    term: "ReLU",
+    aliases: ["attivazione", "funzione di attivazione", "neurone spento"],
+    definition:
+      "La funzione più semplice che c'è: se il numero è positivo lo lascia com'è, se è negativo lo mette a zero. Senza una funzione così, due strati uno dopo l'altro farebbero lo stesso lavoro di uno solo.",
+    analogy: "Come una valvola di non ritorno: in un verso passa tutto, nell'altro niente.",
+    tab: "transformer",
+    go: step("ffwd.mlp"),
+    related: ["feed-forward"],
+  },
+  {
+    id: "batch",
+    term: "Batch",
+    aliases: ["mini-batch", "lotto"],
+    definition:
+      "Il gruppo di esercizi che si correggono insieme prima di spostare i pesi una volta. Nel training del nostro GPT sono 16 sequenze da 32 caratteri: 512 previsioni per ogni correzione.",
+    analogy: "Come correggere un pacco di compiti e poi decidere che cosa rispiegare, invece di cambiare lezione dopo ogni compito.",
+    tab: "transformer",
+    go: step("data.batch"),
+    related: ["loss", "gradiente"],
+  },
+  {
+    id: "gradiente",
+    term: "Gradiente",
+    aliases: ["gradient", "derivata", "pendenza"],
+    definition:
+      "Per ogni peso, un numero che dice di quanto cambierebbe la loss se quel peso salisse un poco: il segno dice da che parte peggiora, la grandezza quanto. Il training sposta ogni peso dalla parte opposta.",
+    analogy: "Come scendere da una montagna nella nebbia: con il piede senti da che parte il terreno sale, e vai dall'altra.",
+    tab: "transformer",
+    go: step("training.loop"),
+    related: ["backprop", "loss", "learning-rate"],
+  },
+  {
+    id: "learning-rate",
+    term: "Learning rate",
+    aliases: ["lr", "tasso di apprendimento", "passo"],
+    definition:
+      "Quanto è lungo ogni passo del training. Troppo piccolo e si impiega una vita; troppo grande e si salta da una parte all'altra della valle senza mai scendere. Nel nostro training è 0,001.",
+    analogy: "Come la manopola dell'acqua calda: a piccoli tocchi trovi la temperatura, a grandi giri passi dal gelo al bollente.",
+    tab: "transformer",
+    go: step("training.loop"),
+    related: ["gradiente", "adamw"],
+  },
+  {
+    id: "convoluzione",
+    term: "Convoluzione",
+    aliases: ["convolution", "conv", "filtro", "kernel"],
+    definition:
+      "Una finestrella di pochi pesi che scorre sull'immagine e fa lo stesso conto in ogni punto, invece di collegare ogni pixel a tutti gli altri. Con pochi pesi impara a riconoscere un bordo ovunque si trovi.",
+    analogy: "Come passare un timbro con la lente su tutta la pagina: la lente è una sola, la pagina la vedi tutta.",
+    tab: "diffusion",
+    go: step("arch.unet"),
+    related: ["unet"],
+  },
+  {
+    id: "prefill",
+    term: "Prefill",
+    aliases: ["lettura del prompt", "tempo al primo token", "ttft"],
+    definition:
+      "La fase in cui un modello legge tutta la domanda in un colpo solo, prima di scrivere il primo token. Poi comincia la decodifica, che scrive un token alla volta. Per questo la prima parola si fa aspettare e le altre corrono.",
+    analogy: "Come un interprete che ascolta la frase intera e poi traduce parola per parola.",
+    tab: "modern-llm",
+    go: step("inf.kv"),
+    related: ["kv-cache", "contesto"],
+  },
 ];
 
 /** Voce del glossario per id (undefined se non esiste). */
