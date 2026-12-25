@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -40,9 +41,9 @@ class Exported:
 class MiniModel:
     """Un mini-modello.
 
-    ``train(steps, seed, log)`` restituisce uno ``state_dict`` (così un training lungo si salva e si riprende
-    con ``--weights``); ``measure(state)`` i numeri che la pagina mostra; ``export(state)`` ciò che finisce nei
-    file.
+    ``train(steps, seed, log)`` restituisce uno ``state_dict`` (così un training lungo si salva con ``--save`` e
+    si riusa con ``--weights``); ``measure(state)`` i numeri che la pagina mostra; ``export(state)`` ciò che
+    finisce nei file.
     """
 
     id: str
@@ -61,27 +62,28 @@ def run(model: MiniModel, argv: list[str] | None = None) -> dict[str, Any]:
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
 
-    started = time.perf_counter()
     if args.weights is not None:
-        state = torch.load(args.weights, map_location="cpu", weights_only=True)
-        steps, seconds = None, None
+        state, training = _load(args.weights)
         print(f"pesi letti da {args.weights}: nessun training")
     else:
+        started = time.perf_counter()
         state = model.train(args.steps, args.seed, print)
-        steps, seconds = args.steps, round(time.perf_counter() - started, 1)
-        print(f"training finito in {seconds} s")
+        training = {
+            "seed": args.seed,
+            "steps": args.steps,
+            "seconds": round(time.perf_counter() - started, 1),
+            "torch": torch.__version__.split("+")[0],
+        }
+        print(f"training finito in {training['seconds']} s")
         if args.save is not None:
             args.save.parent.mkdir(parents=True, exist_ok=True)
-            torch.save(state, args.save)
+            torch.save({"state": state, "training": training}, args.save)
 
     results = rounded(model.measure(state))
     exported = model.export(state)
     provenance = {
-        "command": f"python -m gpt.frontier.{_module_name(model)}",
-        "seed": args.seed,
-        "steps": steps if steps is not None else args.steps,
-        "seconds": seconds,
-        "torch": torch.__version__.split("+")[0],
+        "command": f"python -m {_module_name(model)}",
+        **training,
         "trained_by": "noi, su CPU con un thread",
     }
     manifest = write_bundle(
@@ -103,8 +105,19 @@ def run(model: MiniModel, argv: list[str] | None = None) -> dict[str, Any]:
     return manifest
 
 
+def _load(path: Path) -> tuple[dict[str, torch.Tensor], dict[str, Any]]:
+    """Pesi e storia del loro training. Se il file contiene solo i pesi, la storia non si sa: resta ``None``."""
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    if saved.keys() == {"state", "training"}:
+        return saved["state"], saved["training"]
+    return saved, dict.fromkeys(("seed", "steps", "seconds", "torch"))
+
+
 def _module_name(model: MiniModel) -> str:
-    return model.train.__module__.rsplit(".", 1)[-1]
+    """Il modulo da scrivere dopo ``python -m``: lanciato così si chiama ``__main__``, ma il nome vero è noto."""
+    name = model.train.__module__
+    spec = getattr(sys.modules.get(name), "__spec__", None)
+    return spec.name if name == "__main__" and spec else name
 
 
 def _parse(model: MiniModel, argv: list[str] | None) -> argparse.Namespace:

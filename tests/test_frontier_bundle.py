@@ -1,11 +1,15 @@
 """Formato dei mini-modelli esportati (gpt/frontier/bundle.py) e loro riga di comando (command.py)."""
 
 import json
+import os
+import subprocess
+import sys
 
 import numpy as np
 import pytest
 import torch
 
+from gpt.export import PROJECT_ROOT
 from gpt.frontier.bundle import read_bundle, rounded, write_bundle
 from gpt.frontier.command import Exported, MiniModel, run
 
@@ -94,8 +98,30 @@ def test_command_trains_measures_and_exports(tmp_path):
     assert manifest["results"]["norm"] == pytest.approx(float(np.linalg.norm(tensors["w"])), rel=1e-6)
     np.testing.assert_allclose(reference["double"], tensors["w"] * 2, rtol=1e-6)
 
-    again = run(
-        _toy_model(), [*paths, "--weights", str(tmp_path / "w.pt")]
-    )  # riprende i pesi senza addestrare
+    # Rileggere i pesi non cambia né i risultati né la loro storia, anche se la riga di comando dice altro.
+    again = run(_toy_model(), [*paths, "--weights", str(tmp_path / "w.pt"), "--seed", "7", "--steps", "9"])
     assert again["results"] == manifest["results"]
-    assert again["provenance"]["seconds"] is None
+    assert again["provenance"] == manifest["provenance"]
+
+
+def test_bare_weights_have_an_unknown_history(tmp_path):
+    torch.save({"w": torch.ones(3)}, tmp_path / "w.pt")
+    paths = ["--out", str(tmp_path / "out"), "--reference", str(tmp_path / "ref")]
+    provenance = run(_toy_model(), [*paths, "--weights", str(tmp_path / "w.pt")])["provenance"]
+    assert [provenance[key] for key in ("seed", "steps", "seconds", "torch")] == [None] * 4
+
+
+def test_recorded_command_can_be_run(tmp_path):
+    """Con ``python -m`` il modulo si chiama ``__main__``: accanto ai pesi deve restare il suo nome vero."""
+    (tmp_path / "toy.py").write_text(
+        "from gpt.frontier.command import Exported, MiniModel, run\n"
+        "import torch\n"
+        "def train(steps, seed, log): return {'w': torch.ones(1)}\n"
+        "run(MiniModel('toy', 'Toy', 1, train, lambda s: {}, lambda s: Exported(s, {}, {})))\n",
+        encoding="utf-8",
+    )
+    command = [sys.executable, "-m", "toy", "--out", str(tmp_path), "--reference", str(tmp_path / "ref")]
+    path = os.pathsep.join([str(tmp_path), str(PROJECT_ROOT)])
+    subprocess.run(command, check=True, cwd=tmp_path, env={**os.environ, "PYTHONPATH": path})
+    manifest, _ = read_bundle(tmp_path, "toy")
+    assert manifest["provenance"]["command"] == "python -m toy"
