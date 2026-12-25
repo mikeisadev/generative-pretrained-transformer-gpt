@@ -9,12 +9,13 @@
 import * as THREE from "three";
 import { colormaps } from "./colormaps.js";
 import { maxAbs, visibleChar } from "./math.js";
+import { hue } from "../../../core/theme.js";
 
 export const BOARD_W = 1500;
 export const BOARD_H = 1050;
 const FONT = "Inter, system-ui, sans-serif";
 const MONO = "'JetBrains Mono', ui-monospace, monospace";
-export const INK = { text: "#e2e8f0", muted: "#94a3b8", accent: "#38bdf8", warm: "#fbbf24", good: "#4ade80", bad: "#f87171", grid: "#334155" };
+export const INK = { text: hue.neutral200, muted: hue.neutral400, accent: hue.sky400, warm: hue.amber400, good: hue.green400, bad: hue.red400, grid: hue.neutral700 };
 
 export class Board {
   constructor() {
@@ -39,7 +40,7 @@ export class Board {
     this.mesh.userData.board = true;
     this.plane = plane;
     // Ago della "ruota" delle probabilità: un mesh sopra la lavagna, che si muove senza ridisegnare il canvas.
-    this.needle = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, depthWrite: false, depthTest: false }));
+    this.needle = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: hue.amber400, transparent: true, depthWrite: false, depthTest: false }));
     this.needle.renderOrder = 21;
     this.needle.visible = false;
     this.mesh.add(this.needle);
@@ -84,7 +85,7 @@ export class Board {
     g.fillText(title, 44, 30, BOARD_W - 88);
     let y = 100;
     if (subtitle) {
-      y = this.paragraph(subtitle, 44, y, BOARD_W - 88, { size: 38, color: "#cbd5e1" });
+      y = this.paragraph(subtitle, 44, y, BOARD_W - 88, { size: 38, color: hue.neutral300 });
     }
     return y + 18;
   }
@@ -217,7 +218,7 @@ export class Board {
    * le barre partono dalla linea dello zero.
    * items: [{label, value, highlight?, color?}]
    */
-  bars(x, y, w, h, items, { max, min, format = (v) => v.toFixed(3), labelWidth = 120, valueWidth = 150, color = "#475569", highlightColor = INK.accent } = {}) {
+  bars(x, y, w, h, items, { max, min, format = (v) => v.toFixed(3), labelWidth = 120, valueWidth = 150, color = hue.neutral600, highlightColor = INK.accent } = {}) {
     const g = this.ctx;
     const rowH = h / items.length;
     const size = Math.min(34, rowH * 0.66);

@@ -16,15 +16,16 @@ import { fmt } from "../../../core/dom.js";
 import { residualArc } from "../architecture.js";
 import { fitBlock } from "./lodBlocks.js";
 import { componentTotals, countParams, shapeText } from "./paramGroups.js";
+import { hue } from "../../../core/theme.js";
 
 /** Colori per tipo di componente (stessi della legenda nella sidebar). */
 export const KIND_COLORS = {
-  data: "#94a3b8", // dati e operazioni senza pesi
-  embedding: "#f59e0b",
-  norm: "#a78bfa",
-  attention: "#38bdf8",
-  ffwd: "#34d399",
-  output: "#f472b6",
+  data: hue.neutral400, // dati e operazioni senza pesi
+  embedding: hue.amber500,
+  norm: hue.violet400,
+  attention: hue.sky400,
+  ffwd: hue.emerald400,
+  output: hue.pink400,
 };
 
 const GAP = 0.9; // come in architecture.js: i rettangoli occupano slot + metà spazio per lato
@@ -103,7 +104,7 @@ function buildBlocksLevel(tab) {
       width: x1 - x0 + 0.6, height: ROW_CONTENT, maxScale: 3.6, depth: 0.1, bodyOpacity: 0.55,
       title: `Blocco ${l}  (blocks.${l})`,
       subtitle: `${fmt(countParams(spec.params, `${p}.`))} pesi · x = x + sa(ln1(x));  x = x + ffwd(ln2(x))`,
-      color: "#7dd3fc", fill: "rgba(15,23,42,0.55)",
+      color: hue.sky300, fill: "rgba(15,23,42,0.55)",
     });
     place(group, container, (x0 + x1) / 2, y, -0.35);
     // Spazio occupato da titolo e sottotitolo del contenitore (stesse proporzioni di makeBlock).
@@ -184,7 +185,7 @@ function buildMacroLevel(tab) {
   const yBottom = rowY(1) - ROW_CONTENT / 2;
   const yTop = rowY(cfg.n_layer) + ROW_CONTENT / 2;
   const transformer = fitBlock({
-    width, height: yTop - yBottom, maxScale: 10, color: "#7dd3fc", depth: 0.3,
+    width, height: yTop - yBottom, maxScale: 10, color: hue.sky300, depth: 0.3,
     title: "Transformer",
     subtitle: `${cfg.n_layer} blocchi uguali`, // il sottotitolo non va a capo: corto, o rimpicciolirebbe tutto il testo
     text: `${fmt(inBlocks)} parametri (${pct(inBlocks)} del modello). Lo stesso blocco (attention + feed-forward) ripetuto ${cfg.n_layer} volte, dal basso verso l'alto. L'attention fa comunicare i token tra loro, la feed-forward elabora ogni token da solo, le connessioni residue sommano ogni risultato al vettore di partenza.`,
@@ -204,8 +205,8 @@ function buildMacroLevel(tab) {
   const inTop = input.position.y + ioHeight / 2;
   const outBottom = output.position.y - ioHeight / 2;
   group.add(
-    makeArrow(new THREE.Vector3(arrowX, inTop + 0.1, 0.4), new THREE.Vector3(arrowX, yBottom - 0.1, 0.4), { color: 0x67e8f9, radius: 0.3, headLength: 1.4 }),
-    makeArrow(new THREE.Vector3(arrowX, yTop + 0.1, 0.4), new THREE.Vector3(arrowX, outBottom - 0.1, 0.4), { color: 0x67e8f9, radius: 0.3, headLength: 1.4 }),
+    makeArrow(new THREE.Vector3(arrowX, inTop + 0.1, 0.4), new THREE.Vector3(arrowX, yBottom - 0.1, 0.4), { color: hue.cyan300, radius: 0.3, headLength: 1.4 }),
+    makeArrow(new THREE.Vector3(arrowX, yTop + 0.1, 0.4), new THREE.Vector3(arrowX, outBottom - 0.1, 0.4), { color: hue.cyan300, radius: 0.3, headLength: 1.4 }),
   );
 
   const rects = new Map();

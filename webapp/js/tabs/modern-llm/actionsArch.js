@@ -8,6 +8,7 @@ import { actionInfo } from "./actionCatalog.js";
 import { MOE_TOKENS } from "./regionMoe.js";
 import { RouterSim } from "./sim.js";
 import { phase } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 function compareAction(tab) {
   const r = tab.regions.compare;
@@ -252,7 +253,7 @@ function ropeAction(tab) {
   const r = tab.regions.rope;
   const angleNoteOf = (shift) => [
     { text: `Posizioni ${1 + shift} e ${3 + shift}: le frecce sono ruotate di ${1 + shift}θ e ${3 + shift}θ.`, bold: true },
-    { text: "La differenza resta 2θ: il prodotto q·k dipende solo dalla distanza (2 posizioni).", color: "#94a3b8" },
+    { text: "La differenza resta 2θ: il prodotto q·k dipende solo dalla distanza (2 posizioni).", color: hue.neutral400 },
   ];
   const ANGLE_NOTES = [0, 1, 2].map(angleNoteOf);
   const angleNote = (shift) => ANGLE_NOTES[shift];
@@ -263,7 +264,7 @@ function ropeAction(tab) {
     },
     onStop() {
       r.set(0, NO_POSITIONS);
-      r.note([{ text: "Ogni coppia di dimensioni di q e k ruota di (posizione × θ).", bold: true }, { text: "Riga lenta disegnata con angoli × 10 per renderla visibile.", color: "#94a3b8" }]);
+      r.note([{ text: "Ogni coppia di dimensioni di q e k ruota di (posizione × θ).", bold: true }, { text: "Riga lenta disegnata con angoli × 10 per renderla visibile.", color: hue.neutral400 }]);
     },
     steps: [
       {
@@ -283,7 +284,7 @@ function ropeAction(tab) {
         enter() {
           r.set(0, NO_POSITIONS, 0);
           tab.showCode("llama.rope");
-          r.note([{ text: "θ_i = 10000^(−2i/d): coppie diverse girano a velocità diverse.", bold: true }, { text: "Llama 3 usa una base di 500.000 invece di 10.000.", color: "#94a3b8" }]);
+          r.note([{ text: "θ_i = 10000^(−2i/d): coppie diverse girano a velocità diverse.", bold: true }, { text: "Llama 3 usa una base di 500.000 invece di 10.000.", color: hue.neutral400 }]);
         },
         update(p) {
           r.set(0, NO_POSITIONS, phase(p, 0.1, 0.8));
@@ -309,7 +310,7 @@ function ropeAction(tab) {
         duration: 5,
         enter() {
           r.set(0, POSITIONS_1_3);
-          r.note([{ text: "⟨R_m q, R_n k⟩ = ⟨q, R_(n−m) k⟩", bold: true }, { text: "Vedi «Approfondimento» nel percorso.", color: "#94a3b8" }]);
+          r.note([{ text: "⟨R_m q, R_n k⟩ = ⟨q, R_(n−m) k⟩", bold: true }, { text: "Vedi «Approfondimento» nel percorso.", color: hue.neutral400 }]);
         },
       },
     ],

@@ -6,18 +6,19 @@ import * as THREE from "three";
 import { instancedBounds } from "../../core/director.js";
 import { label } from "../../core/visuals.js";
 import { DynamicLabel } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 /** Palette del tab (coerente con il resto della web app). */
 export const PALETTE = {
-  text: 0xa78bfa, // testo e cross-attention (viola)
-  resnet: 0xf59e0b, // ResNet block (arancione, pesi addestrati)
-  attn: 0x8b5cf6, // blocchi di attention
-  sample: 0x2dd4bf, // down/upsample
-  time: 0x4ade80, // passo t
-  noise: 0x94a3b8,
-  vae: 0x38bdf8,
-  flow: 0x67e8f9,
-  skip: 0x22d3ee,
+  text: hue.violet400, // testo e cross-attention (viola)
+  resnet: hue.amber500, // ResNet block (arancione, pesi addestrati)
+  attn: hue.violet500, // blocchi di attention
+  sample: hue.teal400, // down/upsample
+  time: hue.green400, // passo t
+  noise: hue.neutral400,
+  vae: hue.sky400,
+  flow: hue.cyan300,
+  skip: hue.cyan400,
 };
 
 /** Parallelepipedo semplice con materiale proprio. */
@@ -29,7 +30,7 @@ export function box(w, h, d, color, { opacity = 1, emissive = 0x000000 } = {}) {
 }
 
 /** Piano con texture (immagine o latente), con cornice sottile. */
-export function texturedPlane(texture, w, h, { frame = 0x334155 } = {}) {
+export function texturedPlane(texture, w, h, { frame = hue.neutral700 } = {}) {
   const geo = new THREE.PlaneGeometry(w, h);
   const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: frame }));
@@ -88,7 +89,7 @@ export function lineSegments(pairs, color, { opacity = 0.6, maxSegments = pairs.
 }
 
 /** Testo su più righe ("\n"), tutte dello stesso colore (la prima in grassetto). */
-export function placeText(parent, text, x, y, z = 0, { height = 0.6, color = "#cbd5e1" } = {}) {
+export function placeText(parent, text, x, y, z = 0, { height = 0.6, color = hue.neutral300 } = {}) {
   const l = new DynamicLabel(text, { height, color, sub: color });
   l.sprite.position.set(x, y, z);
   parent.add(l.sprite);

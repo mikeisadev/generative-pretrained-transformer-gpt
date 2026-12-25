@@ -5,6 +5,7 @@
  */
 import * as THREE from "three";
 import { arrow, card, Cells, ease, PALETTE, phase, Plate, TokenStrip } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 const GRID = 4;
 const IMG = 6.4;
@@ -20,17 +21,17 @@ function sceneCanvas() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const g = c.getContext("2d");
-  g.fillStyle = "#7dd3fc";
+  g.fillStyle = hue.sky300;
   g.fillRect(0, 0, 128, 128);
-  g.fillStyle = "#4ade80";
+  g.fillStyle = hue.green400;
   g.fillRect(0, 84, 128, 44);
-  g.fillStyle = "#fde047";
+  g.fillStyle = hue.yellow300;
   g.beginPath();
   g.arc(100, 26, 14, 0, Math.PI * 2);
   g.fill();
-  g.fillStyle = "#f87171";
+  g.fillStyle = hue.red400;
   g.fillRect(26, 62, 40, 32);
-  g.fillStyle = "#7c2d12";
+  g.fillStyle = hue.orange900;
   g.beginPath();
   g.moveTo(20, 64);
   g.lineTo(46, 40);
@@ -64,18 +65,18 @@ export function buildMulti(group) {
       patchColor.push(new THREE.Color(`rgb(${Math.round(R / n)},${Math.round(G / n)},${Math.round(B / n)})`));
     }
 
-  const encoder = card(group, { x: ENC_X, y: IMG_Y, w: 6.2, h: 5, title: "Encoder visivo", sub: "ViT (es. CLIP ViT-L/14)", color: "#fda4af", size: 0.46 });
-  const projector = card(group, { x: PROJ_X, y: IMG_Y, w: 5.6, h: 3.4, title: "Proiettore", sub: "lineare o MLP", color: "#fda4af", size: 0.46 });
+  const encoder = card(group, { x: ENC_X, y: IMG_Y, w: 6.2, h: 5, title: "Encoder visivo", sub: "ViT (es. CLIP ViT-L/14)", color: hue.rose300, size: 0.46 });
+  const projector = card(group, { x: PROJ_X, y: IMG_Y, w: 5.6, h: 3.4, title: "Proiettore", sub: "lineare o MLP", color: hue.rose300, size: 0.46 });
   const llm = card(group, { x: LLM_X, y: IMG_Y, w: 6, h: 5, title: "LLM", sub: "legge token visivi + testo", color: PALETTE.modern, size: 0.5 });
-  arrow(group, [[IMG_X + IMG / 2 + 0.2, IMG_Y], [ENC_X - 3.2, IMG_Y]], { color: 0xfda4af });
-  arrow(group, [[ENC_X + 3.2, IMG_Y], [PROJ_X - 2.9, IMG_Y]], { color: 0xfda4af });
-  arrow(group, [[LLM_X, ROW_Y + 1.2], [LLM_X, IMG_Y - 2.6]], { color: 0x38bdf8 });
+  arrow(group, [[IMG_X + IMG / 2 + 0.2, IMG_Y], [ENC_X - 3.2, IMG_Y]], { color: hue.rose300 });
+  arrow(group, [[ENC_X + 3.2, IMG_Y], [PROJ_X - 2.9, IMG_Y]], { color: hue.rose300 });
+  arrow(group, [[LLM_X, ROW_Y + 1.2], [LLM_X, IMG_Y - 2.6]], { color: hue.sky400 });
 
   const patches = new Cells(GRID * GRID, { w: 1.4, h: 1.4, d: 0.25 });
   group.add(patches.mesh);
   for (let i = 0; i < GRID * GRID; i++) patches.color(i, patchColor[i]);
   const text = new TokenStrip({ w: 13, h: 2, font: 0.78, mono: false, gap: 0.15 }).place(group, 6.9, ROW_Y);
-  text.set(["Cosa", "c'è", "nella", "foto", "?"].map((t) => ({ text: t, fill: "#1e3a8a", stroke: "#93c5fd" })));
+  text.set(["Cosa", "c'è", "nella", "foto", "?"].map((t) => ({ text: t, fill: hue.blue900, stroke: hue.blue300 })));
   const caption = new Plate({ w: 34, h: 3.2, size: 0.57, align: "center" }).place(group, 0, -9.4);
 
   const patchHex = patchColor.map((c) => `#${c.getHexString()}`);
@@ -116,7 +117,7 @@ export function buildMulti(group) {
         const scale = b > 0 && c === 0 ? 0.55 : 0.7 + 0.3 * (1 - a);
         patches.place(i, x, y, z, t <= 0 ? 0 : scale * 0.72, t <= 0 ? 0 : scale, 1);
         // nell'encoder il colore "si astrae": diventa il colore dei vettori
-        patches.mix(i, patchHex[i], "#fb7185", b * (1 - c * 0.2));
+        patches.mix(i, patchHex[i], hue.rose400, b * (1 - c * 0.2));
       }
       encoder.set(t > 0.25 && t < 0.45 ? 0.9 : 0);
       projector.set(t > 0.4 && t < 0.6 ? 0.9 : 0);

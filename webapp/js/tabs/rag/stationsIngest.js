@@ -8,22 +8,23 @@
 import * as THREE from "three";
 import { Board, browserFrame, panel, paragraph, pill, richText, MONO } from "./board.js";
 import { arcLerp, bigBlock, ease, makeStation, phase } from "./scene3d.js";
+import { hue } from "../../core/theme.js";
 
 // ------------------------------------------------------------------ miniature di un PDF
 
 /** Disegna una pagina PDF "sporca" in miniatura (intestazione, righe di testo, numero di pagina). */
-function drawPdfThumb(ctx, W, H, { title, text, color = "#fb923c" }) {
-  ctx.fillStyle = "#f8fafc";
+function drawPdfThumb(ctx, W, H, { title, text, color = hue.orange400 }) {
+  ctx.fillStyle = hue.neutral50;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, W, H * 0.06);
-  ctx.fillStyle = "#0f172a";
+  ctx.fillStyle = hue.neutral900;
   ctx.font = `700 ${Math.round(W * 0.075)}px Inter, sans-serif`;
   ctx.textBaseline = "top";
   ctx.fillText("PDF", W * 0.07, H * 0.09);
-  paragraph(ctx, title, W * 0.07, H * 0.17, W * 0.86, { px: Math.round(W * 0.06), color: "#1e293b", weight: 600, maxLines: 2 });
+  paragraph(ctx, title, W * 0.07, H * 0.17, W * 0.86, { px: Math.round(W * 0.06), color: hue.neutral800, weight: 600, maxLines: 2 });
   ctx.font = `400 ${Math.round(W * 0.034)}px ${MONO}`;
-  ctx.fillStyle = "#475569";
+  ctx.fillStyle = hue.neutral600;
   const lines = text.split("\n").slice(0, 26);
   lines.forEach((l, i) => ctx.fillText(l.slice(0, 44), W * 0.07, H * 0.3 + i * W * 0.045));
 }
@@ -42,17 +43,17 @@ export function buildUpload(kb) {
   const react = new Board({ width: 15, height: 12.5, ppu: 64 });
   react.mesh.position.set(-7.5, 2, 0);
   const server = bigBlock(
-    { title: "Spring Boot", subtitle: "DocumentController", text: "Riceve il file (FilePart), lo salva come UUID.pdf e chiama DocumentService.indexPdf().", color: "#4ade80" },
+    { title: "Spring Boot", subtitle: "DocumentController", text: "Riceve il file (FilePart), lo salva come UUID.pdf e chiama DocumentService.indexPdf().", color: hue.green400 },
     { w: 12, h: 9.5, S: 2.4 },
   );
   server.position.set(9.8, 3.6, 0);
-  const sheet = pdfSheet(featured, { width: 2.7, color: "#fb923c" });
+  const sheet = pdfSheet(featured, { width: 2.7, color: hue.orange400 });
   const home = new THREE.Vector3(-2.4, 3.6, 0.6); // nella zona di caricamento della finestra
   const target = new THREE.Vector3(9.5, -2.2, 0.6);
   sheet.mesh.position.copy(home);
   // gli altri PDF aspettano in coda sotto la finestra
   const queue = kb.uploads.slice(1).map((u, i) => {
-    const s = pdfSheet(u, { width: 1.9, color: "#94a3b8" });
+    const s = pdfSheet(u, { width: 1.9, color: hue.neutral400 });
     s.mesh.position.set(-13.5 + i * 2.3, -8.4, 0.3);
     s.home = s.mesh.position.clone();
     st.group.add(s.mesh);
@@ -60,7 +61,7 @@ export function buildUpload(kb) {
   });
   const queueLabel = new Board({ width: 15, height: 1.4, ppu: 60 });
   queueLabel.mesh.position.set(-7.5, -11.4, 0.2);
-  queueLabel.redraw("q", (ctx, W, H) => paragraph(ctx, "In coda: gli altri 6 PDF del gestionale", 6, 6, W, { px: 50, color: "#94a3b8" }));
+  queueLabel.redraw("q", (ctx, W, H) => paragraph(ctx, "In coda: gli altri 6 PDF del gestionale", 6, 6, W, { px: 50, color: hue.neutral400 }));
   st.group.add(react.mesh, server, sheet.mesh, queueLabel.mesh);
   const tmp = new THREE.Vector3();
 
@@ -70,30 +71,30 @@ export function buildUpload(kb) {
       const box = browserFrame(ctx, W, H, { title: "Carica documenti" });
       let y = box.y;
       ctx.font = `700 48px Inter, sans-serif`;
-      ctx.fillStyle = "#e2e8f0";
+      ctx.fillStyle = hue.neutral200;
       ctx.fillText("Documenti aziendali", box.x, y);
       y += 72;
       // zona di caricamento (a destra resta il posto per il PDF scelto)
       ctx.setLineDash([14, 10]);
-      ctx.strokeStyle = "#64748b";
+      ctx.strokeStyle = hue.neutral500;
       ctx.lineWidth = 3;
       ctx.strokeRect(box.x, y, box.w, 190);
       ctx.setLineDash([]);
-      paragraph(ctx, featured.document.original_filename, box.x + 20, y + 20, box.w * 0.66, { px: 36, color: "#fdba74", weight: 600, maxLines: 2 });
-      paragraph(ctx, `${featured.document.rawPages.length} pagine, accept=".pdf"`, box.x + 20, y + 120, box.w * 0.66, { px: 30, color: "#94a3b8" });
+      paragraph(ctx, featured.document.original_filename, box.x + 20, y + 20, box.w * 0.66, { px: 36, color: hue.orange300, weight: 600, maxLines: 2 });
+      paragraph(ctx, `${featured.document.rawPages.length} pagine, accept=".pdf"`, box.x + 20, y + 120, box.w * 0.66, { px: 30, color: hue.neutral400 });
       y += 220;
       if (state === "idle") {
-        pill(ctx, "Carica PDF", box.x, y, { px: 38, bg: "#38bdf8" });
-        paragraph(ctx, "Database vuoto: 0 righe in vector_store.", box.x, y + 84, box.w, { px: 34, color: "#94a3b8" });
+        pill(ctx, "Carica PDF", box.x, y, { px: 38, bg: hue.sky400 });
+        paragraph(ctx, "Database vuoto: 0 righe in vector_store.", box.x, y + 84, box.w, { px: 34, color: hue.neutral400 });
       } else if (state === "send") {
-        paragraph(ctx, "POST /api/documents", box.x, y, box.w, { px: 40, color: "#7dd3fc", font: MONO, weight: 600 });
-        paragraph(ctx, "body: FormData con il campo \"file\" (multipart/form-data)", box.x, y + 64, box.w, { px: 32, color: "#e2e8f0" });
+        paragraph(ctx, "POST /api/documents", box.x, y, box.w, { px: 40, color: hue.sky300, font: MONO, weight: 600 });
+        paragraph(ctx, "body: FormData con il campo \"file\" (multipart/form-data)", box.x, y + 64, box.w, { px: 32, color: hue.neutral200 });
       } else {
-        paragraph(ctx, "Risposta: DocumentUploadResponse", box.x, y, box.w, { px: 32, color: "#94a3b8" });
+        paragraph(ctx, "Risposta: DocumentUploadResponse", box.x, y, box.w, { px: 32, color: hue.neutral400 });
         const done = state === "done" || state === "batch";
         const json = `{ "filename": "${r.filename}",\n  "pages": ${r.pages}, "chunks": ${done ? r.chunks : "…"},\n  "message": "${done ? r.message : "in corso…"}" }`;
-        richText(ctx, json, { x: box.x, y: y + 50, w: box.w, h: 200 }, { cols: 40, color: "#bbf7d0" });
-        if (state === "batch") pill(ctx, `Caricati ${kb.uploads.length} PDF: ${kb.inserts.length} chunk`, box.x, box.y + box.h - 56, { px: 34, bg: "#4ade80" });
+        richText(ctx, json, { x: box.x, y: y + 50, w: box.w, h: 200 }, { cols: 40, color: hue.green200 });
+        if (state === "batch") pill(ctx, `Caricati ${kb.uploads.length} PDF: ${kb.inserts.length} chunk`, box.x, box.y + box.h - 56, { px: 34, bg: hue.green400 });
       }
     });
   }
@@ -127,22 +128,22 @@ export function buildExtract(kb) {
   const items = pages.map((page, i) => {
     const sheet = new Board({ width: 9, height: 12.5, ppu: 70 });
     sheet.redraw("p", (ctx, W, H) => {
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = hue.neutral50;
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = hue.neutral900;
       ctx.font = `700 46px Inter, sans-serif`;
       ctx.textBaseline = "top";
       ctx.fillText(`Document ${i + 1} · pagina ${page.pageNumber}`, 22, 14);
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = hue.neutral500;
       ctx.fillRect(22, 64, W - 44, 2);
-      richText(ctx, page.text, { x: 22, y: 78, w: W - 44, h: H - 100 }, { cols: 76, color: "#334155", lineGap: 1.3 });
+      richText(ctx, page.text, { x: 22, y: 78, w: W - 44, h: H - 100 }, { cols: 76, color: hue.neutral700, lineGap: 1.3 });
     });
     const tag = new Board({ width: 9.6, height: 5.2, ppu: 64 });
     const m = metas[i];
     tag.redraw("m", (ctx, W, H) => {
-      const box = panel(ctx, W, H, { title: "metadata", border: "#38bdf8" });
+      const box = panel(ctx, W, H, { title: "metadata", border: hue.sky400 });
       const json = `page_number: ${m.page_number}\nfile_name: "${m.file_name.slice(0, 8)}….pdf"\nsource: "${m.source.slice(0, 8)}….pdf"\noriginal_filename:\n "${m.original_filename}"`;
-      richText(ctx, json, { x: box.x, y: box.y - 6, w: box.w, h: H - box.y }, { cols: 29, color: "#bae6fd", lineGap: 1.2 });
+      richText(ctx, json, { x: box.x, y: box.y - 6, w: box.w, h: H - box.y }, { cols: 29, color: hue.sky200, lineGap: 1.2 });
     });
     const group = new THREE.Group();
     group.add(sheet.mesh, tag.mesh);
@@ -153,7 +154,7 @@ export function buildExtract(kb) {
   const reader = new Board({ width: 30, height: 1.6, ppu: 60 });
   reader.mesh.position.set(0, 10.6, 0);
   reader.redraw("r", (ctx, W, H) =>
-    paragraph(ctx, "PagePdfDocumentReader: un Document per pagina, con i metadati", 8, 8, W - 16, { px: 48, color: "#cbd5e1" }),
+    paragraph(ctx, "PagePdfDocumentReader: un Document per pagina, con i metadati", 8, 8, W - 16, { px: 48, color: hue.neutral300 }),
   );
   st.group.add(reader.mesh);
 
@@ -240,24 +241,24 @@ export function buildClean(kb) {
       const box = panel(ctx, W, H, {
         title: i >= 0 ? `Prima · passo ${i + 1}/${total}` : "Testo estratto (grezzo)",
         subtitle: `pagina ${pageNumber}, come la restituisce il lettore PDF`,
-        border: "#475569",
+        border: hue.neutral600,
       });
       richText(ctx, marks.before, { x: box.x, y: box.y, w: box.w, h: H - box.y - box.pad }, { ranges: marks.left, cols: 78, eol: marks.eol, lineGap: 1.25, fit: true });
     });
     right.redraw(`R${i}`, (ctx, W, H) => {
       if (i < 0) {
-        const box = panel(ctx, W, H, { title: "Dopo", border: "#334155" });
-        paragraph(ctx, "Qui comparirà il testo dopo ogni passo di pulizia.", box.x, box.y, box.w, { px: 30, color: "#64748b" });
+        const box = panel(ctx, W, H, { title: "Dopo", border: hue.neutral700 });
+        paragraph(ctx, "Qui comparirà il testo dopo ogni passo di pulizia.", box.x, box.y, box.w, { px: 30, color: hue.neutral500 });
         return;
       }
       const flagged = step.id === "injection-scan";
-      const box = panel(ctx, W, H, { title: `Dopo · ${step.title}`, subtitle: flagged ? "il testo NON cambia: si segnala soltanto" : "testo trasformato", border: flagged ? "#fb923c" : "#4ade80", accent: flagged ? "#fdba74" : "#86efac" });
+      const box = panel(ctx, W, H, { title: `Dopo · ${step.title}`, subtitle: flagged ? "il testo NON cambia: si segnala soltanto" : "testo trasformato", border: flagged ? hue.orange400 : hue.green400, accent: flagged ? hue.orange300 : hue.green300 });
       const res = richText(ctx, marks.after, { x: box.x, y: box.y, w: box.w, h: H - box.y - box.pad - (flagged ? 64 : 0) }, { ranges: marks.right, cols: 78, lineGap: 1.25, fit: true });
       if (flagged) {
         const w = cleaning.warnings.filter((x) => x.pageNumber === pageNumber);
         const y = H - box.pad - 52;
         const pw = pill(ctx, "Da rivedere: revisione umana", box.x, y, { px: 30 });
-        paragraph(ctx, `${w.length} regole: ${w.map((x) => x.label.toLowerCase()).join("; ")}`, box.x + pw + 16, y + 4, box.w - pw - 16, { px: 24, color: "#fed7aa", maxLines: 2 });
+        paragraph(ctx, `${w.length} regole: ${w.map((x) => x.label.toLowerCase()).join("; ")}`, box.x + pw + 16, y + 4, box.w - pw - 16, { px: 24, color: hue.orange200, maxLines: 2 });
       }
       return res;
     });

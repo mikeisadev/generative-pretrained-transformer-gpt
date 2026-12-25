@@ -5,12 +5,13 @@
  */
 import { LLAMA3_8B, kvBytesPerToken } from "./sim.js";
 import { Cells, ease, Links, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 const N = 8;
 const Y_Q = 4.6;
 const Y_KV = -3.6;
 const qX = (i) => -11.2 + i * 3.2;
-const GROUP_COLORS = ["#60a5fa", "#f472b6", "#34d399", "#fbbf24", "#a78bfa", "#fb7185", "#22d3ee", "#f97316"];
+const GROUP_COLORS = [hue.blue400, hue.pink400, hue.emerald400, hue.amber400, hue.violet400, hue.rose400, hue.cyan400, hue.orange500];
 
 /** Per ogni modalità: numero di head K/V (su 8 query) e x di arrivo della head K/V i. */
 export const GQA_MODES = {
@@ -24,14 +25,14 @@ function cacheLine(mode) {
   const kib = (kv) => kvBytesPerToken({ ...LLAMA3_8B, kvHeads: kv }) / 1024;
   return [
     { text: "KV cache per token, architettura di Llama 3 8B (bf16):", color: PALETTE.muted },
-    { text: `MHA (32 K/V): ${kib(32)} KiB   ·   GQA (8 K/V, la scelta vera): ${kib(8)} KiB   ·   MQA (1 K/V): ${kib(1)} KiB`, bold: true, color: mode === "gqa" ? "#bfdbfe" : PALETTE.text },
+    { text: `MHA (32 K/V): ${kib(32)} KiB   ·   GQA (8 K/V, la scelta vera): ${kib(8)} KiB   ·   MQA (1 K/V): ${kib(1)} KiB`, bold: true, color: mode === "gqa" ? hue.blue200 : PALETTE.text },
   ];
 }
 
 const CACHE_LINES = Object.fromEntries(Object.keys(GQA_MODES).map((m) => [m, cacheLine(m)]));
 
 export function buildGqa(group) {
-  const title = new Plate({ w: 34, h: 1.3, size: 0.72, align: "center", color: "#bfdbfe" }).place(group, 0, 8.6);
+  const title = new Plate({ w: 34, h: 1.3, size: 0.72, align: "center", color: hue.blue200 }).place(group, 0, 8.6);
   text(group, "query (una per head)", -12.4, 6.65, { size: 0.42, color: PALETTE.muted });
   text(group, "K e V (finiscono nella KV cache)", -9.6, -5.9, { size: 0.42, color: PALETTE.muted });
 

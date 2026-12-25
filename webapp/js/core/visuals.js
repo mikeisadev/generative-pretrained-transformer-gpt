@@ -6,16 +6,17 @@
  */
 import * as THREE from "three";
 import { decodeBytes } from "./binary.js";
+import { hue } from "./theme.js";
 
 export const CELL = 0.04;
 
 export const COLORS = {
-  background: 0x0d1117,
-  learned: 0xf59e0b,
-  fixed: 0x94a3b8,
-  highlight: 0x38bdf8,
-  flow: 0x67e8f9,
-  frame: 0x334155,
+  background: hue.night950,
+  learned: hue.amber500,
+  fixed: hue.neutral400,
+  highlight: hue.sky400,
+  flow: hue.cyan300,
+  frame: hue.neutral700,
 };
 
 /** Colormap divergente su sfondo scuro: blu (negativo) → scuro (zero) → arancione (positivo). */
@@ -111,7 +112,7 @@ export function matrixPlane(texture, rows, cols, { opacity = 1 } = {}) {
 }
 
 /** Etichetta di testo sempre rivolta verso la camera. */
-export function label(text, { size = 0.32, color = "#e2e8f0", sub = null, subColor = "#94a3b8" } = {}) {
+export function label(text, { size = 0.32, color = hue.neutral200, sub = null, subColor = hue.neutral400 } = {}) {
   const lines = sub ? [text, sub] : [text];
   const fontPx = 64;
   const canvas = document.createElement("canvas");
@@ -141,16 +142,16 @@ export function label(text, { size = 0.32, color = "#e2e8f0", sub = null, subCol
 export function addNode(radius = 0.28) {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(radius, 24, 16),
-    new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x0e7490, emissiveIntensity: 0.6, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: hue.neutral800, emissive: hue.cyan700, emissiveIntensity: 0.6, roughness: 0.4 }),
   );
-  const plus = label("+", { size: radius * 1.6, color: "#e0f2fe" });
+  const plus = label("+", { size: radius * 1.6, color: hue.sky100 });
   plus.position.z = radius + 0.01;
   mesh.add(plus);
   return mesh;
 }
 
 /** Cubo di un token con il suo carattere. */
-export function tokenCube(char, size = 0.3, { color = 0x1f2937, emissive = 0x000000 } = {}) {
+export function tokenCube(char, size = 0.3, { color = hue.gray800, emissive = 0x000000 } = {}) {
   const cube = new THREE.Mesh(
     new THREE.BoxGeometry(size, size, size),
     new THREE.MeshStandardMaterial({ color, emissive, roughness: 0.5 }),

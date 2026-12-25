@@ -5,6 +5,7 @@ import { actionInfo } from "./actionCatalog.js";
 import { BUDGETS } from "./regionScaling.js";
 import { emergenceIllustration } from "./sim.js";
 import { phase } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 function scalingAction(tab) {
   const r = tab.regions.scaling;
@@ -104,10 +105,10 @@ function pipelineAction(tab) {
         enter() {
           r.setStage(2, 1);
           r.method(-1);
-          r.note([{ text: "Modello base → assistente: cambia l'addestramento, non l'architettura.", bold: true }, { text: "Le fasi di ragionamento con RL verificabile sono nella regione «Ragionamento».", color: "#94a3b8" }]);
+          r.note([{ text: "Modello base → assistente: cambia l'addestramento, non l'architettura.", bold: true }, { text: "Le fasi di ragionamento con RL verificabile sono nella regione «Ragionamento».", color: hue.neutral400 }]);
         },
         exit() {
-          r.note([{ text: "Il nostro GPT si ferma alla prima fase: è un modello base che continua il testo.", bold: true }, { text: "Gli assistenti (ChatGPT, Claude, Llama Instruct…) passano anche dalle altre due.", color: "#94a3b8" }]);
+          r.note([{ text: "Il nostro GPT si ferma alla prima fase: è un modello base che continua il testo.", bold: true }, { text: "Gli assistenti (ChatGPT, Claude, Llama Instruct…) passano anche dalle altre due.", color: hue.neutral400 }]);
         },
       },
     ],
@@ -133,8 +134,8 @@ function emergenceAction(tab) {
     tab.plots.emergence.setHighlight({ x });
     r.note([
       { text: `scala (illustrativa) 10^${x.toFixed(1).replace(".", ",")} parametri`, bold: true },
-      { text: `per token: ${pct(perToken)}   ·   risposta esatta su 10 token: ${pct(exactMatch)}`, color: "#fde68a", bold: true },
-      { text: "Curva per token inventata (illustrazione); p^10 è il calcolo esatto.", color: "#94a3b8" },
+      { text: `per token: ${pct(perToken)}   ·   risposta esatta su 10 token: ${pct(exactMatch)}`, color: hue.amber200, bold: true },
+      { text: "Curva per token inventata (illustrazione); p^10 è il calcolo esatto.", color: hue.neutral400 },
     ]);
   };
   const sweep = (title, caption, from, to, duration = 7) => ({
@@ -166,7 +167,7 @@ function emergenceAction(tab) {
         enter(ctx) {
           ctx.data.level = -1;
           tab.hideCode();
-          r.note([{ text: "Emergente = assente nei piccoli, presente nei grandi, non prevedibile.", bold: true }, { text: "Ma è la capacità a saltare, o il modo in cui la misuriamo?", color: "#94a3b8" }]);
+          r.note([{ text: "Emergente = assente nei piccoli, presente nei grandi, non prevedibile.", bold: true }, { text: "Ma è la capacità a saltare, o il modo in cui la misuriamo?", color: hue.neutral400 }]);
           tab.plots.emergence.setHighlight(null);
         },
       },

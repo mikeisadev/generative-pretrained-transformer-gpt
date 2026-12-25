@@ -4,6 +4,7 @@
  * concettuali (RAG, diffusione, audio, LLM moderni).
  */
 import * as THREE from "three";
+import { hue } from "./theme.js";
 
 const PX_PER_UNIT = 96;
 const MAX_TEXTURE = 2048;
@@ -50,7 +51,7 @@ export function roundRect(ctx, x, y, w, h, r) {
  * @param {string} [o.fill="rgba(15,23,42,0.92)"] riempimento
  * @returns {THREE.Group} con userData.block = o
  */
-export function makeBlock({ title, subtitle = "", text = "", width = 6, height = 3, depth = 0.25, color = "#38bdf8", fill = "rgba(15,23,42,0.92)" }) {
+export function makeBlock({ title, subtitle = "", text = "", width = 6, height = 3, depth = 0.25, color = hue.sky400, fill = "rgba(15,23,42,0.92)" }) {
   const scale = Math.min(PX_PER_UNIT, MAX_TEXTURE / Math.max(width, height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(width * scale);
@@ -76,7 +77,7 @@ export function makeBlock({ title, subtitle = "", text = "", width = 6, height =
     y += titlePx * 1.15;
   }
   if (subtitle) {
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = hue.neutral400;
     ctx.font = `500 ${titlePx * 0.62}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.fillText(subtitle, pad, y + 2);
     y += titlePx * 0.62 * 1.4 + 2;
@@ -92,7 +93,7 @@ export function makeBlock({ title, subtitle = "", text = "", width = 6, height =
     let bodyPx = titlePx * 0.6;
     let layout = fits(bodyPx);
     while (!layout.ok && bodyPx > titlePx * 0.36) layout = fits((bodyPx *= 0.92));
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = hue.neutral200;
     y += bodyPx * 0.3;
     for (const line of layout.lines) {
       if (y + bodyPx > canvas.height - pad) break;
@@ -114,7 +115,7 @@ export function makeBlock({ title, subtitle = "", text = "", width = 6, height =
   face.position.z = depth / 2 + 0.01;
   const body = new THREE.Mesh(
     new THREE.BoxGeometry(width * 0.985, height * 0.97, depth),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, transparent: true, opacity: 0.85, roughness: 0.6 }),
+    new THREE.MeshStandardMaterial({ color: hue.neutral900, transparent: true, opacity: 0.85, roughness: 0.6 }),
   );
   group.add(body, face);
   group.userData.block = { title, subtitle, text, width, height, depth, color };
@@ -122,7 +123,7 @@ export function makeBlock({ title, subtitle = "", text = "", width = 6, height =
 }
 
 /** Freccia da `from` a `to` (Vector3), cilindro + cono. */
-export function makeArrow(from, to, { color = 0x38bdf8, radius = 0.06, headLength = 0.4 } = {}) {
+export function makeArrow(from, to, { color = hue.sky400, radius = 0.06, headLength = 0.4 } = {}) {
   const dir = new THREE.Vector3().subVectors(to, from);
   const length = dir.length();
   const group = new THREE.Group();
@@ -143,7 +144,7 @@ export function makeArrow(from, to, { color = 0x38bdf8, radius = 0.06, headLengt
  * Tubo lungo una polilinea con trattini che scorrono (direzione del flusso).
  * Chiama `flow.userData.tick(dt)` a ogni frame (es. host.onFrame(dt => flow.userData.tick(dt))).
  */
-export function makeFlow(points, { color = "#67e8f9", radius = 0.05, speed = 0.8, dashes = 6 } = {}) {
+export function makeFlow(points, { color = hue.cyan300, radius = 0.05, speed = 0.8, dashes = 6 } = {}) {
   const path = new THREE.CurvePath();
   for (let i = 1; i < points.length; i++) path.add(new THREE.LineCurve3(points[i - 1], points[i]));
   const canvas = document.createElement("canvas");

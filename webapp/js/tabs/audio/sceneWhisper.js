@@ -10,6 +10,7 @@ import { WHISPER } from "./dsp.js";
 import { SLOT } from "./layout3d.js";
 import { WHISPER_TOKENS } from "./whisperTokens.js";
 import { canvasPanel, disposeTree, placeLabel, rampColor, setBaseOpacity, slab } from "./widgets.js";
+import { hue } from "../../core/theme.js";
 
 /** Opacità di riposo delle linee della cross-attention (pulse("cross", 0) ci ritorna). */
 const CROSS_REST = 0.25;
@@ -35,12 +36,12 @@ export function buildWhisper(lab, initialStyle) {
   const mel = new THREE.Mesh(new THREE.PlaneGeometry(MW, MH), new THREE.MeshBasicMaterial({ map: texture, transparent: true }));
   mel.position.set(SLOT.wMel.x, SLOT.wMel.y, 0);
   // velo che copre la parte non ancora "calcolata" durante l'animazione
-  const veil = new THREE.Mesh(new THREE.PlaneGeometry(1, MH + 0.04), new THREE.MeshBasicMaterial({ color: 0x0d1117, transparent: true, opacity: 0.94, depthWrite: false }));
+  const veil = new THREE.Mesh(new THREE.PlaneGeometry(1, MH + 0.04), new THREE.MeshBasicMaterial({ color: hue.night950, transparent: true, opacity: 0.94, depthWrite: false }));
   veil.position.set(SLOT.wMel.x, SLOT.wMel.y, 0.02);
   veil.userData.noBounds = true;
   veil.visible = false;
   // bordo dei 30 secondi: la parte di solo silenzio è scura come lo sfondo, il bordo la rende visibile
-  const melEdge = new THREE.LineSegments(new THREE.EdgesGeometry(mel.geometry), new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true }));
+  const melEdge = new THREE.LineSegments(new THREE.EdgesGeometry(mel.geometry), new THREE.LineBasicMaterial({ color: hue.neutral500, transparent: true }));
   melEdge.position.copy(mel.position);
   group.add(melEdge);
   const melTitle = label("log-Mel di Whisper", { size: 0.5, sub: "30 s = 3000 frame × 80 bande, calcolato qui" });
@@ -73,11 +74,11 @@ export function buildWhisper(lab, initialStyle) {
     brace.clear();
     const xEnd = SLOT.wMel.x - MW / 2 + (signalFrames / WHISPER.nFrames) * MW;
     const y = SLOT.wMel.y - MH / 2 - 0.35;
-    const tagA = label(`il nostro brano: ${signalFrames} frame`, { size: 0.28, color: "#fbbf24" });
+    const tagA = label(`il nostro brano: ${signalFrames} frame`, { size: 0.28, color: hue.amber400 });
     tagA.position.set((SLOT.wMel.x - MW / 2 + xEnd) / 2 + 0.9, y - 0.25, 0);
-    const tagB = label("silenzio di riempimento fino a 30 s", { size: 0.28, color: "#94a3b8" });
+    const tagB = label("silenzio di riempimento fino a 30 s", { size: 0.28, color: hue.neutral400 });
     tagB.position.set((xEnd + SLOT.wMel.x + MW / 2) / 2, y - 0.25, 0);
-    const mark = new THREE.Mesh(new THREE.BoxGeometry(0.04, MH + 0.3, 0.04), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true }));
+    const mark = new THREE.Mesh(new THREE.BoxGeometry(0.04, MH + 0.3, 0.04), new THREE.MeshBasicMaterial({ color: hue.amber400, transparent: true }));
     mark.position.set(xEnd, SLOT.wMel.y, 0.03);
     mark.userData.noBounds = true;
     brace.add(tagA, tagB, mark);
@@ -88,18 +89,18 @@ export function buildWhisper(lab, initialStyle) {
   const enc = new THREE.Group();
   enc.position.set(SLOT.wEnc.x, SLOT.wEnc.y, 0);
   const convs = [0, 1].map((i) => {
-    const c = slab({ width: 7, height: 0.4, depth: 1.8, emissive: 0xd97706, intensity: 0.35 });
+    const c = slab({ width: 7, height: 0.4, depth: 1.8, emissive: hue.amber600, intensity: 0.35 });
     c.position.y = -2.6 + i * 0.6;
     enc.add(c);
     return c;
   });
   const encBlocks = [0, 1, 2, 3].map((i) => {
-    const b = slab({ width: 7, height: 0.75, depth: 1.8, emissive: 0x0e7490, intensity: 0.25 });
+    const b = slab({ width: 7, height: 0.75, depth: 1.8, emissive: hue.cyan700, intensity: 0.25 });
     b.position.y = -1.1 + i * 1.0;
     enc.add(b);
     return b;
   });
-  placeLabel(enc, "Conv1d ×2 (la seconda con passo 2): 3000 → 1500", 0, -3.3, 0, { size: 0.26, color: "#fcd34d" });
+  placeLabel(enc, "Conv1d ×2 (la seconda con passo 2): 3000 → 1500", 0, -3.3, 0, { size: 0.26, color: hue.amber300 });
   const encTitle = label("Encoder", { size: 0.48, sub: "attention bidirezionale" });
   encTitle.position.set(0, 3.5, 0);
   enc.add(encTitle);
@@ -109,12 +110,12 @@ export function buildWhisper(lab, initialStyle) {
   const dec = new THREE.Group();
   dec.position.set(SLOT.wDec.x, SLOT.wDec.y, 0);
   const decBlocks = [0, 1, 2, 3].map((i) => {
-    const b = slab({ width: 7, height: 0.75, depth: 1.8, emissive: 0x7c3aed, intensity: 0.25 });
+    const b = slab({ width: 7, height: 0.75, depth: 1.8, emissive: hue.violet600, intensity: 0.25 });
     b.position.y = -1.6 + i * 1.0;
     dec.add(b);
     return b;
   });
-  placeLabel(dec, "token di testo già scritti", 0, -2.75, 0, { size: 0.26, color: "#94a3b8" });
+  placeLabel(dec, "token di testo già scritti", 0, -2.75, 0, { size: 0.26, color: hue.neutral400 });
   const decTitle = label("Decoder", { size: 0.48, sub: "causale + cross-attention sull'audio" });
   decTitle.position.set(0, 3.5, 0);
   dec.add(decTitle);
@@ -130,7 +131,7 @@ export function buildWhisper(lab, initialStyle) {
       s++;
     }
   }
-  const cross = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(pos, 3)), new THREE.LineBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: CROSS_REST }));
+  const cross = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(pos, 3)), new THREE.LineBasicMaterial({ color: hue.violet400, transparent: true, opacity: CROSS_REST }));
   cross.userData.noBounds = true;
   group.add(cross);
 
@@ -147,19 +148,19 @@ export function buildWhisper(lab, initialStyle) {
       if (x + wd > cw - 10) (x = 10), (y += 104);
       const on = i < tstate.shown;
       const special = tok.startsWith("<|");
-      ctx.fillStyle = on ? (special ? "#3b1f5e" : "#123b33") : "#111827";
-      ctx.strokeStyle = on ? (special ? "#a78bfa" : "#34d399") : "#1e293b";
+      ctx.fillStyle = on ? (special ? "#3b1f5e" : "#123b33") : hue.gray900;
+      ctx.strokeStyle = on ? (special ? hue.violet400 : hue.emerald400) : hue.neutral800;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(x, y - 42, wd, 84, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = on ? "#f1f5f9" : "#334155";
+      ctx.fillStyle = on ? hue.neutral100 : hue.neutral700;
       ctx.fillText(tok.replace(" ", "·"), x + 11, y);
       x += wd + 12;
     });
     ctx.font = "500 32px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = hue.neutral400;
     // legenda subito sotto l'ultima riga di token (non in fondo al pannello)
     ctx.fillText("viola = token speciali (formato vero) · verde = testo d'esempio", 10, Math.min(ch - 30, y + 100));
   });

@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import { REGION_H, REGION_W, STEP_X, STEP_Y } from "./regionData.js";
 import { frame, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export { nearestRegionAt, REGION_BY_ID, REGION_H, REGION_W, REGIONS, ROWS, STEP_X, STEP_Y } from "./regionData.js";
 
@@ -29,7 +30,7 @@ export function gridBox() {
 }
 
 /** Colore della cornice di una regione a riposo (quella "dove sei" prende il colore della regione). */
-export const FRAME_COLOR = "#334155";
+export const FRAME_COLOR = hue.neutral700;
 
 /** Cornice e titolo comuni a tutte le regioni del livello Dettaglio. Restituisce la cornice. */
 export function regionShell(group, region) {

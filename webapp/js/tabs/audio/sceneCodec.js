@@ -12,6 +12,7 @@ import { CODEC } from "./codec.js";
 import { envelope, hannWindow, hzToMel } from "./dsp.js";
 import { SLOT } from "./layout3d.js";
 import { canvasPanel, dynamicLine, placeLabel, rampColor, tokenColor, tokenCss, tokenGrid, waveformMesh } from "./widgets.js";
+import { hue } from "../../core/theme.js";
 
 const smooth = (t) => t * t * (3 - 2 * t);
 /** Scrive un punto 3D in un Float32Array senza creare array temporanei (si usa dentro le animazioni). */
@@ -31,22 +32,22 @@ export function buildAudio(lab, initialStyle) {
   const wave = waveformMesh(envelope(lab.songs[initialStyle].samples, 700), { width: w, height: amp / 0.8 });
   const axis = new THREE.LineSegments(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-w / 2, 0, 0), new THREE.Vector3(w / 2, 0, 0)]),
-    new THREE.LineBasicMaterial({ color: 0x334155, transparent: true }),
+    new THREE.LineBasicMaterial({ color: hue.neutral700, transparent: true }),
   );
   group.add(axis, wave);
   const title = label("Forma d'onda", { size: 0.55, sub: `${fmt(lab.sampleRate)} campioni al secondo` });
   title.position.set(0, h / 2 + 0.9, 0);
   group.add(title);
   const duration = lab.songs[initialStyle].duration;
-  placeLabel(group, "0 s", -w / 2, -h / 2 - 0.25, 0, { size: 0.3, color: "#94a3b8" });
-  placeLabel(group, `${fmt(duration, 1)} s`, w / 2, -h / 2 - 0.25, 0, { size: 0.3, color: "#94a3b8" });
-  placeLabel(group, "tempo →", 0, -h / 2 - 0.25, 0, { size: 0.3, color: "#94a3b8" });
+  placeLabel(group, "0 s", -w / 2, -h / 2 - 0.25, 0, { size: 0.3, color: hue.neutral400 });
+  placeLabel(group, `${fmt(duration, 1)} s`, w / 2, -h / 2 - 0.25, 0, { size: 0.3, color: hue.neutral400 });
+  placeLabel(group, "tempo →", 0, -h / 2 - 0.25, 0, { size: 0.3, color: hue.neutral400 });
 
   const playhead = new THREE.Mesh(new THREE.BoxGeometry(0.05, h - 0.4, 0.05), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
   playhead.visible = false;
   playhead.userData.noBounds = true;
   const frameWidth = (CODEC.nFft / lab.songs[initialStyle].samples.length) * w;
-  const marker = new THREE.Mesh(new THREE.BoxGeometry(frameWidth, h - 0.4, 0.08), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.35, depthWrite: false }));
+  const marker = new THREE.Mesh(new THREE.BoxGeometry(frameWidth, h - 0.4, 0.08), new THREE.MeshBasicMaterial({ color: hue.amber400, transparent: true, opacity: 0.35, depthWrite: false }));
   marker.visible = false;
   marker.userData.noBounds = true;
   group.add(playhead, marker);
@@ -56,19 +57,19 @@ export function buildAudio(lab, initialStyle) {
   const LW = 12;
   const LH = 3.6;
   lens.position.set(0, h / 2 + 4.4, 0);
-  const lensBg = new THREE.Mesh(new THREE.PlaneGeometry(LW + 0.6, LH + 0.6), new THREE.MeshBasicMaterial({ color: 0x0b1220, transparent: true, opacity: 0.92, depthWrite: false }));
+  const lensBg = new THREE.Mesh(new THREE.PlaneGeometry(LW + 0.6, LH + 0.6), new THREE.MeshBasicMaterial({ color: hue.night900, transparent: true, opacity: 0.92, depthWrite: false }));
   lensBg.position.z = -0.05;
   lensBg.userData.isFrame = true;
-  const lensEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(LW + 0.6, LH + 0.6)), new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.8 }));
-  const raw = dynamicLine(CODEC.nFft + 2, { color: 0x67e8f9, opacity: 0.9 });
-  const hann = dynamicLine(CODEC.nFft + 2, { color: 0xfbbf24 });
-  const windowed = dynamicLine(CODEC.nFft + 2, { color: 0xf472b6 });
+  const lensEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(LW + 0.6, LH + 0.6)), new THREE.LineBasicMaterial({ color: hue.amber400, transparent: true, opacity: 0.8 }));
+  const raw = dynamicLine(CODEC.nFft + 2, { color: hue.cyan300, opacity: 0.9 });
+  const hann = dynamicLine(CODEC.nFft + 2, { color: hue.amber400 });
+  const windowed = dynamicLine(CODEC.nFft + 2, { color: hue.pink400 });
   const DOTS = 48;
-  const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true }), DOTS);
+  const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: hue.cyan300, transparent: true }), DOTS);
   const stemPos = new Float32Array(DOTS * 6);
   const stemsGeo = new THREE.BufferGeometry();
   stemsGeo.setAttribute("position", new THREE.BufferAttribute(stemPos, 3));
-  const stems = new THREE.LineSegments(stemsGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.6 }));
+  const stems = new THREE.LineSegments(stemsGeo, new THREE.LineBasicMaterial({ color: hue.sky400, transparent: true, opacity: 0.6 }));
   stems.frustumCulled = false;
   dots.frustumCulled = false;
   const lensTitle = { samples: label("48 campioni = 3 millisecondi", { size: 0.38, sub: "il computer vede solo questi punti" }), frame: label(`un frame: ${CODEC.nFft} campioni (64 ms)`, { size: 0.38, sub: "segnale × finestra di Hann" }) };
@@ -79,9 +80,9 @@ export function buildAudio(lab, initialStyle) {
   // legenda con i colori delle tre curve (azzurro, giallo, rosa)
   const legend = new THREE.Group();
   [
-    ["segnale", "#67e8f9", -LW / 3],
-    ["finestra di Hann", "#fbbf24", 0],
-    ["segnale × finestra", "#f472b6", LW / 3],
+    ["segnale", hue.cyan300, -LW / 3],
+    ["finestra di Hann", hue.amber400, 0],
+    ["segnale × finestra", hue.pink400, LW / 3],
   ].forEach(([text, color, x]) => placeLabel(legend, text, x, 0, 0, { size: 0.34, color }));
   legend.position.set(0, -LH / 2 - 0.6, 0);
   lens.add(lensBg, lensEdge, raw.line, hann.line, windowed.line, stems, dots, legend);
@@ -89,7 +90,7 @@ export function buildAudio(lab, initialStyle) {
   const linkPos = new Float32Array(12);
   const linkGeo = new THREE.BufferGeometry();
   linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPos, 3));
-  const links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.5 }));
+  const links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: hue.amber400, transparent: true, opacity: 0.5 }));
   links.frustumCulled = false;
   links.userData.noBounds = true;
   group.add(lens, links);
@@ -206,7 +207,7 @@ export function buildEncoder(lab, initialStyle) {
   geometry.setIndex(new THREE.BufferAttribute(index, 1));
   for (let t = 0; t < T; t++) for (let r = 0; r < R; r++) positions[(t * R + r) * 3] = -w / 2 + (t / (T - 1)) * w;
   const surface = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true }));
-  const base = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.4, H + 0.4), new THREE.MeshBasicMaterial({ color: 0x0b1220, transparent: true, opacity: 0.9 }));
+  const base = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.4, H + 0.4), new THREE.MeshBasicMaterial({ color: hue.night900, transparent: true, opacity: 0.9 }));
   base.position.z = -0.03;
   base.userData.isFrame = true;
   // il "foglio" è inclinato all'indietro: il rilievo (intensità) si legge come un paesaggio
@@ -232,11 +233,11 @@ export function buildEncoder(lab, initialStyle) {
     group.add(t);
   }
   const ticks = FREQ_TICKS.map((f) => {
-    const tag = label(f >= 1000 ? `${f / 1000} kHz` : `${f} Hz`, { size: 0.3, color: "#cbd5e1" });
+    const tag = label(f >= 1000 ? `${f / 1000} kHz` : `${f} Hz`, { size: 0.3, color: hue.neutral300 });
     plot.add(tag);
     return { f, tag };
   });
-  placeLabel(plot, "tempo →", 0, -H / 2 - 0.55, 0, { size: 0.32, color: "#94a3b8" });
+  placeLabel(plot, "tempo →", 0, -H / 2 - 0.55, 0, { size: 0.32, color: hue.neutral400 });
 
   let data = d0;
   let stage = 0;
@@ -319,15 +320,15 @@ export function buildRvq(lab, initialStyle, styleIds) {
     const c = lab.clouds[k];
     const holder = new THREE.Group();
     holder.position.set(-w / 2 + 1.75 + k * 3.5, 3.6, 0);
-    const bg = new THREE.Mesh(new THREE.PlaneGeometry(2 * P + 0.2, 2 * P + 0.2), new THREE.MeshBasicMaterial({ color: 0x0b1220, transparent: true, opacity: 0.9, depthWrite: false }));
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(2 * P + 0.2, 2 * P + 0.2), new THREE.MeshBasicMaterial({ color: hue.night900, transparent: true, opacity: 0.9, depthWrite: false }));
     bg.position.z = -0.04;
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(bg.geometry), new THREE.LineBasicMaterial({ color: 0x334155, transparent: true }));
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(bg.geometry), new THREE.LineBasicMaterial({ color: hue.neutral700, transparent: true }));
     const clampP = (v) => Math.max(-P, Math.min(P, v)); // i pochi punti lontanissimi restano sul bordo
     const pts = new Float32Array((c.points.length / 2) * 3);
     for (let i = 0; i < c.points.length / 2; i++) pts.set([clampP((c.points[2 * i] / c.scale) * P), clampP((c.points[2 * i + 1] / c.scale) * P), 0], i * 3);
     const pointGeo = new THREE.BufferGeometry();
     pointGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
-    const points = new THREE.Points(pointGeo, new THREE.PointsMaterial({ color: 0x64748b, size: 0.05, transparent: true, opacity: 0.8 }));
+    const points = new THREE.Points(pointGeo, new THREE.PointsMaterial({ color: hue.neutral500, size: 0.05, transparent: true, opacity: 0.8 }));
     const cents = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ transparent: true }), lab.rvq.k);
     for (let i = 0; i < lab.rvq.k; i++) {
       matrix.makeTranslation(clampP((c.centroids[2 * i] / c.scale) * P), clampP((c.centroids[2 * i + 1] / c.scale) * P), 0.03);
@@ -336,7 +337,7 @@ export function buildRvq(lab, initialStyle, styleIds) {
     }
     cents.instanceMatrix.needsUpdate = true;
     cents.instanceColor.needsUpdate = true;
-    const tag = label(`codebook ${k + 1}`, { size: 0.3, sub: k === 0 ? "il frame" : "il residuo", color: k === 0 ? "#e2e8f0" : "#cbd5e1" });
+    const tag = label(`codebook ${k + 1}`, { size: 0.3, sub: k === 0 ? "il frame" : "il residuo", color: k === 0 ? hue.neutral200 : hue.neutral300 });
     tag.position.set(0, P + 0.55, 0);
     holder.add(bg, edge, points, cents, tag);
     group.add(holder);
@@ -354,8 +355,8 @@ export function buildRvq(lab, initialStyle, styleIds) {
   const grid = tokenGrid(Q, T, { width: w, rowHeight: 0.62, gap: 0.12 });
   grid.group.position.y = -0.55;
   group.add(grid.group);
-  for (let k = 0; k < Q; k++) placeLabel(group, `cb ${k + 1}`, -w / 2 - 0.65, -0.55 + grid.rowY(k), 0, { size: 0.26, color: "#94a3b8" });
-  const gridTitle = label("Token: 4 numeri interi per ogni frame (uno ogni 20 ms)", { size: 0.32, color: "#e2e8f0" });
+  for (let k = 0; k < Q; k++) placeLabel(group, `cb ${k + 1}`, -w / 2 - 0.65, -0.55 + grid.rowY(k), 0, { size: 0.26, color: hue.neutral400 });
+  const gridTitle = label("Token: 4 numeri interi per ogni frame (uno ogni 20 ms)", { size: 0.32, color: hue.neutral200 });
   gridTitle.position.set(0, 1.35, 0);
   group.add(gridTitle);
   const frameMark = new THREE.Mesh(new THREE.BoxGeometry(grid.cell * 1.6, 3.2, 0.3), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }));
@@ -375,12 +376,12 @@ export function buildRvq(lab, initialStyle, styleIds) {
     ctx.font = "600 22px Inter, system-ui, sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = hue.neutral400;
     for (let i = 0; i < LENS; i++) ctx.fillText(`${lensState.start + i}`, padL + (i + 0.5) * cellW, 18);
     ctx.textAlign = "left";
     ctx.fillText("frame", 8, 18);
     for (let k = 0; k < Q; k++) {
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = hue.neutral400;
       ctx.textAlign = "left";
       ctx.fillText(`codebook ${k + 1}`, 8, 40 + (k + 0.5) * cellH);
       for (let i = 0; i < LENS; i++) {
@@ -388,14 +389,14 @@ export function buildRvq(lab, initialStyle, styleIds) {
         const x = padL + i * cellW + 3;
         const y = 40 + k * cellH + 3;
         const shown = t < lensState.rows[k];
-        ctx.fillStyle = shown ? tokenCss(codes[k * T + t]) : "#1e293b";
+        ctx.fillStyle = shown ? tokenCss(codes[k * T + t]) : hue.neutral800;
         ctx.globalAlpha = shown ? 0.9 : 0.6;
         ctx.beginPath();
         ctx.roundRect(x, y, cellW - 6, cellH - 6, 6);
         ctx.fill();
         ctx.globalAlpha = 1;
         if (shown) {
-          ctx.fillStyle = "#0b1220";
+          ctx.fillStyle = hue.night900;
           ctx.textAlign = "center";
           ctx.font = "700 24px 'JetBrains Mono', ui-monospace, monospace";
           ctx.fillText(String(codes[k * T + t]), x + (cellW - 6) / 2, y + (cellH - 6) / 2);
@@ -430,7 +431,7 @@ export function buildRvq(lab, initialStyle, styleIds) {
   function setCursor(k, t) {
     const on = k !== null && k !== undefined;
     cursor.visible = ring.visible = link.line.visible = frameMark.visible = on;
-    clouds.forEach((c, i) => c.edge.material.color.set(on && i === k ? 0xfbbf24 : 0x334155));
+    clouds.forEach((c, i) => c.edge.material.color.set(on && i === k ? hue.amber400 : hue.neutral700));
     if (!on) return;
     const c = clouds[k];
     const idx = styleOffset(style) + t;

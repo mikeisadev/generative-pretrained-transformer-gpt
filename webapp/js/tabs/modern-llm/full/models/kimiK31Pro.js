@@ -9,6 +9,7 @@
  * K3.1 è mostrato a parte (`params.addOn`).
  * Formato dei campi: full/models/index.js.
  */
+import { hue } from "../../../../core/theme.js";
 export const KIMI_K31_PRO = {
   id: "kimi-k3.1-pro",
   name: "Kimi K3.1 Pro",
@@ -51,14 +52,14 @@ export const KIMI_K31_PRO = {
     base: 1,
     kinds: "KKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMKKKMM",
     flags: {
-      dense: { layers: [1], label: "FFN densa", color: "#fbbf24" },
+      dense: { layers: [1], label: "FFN densa", color: hue.amber400 },
     },
-    segments: [{ id: "stack", label: "93 LAYER IBRIDI", sub: "69 KDA + 24 Gated MLA · globali ogni 4° layer e l'ultimo", from: 1, to: 93, color: "#38bdf8" }],
+    segments: [{ id: "stack", label: "93 LAYER IBRIDI", sub: "69 KDA + 24 Gated MLA · globali ogni 4° layer e l'ultimo", from: 1, to: 93, color: hue.sky400 }],
   },
 
   kinds: {
-    K: { label: "KDA", name: "Kimi Delta Attention (lineare)", color: "#2dd4bf", text: "Delta rule con decadimento per canale: uno stato fisso 128 × 128 per head, nessuna KV cache." },
-    M: { label: "Gated MLA", name: "Gated MLA + DSA (K3.1)", color: "#38bdf8", text: "Attention globale sul latente KV (512 + 64, NoPE) con gate d'uscita; in K3.1 l'indexer DSA sceglie 2.048 posizioni." },
+    K: { label: "KDA", name: "Kimi Delta Attention (lineare)", color: hue.teal400, text: "Delta rule con decadimento per canale: uno stato fisso 128 × 128 per head, nessuna KV cache." },
+    M: { label: "Gated MLA", name: "Gated MLA + DSA (K3.1)", color: hue.sky400, text: "Attention globale sul latente KV (512 + 64, NoPE) con gate d'uscita; in K3.1 l'indexer DSA sceglie 2.048 posizioni." },
   },
 
   params: {
@@ -79,22 +80,22 @@ export const KIMI_K31_PRO = {
   },
 
   input: [
-    { id: "tokenizer", title: "Tokenizer", sub: "163.840 voci", text: "160K voci come Kimi K2; template XTML con [open] [sep] [close].", params: 0, color: "#fbbf24" },
-    { id: "embedding", title: "Embedding", sub: "[163.840 × 7.168]", text: "Una riga da 7.168 numeri per token.", params: 1174405120, color: "#fbbf24" },
-    { id: "residual", title: "AttnRes", sub: "residuo sulla profondità", text: "Ogni layer legge con un'attention appresa le uscite dei blocchi da 12 layer precedenti.", params: 0, color: "#38bdf8", narrow: true },
+    { id: "tokenizer", title: "Tokenizer", sub: "163.840 voci", text: "160K voci come Kimi K2; template XTML con [open] [sep] [close].", params: 0, color: hue.amber400 },
+    { id: "embedding", title: "Embedding", sub: "[163.840 × 7.168]", text: "Una riga da 7.168 numeri per token.", params: 1174405120, color: hue.amber400 },
+    { id: "residual", title: "AttnRes", sub: "residuo sulla profondità", text: "Ogni layer legge con un'attention appresa le uscite dei blocchi da 12 layer precedenti.", params: 0, color: hue.sky400, narrow: true },
   ],
   output: [
-    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 0, color: "#e2e8f0", narrow: true },
-    { id: "head", title: "Head", sub: "[163.840 × 7.168]", text: "Un logit per ognuna delle 163.840 voci.", params: 1174405120, color: "#fbbf24" },
-    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token.", params: 0, color: "#4ade80", narrow: true },
+    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 0, color: hue.neutral200, narrow: true },
+    { id: "head", title: "Head", sub: "[163.840 × 7.168]", text: "Un logit per ognuna delle 163.840 voci.", params: 1174405120, color: hue.amber400 },
+    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token.", params: 0, color: hue.green400, narrow: true },
   ],
   branches: [
-    { id: "vision", title: "MoonViT-V2", sub: "27 layer · patch 14", text: "Visione nativa: merge 2 × 2, ≈ 401M parametri.", params: 401000000, approx: true, attach: "embedding", side: "top", color: "#fda4af" },
-    { id: "mtp", title: "Draft MTP", sub: "1 layer · draft EAGLE-3", text: "1 layer MTP rifinito come draft EAGLE-3; per K3.1 vLLM usa un draft DSpark esterno a 5 layer.", params: 0, attach: "last", side: "bottom", color: "#f472b6", external: true },
+    { id: "vision", title: "MoonViT-V2", sub: "27 layer · patch 14", text: "Visione nativa: merge 2 × 2, ≈ 401M parametri.", params: 401000000, approx: true, attach: "embedding", side: "top", color: hue.rose300 },
+    { id: "mtp", title: "Draft MTP", sub: "1 layer · draft EAGLE-3", text: "1 layer MTP rifinito come draft EAGLE-3; per K3.1 vLLM usa un draft DSpark esterno a 5 layer.", params: 0, attach: "last", side: "bottom", color: hue.pink400, external: true },
   ],
   caches: [
-    { id: "kv", title: "KV dei 24 layer MLA", sub: "27.648 B per token (BF16)", text: "24 layer × 576 valori; 13.824 B in FP8. K3.1 aggiunge le chiavi dell'indexer DSA.", layers: "M", color: "#22d3ee" },
-    { id: "state", title: "Stato KDA fisso", sub: "≈ 434 MB per sequenza (FP32)", text: "69 × 96 × 128 × 128 valori: non cresce con la lunghezza del contesto.", layers: "K", color: "#2dd4bf" },
+    { id: "kv", title: "KV dei 24 layer MLA", sub: "27.648 B per token (BF16)", text: "24 layer × 576 valori; 13.824 B in FP8. K3.1 aggiunge le chiavi dell'indexer DSA.", layers: "M", color: hue.cyan400 },
+    { id: "state", title: "Stato KDA fisso", sub: "≈ 434 MB per sequenza (FP32)", text: "69 × 96 × 128 × 128 valori: non cresce con la lunghezza del contesto.", layers: "K", color: hue.teal400 },
   ],
 
   pipeline: [

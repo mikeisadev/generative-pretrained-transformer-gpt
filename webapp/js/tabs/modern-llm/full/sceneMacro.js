@@ -15,11 +15,12 @@ import { arrow, bigBlock, flatBox, rectBox, textPlate } from "./draw.js";
 import { bigPrecisions, MACRO_WEIGHTS } from "./layout.js";
 import { formatCount, formatGB, formatShare } from "./model.js";
 import { label } from "../../../core/visuals.js";
+import { hue } from "../../../core/theme.js";
 
 /** Colori delle fasi: addestramento (verde), pesi (ambra, come i pesi appresi del corso), uso (ciano). */
-const STAGE_COLORS = { data: "#4ade80", pretrain: "#4ade80", context: "#4ade80", post: "#4ade80", weights: "#fbbf24", deploy: "#22d3ee", infer: "#22d3ee" };
+const STAGE_COLORS = { data: hue.green400, pretrain: hue.green400, context: hue.green400, post: hue.green400, weights: hue.amber400, deploy: hue.cyan400, infer: hue.cyan400 };
 /** Colori delle precisioni (gli stessi del pannello "Pesi" e dei grafici). */
-export const DTYPE_COLORS = { MXFP4: "#a78bfa", FP8: "#22d3ee", E8M0: "#64748b", BF16: "#fbbf24", FP32: "#f472b6" };
+export const DTYPE_COLORS = { MXFP4: hue.violet400, FP8: hue.cyan400, E8M0: hue.neutral500, BF16: hue.amber400, FP32: hue.pink400 };
 
 export function buildMacro(group, model, layout, totals) {
   const anchors = new Map();
@@ -28,28 +29,28 @@ export function buildMacro(group, model, layout, totals) {
   /** Sulla fase solo la prima frase: la Panoramica si legge da lontano; il resto è nelle azioni e nei pannelli. */
   const firstSentence = (text) => text.split(/(?<=\.)\s/)[0];
 
-  const title = label(`La vita di ${model.name}: dai dati al token`, { size: 15 * k, color: "#e2e8f0" });
+  const title = label(`La vita di ${model.name}: dai dati al token`, { size: 15 * k, color: hue.neutral200 });
   title.position.set(layout.title.x, layout.title.y, 0);
   group.add(title);
 
   model.pipeline.forEach((stage, i) => {
     const r = layout.stages[i];
-    const block = bigBlock(group, { title: stage.title, subtitle: stage.sub, text: firstSentence(stage.text), color: STAGE_COLORS[stage.id] ?? "#38bdf8" }, { x: r.x, y: r.y, w: r.w, h: r.h, S: 27 * k });
+    const block = bigBlock(group, { title: stage.title, subtitle: stage.sub, text: firstSentence(stage.text), color: STAGE_COLORS[stage.id] ?? hue.sky400 }, { x: r.x, y: r.y, w: r.w, h: r.h, S: 27 * k });
     stageBlocks.set(stage.id, block);
     anchors.set(`macro:${stage.id}`, rectBox(r, 4 * k));
     if (i > 0) {
       const prev = layout.stages[i - 1];
-      arrow(group, [[prev.x + prev.w / 2 + 1.5 * k, 0], [r.x - r.w / 2 - 1.5 * k, 0]], { color: 0x67e8f9, radius: 0.9 * k, head: 5 * k, z: 0.5 });
+      arrow(group, [[prev.x + prev.w / 2 + 1.5 * k, 0], [r.x - r.w / 2 - 1.5 * k, 0]], { color: hue.cyan300, radius: 0.9 * k, head: 5 * k, z: 0.5 });
     }
     // pillole "da verificare" sotto la fase: il valore dubbio con la parola chiave
     const doubts = (stage.unverified ?? []).map((id) => model.unverified.find((u) => u.id === id)).filter(Boolean);
     doubts.forEach((u, j) => {
-      const plate = textPlate({ w: r.w * 0.98, h: 10 * k, size: 4.6 * k, align: "center", lines: [{ text: `${UNVERIFIED_LABEL}: ${u.value}`, color: "#fde68a", bold: true }], background: "rgba(120, 53, 15, 0.55)", border: "#f59e0b" });
+      const plate = textPlate({ w: r.w * 0.98, h: 10 * k, size: 4.6 * k, align: "center", lines: [{ text: `${UNVERIFIED_LABEL}: ${u.value}`, color: hue.amber200, bold: true }], background: "rgba(120, 53, 15, 0.55)", border: hue.amber500 });
       plate.place(group, r.x, r.y - r.h / 2 - 7.5 * k - j * 11.5 * k, 0.4);
     });
     // passi del post-training (SFT → RL → OPD) come pillole sotto la fase
     if (stage.steps) {
-      const plate = textPlate({ w: r.w * 0.98, h: 11 * k, size: 6 * k, align: "center", mono: true, lines: [{ text: stage.steps.join("  →  "), color: "#bbf7d0", bold: true }], background: "rgba(20, 83, 45, 0.6)", border: "#4ade80" });
+      const plate = textPlate({ w: r.w * 0.98, h: 11 * k, size: 6 * k, align: "center", mono: true, lines: [{ text: stage.steps.join("  →  "), color: hue.green200, bold: true }], background: "rgba(20, 83, 45, 0.6)", border: hue.green400 });
       plate.place(group, r.x, r.y - r.h / 2 - 8 * k - doubts.length * 11.5 * k, 0.4);
     }
   });
@@ -66,7 +67,7 @@ export function buildMacro(group, model, layout, totals) {
     let x = weights.x - weights.w / 2;
     for (const p of model.precision) {
       const w = (p.gb / total) * weights.w;
-      const mesh = flatBox(group, { x: x + w / 2, y: barY, w: Math.max(0.15, w - 0.25 * k), h: barH, d: 0.6 }, { color: DTYPE_COLORS[p.dtype] ?? "#94a3b8", emissive: DTYPE_COLORS[p.dtype] ?? "#94a3b8", intensity: 0.15 });
+      const mesh = flatBox(group, { x: x + w / 2, y: barY, w: Math.max(0.15, w - 0.25 * k), h: barH, d: 0.6 }, { color: DTYPE_COLORS[p.dtype] ?? hue.neutral400, emissive: DTYPE_COLORS[p.dtype] ?? hue.neutral400, intensity: 0.15 });
       precisionBars.push({ mesh, x0: x, w });
       x += w;
     }
@@ -75,7 +76,7 @@ export function buildMacro(group, model, layout, totals) {
       w: weights.w,
       h: W.legendHead * k + big.length * W.legendLine * k,
       size: 4.6 * k,
-      lines: [{ text: `${formatGB(total)}${model.precision.some((p) => p.estimate) ? " (stima)" : ""} per precisione:`, color: "#e2e8f0", bold: true }, ...big.map((p) => ({ text: `${p.dtype} · ${p.what}: ${formatGB(p.gb)}`, color: DTYPE_COLORS[p.dtype] }))],
+      lines: [{ text: `${formatGB(total)}${model.precision.some((p) => p.estimate) ? " (stima)" : ""} per precisione:`, color: hue.neutral200, bold: true }, ...big.map((p) => ({ text: `${p.dtype} · ${p.what}: ${formatGB(p.gb)}`, color: DTYPE_COLORS[p.dtype] }))],
     });
     const legendY = barY - barH / 2 - legend.opts.h / 2 - W.legendGap * k;
     legend.place(group, weights.x, legendY, 0.4);
@@ -87,8 +88,8 @@ export function buildMacro(group, model, layout, totals) {
 
   // schede di sintesi in basso
   const notes = [
-    ["capabilities", layout.capabilities, MACRO_NOTES.capabilities.title, MACRO_NOTES.capabilities.text, "#c084fc"],
-    ["weights-share", layout.weightsShare, MACRO_NOTES.weightsShare.title, MACRO_NOTES.weightsShare.text.replace("{{share}}", formatShare(totals.components.find((c) => c.id === "routed")?.share ?? 0)), "#fbbf24"],
+    ["capabilities", layout.capabilities, MACRO_NOTES.capabilities.title, MACRO_NOTES.capabilities.text, hue.purple400],
+    ["weights-share", layout.weightsShare, MACRO_NOTES.weightsShare.title, MACRO_NOTES.weightsShare.text.replace("{{share}}", formatShare(totals.components.find((c) => c.id === "routed")?.share ?? 0)), hue.amber400],
   ];
   for (const [id, r, noteTitle, text, color] of notes) {
     const subtitle = id === "weights-share" ? `${formatCount(totals.backbone, { digits: 2 })} nel backbone · ${formatShare(totals.components[0]?.share ?? 0)} in ${totals.components[0]?.label.toLowerCase() ?? ""}` : "5 fatti, ognuno con la sua cautela";

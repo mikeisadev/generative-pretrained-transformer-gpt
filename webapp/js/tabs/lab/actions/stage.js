@@ -20,6 +20,7 @@ import { prefersReducedMotion } from "../../../core/dom.js";
 import { Board } from "./board.js";
 import { Card, LABEL_PX, TokenStrip } from "./cards.js";
 import { cardRect, codeAboveBoard, deskLayout, framePose, padRect, zAbove } from "./plan.js";
+import { hue } from "../../../core/theme.js";
 
 /** Comandi fluttuanti in alto nello stage: la camera non inquadra lì sotto. */
 const TOP_OVERLAYS = ".sidebar-toggle, .lod-switch, .stage-toolbar, .charts-fab, .rep-switch";
@@ -287,7 +288,7 @@ export class ActionStage {
   }
 
   /** Linee luminose tra punti del mondo (es. dalla fine di una riga di W alla cella del risultato). */
-  link(segments, { color = 0xfde047 } = {}) {
+  link(segments, { color = hue.yellow300 } = {}) {
     if (this.links) {
       this.links.removeFromParent();
       this.links.geometry.dispose();
@@ -324,7 +325,7 @@ export class ActionStage {
   }
 
   /** Riquadri luminosi attorno a rettangoli del mondo (es. la riga γ della scena, il nodo della ReLU). */
-  outline(rects, { color = 0xfde047, pad = 0.02, z = null } = {}) {
+  outline(rects, { color = hue.yellow300, pad = 0.02, z = null } = {}) {
     const list = (Array.isArray(rects) ? rects : [rects]).filter(Boolean);
     z ??= Math.max(...list.map((r) => zAbove(this.scene.layout?.boxes, r, { lift: 0.004 })), 0);
     if (this.outlines) {

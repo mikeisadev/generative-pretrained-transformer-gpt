@@ -5,6 +5,7 @@
  */
 import { BOARD_H, BOARD_W, INK } from "./board.js";
 import { cumulative, scaledScores, visibleChar } from "./math.js";
+import { hue } from "../../../core/theme.js";
 
 const PAD = 44;
 const fmt = (v, d = 3) => (Number.isFinite(v) ? v.toFixed(d).replace(".", ",") : v === -Infinity ? "−∞" : String(v));
@@ -265,9 +266,9 @@ export function drawWheel(board, run, k = 0, { title } = {}) {
     const a = x0 + cum[i] * w;
     const b = x0 + cum[i + 1] * w;
     if (b - a < 0.5) continue;
-    g.fillStyle = i === s.id ? INK.warm : i % 2 ? "#334155" : "#475569";
+    g.fillStyle = i === s.id ? INK.warm : i % 2 ? hue.neutral700 : hue.neutral600;
     g.fillRect(a, top, Math.max(1, b - a - 1), h);
-    if (ids.has(i) && b - a > 26) board.label(visibleChar(run.vocab[i]), (a + b) / 2, top + h / 2 - 20, { size: 34, weight: 700, mono: true, align: "center", color: i === s.id ? "#0f172a" : INK.text });
+    if (ids.has(i) && b - a > 26) board.label(visibleChar(run.vocab[i]), (a + b) / 2, top + h / 2 - 20, { size: 34, weight: 700, mono: true, align: "center", color: i === s.id ? hue.neutral900 : INK.text });
   }
   board.label("0", x0, top + h + 10, { size: 26, color: INK.muted });
   board.label("1", x0 + w, top + h + 10, { size: 26, color: INK.muted, align: "right" });

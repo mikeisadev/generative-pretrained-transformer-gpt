@@ -4,6 +4,7 @@
  */
 import { BOARD_H, BOARD_W, INK } from "./board.js";
 import { visibleChar } from "./math.js";
+import { hue } from "../../../core/theme.js";
 
 const PAD = 44;
 const fmt = (v, d = 3) => v.toFixed(d).replace(".", ",");
@@ -89,7 +90,7 @@ export function drawLoss(board, m) {
   const n = 14;
   const items = [];
   for (let t = 0; t < n; t++) {
-    items.push({ label: `«${visibleChar(m.vocab[w.x[t]])}»→«${visibleChar(m.vocab[w.y[t]])}»`, value: pw.perPosition[t], color: pw.targetProb[t] > 0.3 ? "#15803d" : pw.targetProb[t] > 0.05 ? "#a16207" : "#b91c1c" });
+    items.push({ label: `«${visibleChar(m.vocab[w.x[t]])}»→«${visibleChar(m.vocab[w.y[t]])}»`, value: pw.perPosition[t], color: pw.targetProb[t] > 0.3 ? hue.green700 : pw.targetProb[t] > 0.05 ? hue.yellow700 : hue.red700 });
   }
   board.label("finestra 0, prime 14 posizioni: −ln p(target)", PAD, y + 160, { size: 28, weight: 600 });
   board.bars(PAD, y + 205, BOARD_W - 2 * PAD, BOARD_H - y - 240, items, { min: 0, format: (v) => `${fmt(v, 2)}  (p = ${fmt(Math.exp(-v), 3)})`, labelWidth: 190, valueWidth: 300 });
@@ -106,7 +107,7 @@ export function drawLogitGrad(board, m) {
   board.bars(PAD, y + 54, BOARD_W - 2 * PAD, BOARD_H - y - 90, order.map((id) => ({ label: `«${visibleChar(m.vocab[id])}»`, value: grad[id] * predictions(m), highlight: id === target })), {
     format: (v) => fmt(v, 3),
     labelWidth: 110,
-    color: "#be185d",
+    color: hue.pink700,
     highlightColor: INK.good,
   });
   board.label(`valori moltiplicati per ${predictions(m)} per leggerli meglio`, BOARD_W - PAD, BOARD_H - 46, { size: 22, color: INK.muted, align: "right" });
@@ -117,7 +118,7 @@ export function drawBackward(board, m) {
     "6. Backward: l'errore torna indietro",
     `loss.backward() applica la regola della catena dall'uscita fino agli embedding. Ogni gruppo di pesi riceve il suo gradiente: qui la norma VERA misurata allo step ${m.gradStep} del training registrato. Le particelle più luminose = gradiente più forte.`,
   );
-  const items = m.groups.map((g) => ({ label: g.replace("blocks.", "b").replace("_embedding", " emb"), value: m.gradByGroup[g], color: "#be185d" }));
+  const items = m.groups.map((g) => ({ label: g.replace("blocks.", "b").replace("_embedding", " emb"), value: m.gradByGroup[g], color: hue.pink700 }));
   board.bars(PAD, y + 10, BOARD_W - 2 * PAD, BOARD_H - y - 40, items, { min: 0, format: (v) => fmt(v, 3), labelWidth: 230 });
 }
 
@@ -130,7 +131,7 @@ export function drawOptimizer(board, m) {
   const logs = m.groups.map((g) => Math.log10(m.updateByGroup[g]));
   const lo = Math.floor(Math.min(...logs, -3.5));
   const hi = Math.ceil(Math.max(...logs, -2.5));
-  const items = m.groups.map((g, i) => ({ label: g.replace("blocks.", "b").replace("_embedding", " emb"), value: logs[i] - lo, color: "#7c3aed" }));
+  const items = m.groups.map((g, i) => ({ label: g.replace("blocks.", "b").replace("_embedding", " emb"), value: logs[i] - lo, color: hue.violet600 }));
   board.label("rapporto update/peso per gruppo, scala logaritmica (riferimento CS231n: circa 1e-3)", PAD, y, { size: 26, weight: 600 });
   board.bars(PAD, y + 44, BOARD_W - 2 * PAD, BOARD_H - y - 80, items, { min: 0, max: hi - lo, format: (v) => sci(10 ** (v + lo)), labelWidth: 230 });
   const left = PAD + 230;

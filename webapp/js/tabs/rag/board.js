@@ -10,32 +10,33 @@
  */
 import * as THREE from "three";
 import { roundRect } from "../../core/diagram.js";
+import { hue } from "../../core/theme.js";
 
 export const MONO = '"JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace';
 export const SANS = "Inter, system-ui, sans-serif";
 
 /** Stili degli intervalli evidenziati (colori leggibili su sfondo scuro). */
 export const MARKS = {
-  removed: { color: "#fca5a5", bg: "rgba(239,68,68,0.18)", strike: "#f87171" },
-  hyphen: { color: "#fde68a", bg: "rgba(250,204,21,0.30)" },
-  joined: { color: "#e2e8f0", bg: "rgba(34,211,238,0.14)" },
-  spaces: { color: "#fde68a", bg: "rgba(250,204,21,0.45)" },
-  flagged: { color: "#fed7aa", bg: "rgba(249,115,22,0.30)", underline: "#fb923c" },
-  added: { color: "#bbf7d0", bg: "rgba(34,197,94,0.20)" },
-  tokenA: { color: "#dbeafe", bg: "rgba(56,189,248,0.16)" },
-  tokenB: { color: "#dbeafe", bg: "rgba(129,140,248,0.22)" },
-  chunk0: { color: "#e0f2fe", bg: "rgba(56,189,248,0.22)" },
-  chunk1: { color: "#dcfce7", bg: "rgba(74,222,128,0.22)" },
-  chunk2: { color: "#fef3c7", bg: "rgba(251,191,36,0.22)" },
-  dim: { color: "#64748b" },
-  cut: { color: "#fecaca", bg: "rgba(239,68,68,0.55)" },
+  removed: { color: hue.red300, bg: "rgba(239,68,68,0.18)", strike: hue.red400 },
+  hyphen: { color: hue.amber200, bg: "rgba(250,204,21,0.30)" },
+  joined: { color: hue.neutral200, bg: "rgba(34,211,238,0.14)" },
+  spaces: { color: hue.amber200, bg: "rgba(250,204,21,0.45)" },
+  flagged: { color: hue.orange200, bg: "rgba(249,115,22,0.30)", underline: hue.orange400 },
+  added: { color: hue.green200, bg: "rgba(34,197,94,0.20)" },
+  tokenA: { color: hue.blue100, bg: "rgba(56,189,248,0.16)" },
+  tokenB: { color: hue.blue100, bg: "rgba(129,140,248,0.22)" },
+  chunk0: { color: hue.sky100, bg: "rgba(56,189,248,0.22)" },
+  chunk1: { color: hue.green100, bg: "rgba(74,222,128,0.22)" },
+  chunk2: { color: hue.amber100, bg: "rgba(251,191,36,0.22)" },
+  dim: { color: hue.neutral500 },
+  cut: { color: hue.red200, bg: "rgba(239,68,68,0.55)" },
 };
 
 /** Colori dei chunk: i token pari e dispari di uno stesso chunk alternano due intensità. */
 export const CHUNK_RGB = ["56,189,248", "74,222,128", "251,191,36", "244,114,182"];
 CHUNK_RGB.forEach((rgb, k) => {
-  MARKS[`c${k}e`] = { color: "#f1f5f9", bg: `rgba(${rgb},0.30)` };
-  MARKS[`c${k}o`] = { color: "#f1f5f9", bg: `rgba(${rgb},0.16)` };
+  MARKS[`c${k}e`] = { color: hue.neutral100, bg: `rgba(${rgb},0.30)` };
+  MARKS[`c${k}o`] = { color: hue.neutral100, bg: `rgba(${rgb},0.16)` };
 });
 
 export class Board {
@@ -86,7 +87,7 @@ export class Board {
 export { roundRect };
 
 /** Sfondo di un pannello con bordo e titolo opzionale; restituisce la y da cui scrivere. */
-export function panel(ctx, W, H, { title = "", subtitle = "", border = "#334155", fill = "rgba(11,18,32,0.96)", accent = "#7dd3fc" } = {}) {
+export function panel(ctx, W, H, { title = "", subtitle = "", border = hue.neutral700, fill = "rgba(11,18,32,0.96)", accent = hue.sky300 } = {}) {
   const pad = Math.round(W * 0.025);
   roundRect(ctx, 2, 2, W - 4, H - 4, Math.min(24, H * 0.05));
   ctx.fillStyle = fill;
@@ -104,7 +105,7 @@ export function panel(ctx, W, H, { title = "", subtitle = "", border = "#334155"
     y += px * 1.25;
     if (subtitle) {
       ctx.font = `500 ${Math.round(px * 0.62)}px ${SANS}`;
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = hue.neutral400;
       ctx.fillText(subtitle, pad, y, W - 2 * pad);
       y += px * 0.85;
     }
@@ -150,7 +151,7 @@ export function wrapOffsets(text, cols) {
  * @param {boolean} [o.fit] riduce il font se il testo non sta in altezza
  * @returns {{lines: number, overflow: boolean}}
  */
-export function richText(ctx, text, box, { ranges = [], cols = 60, color = "#cbd5e1", markers = [], lineGap = 1.42, eol = null, fit = false } = {}) {
+export function richText(ctx, text, box, { ranges = [], cols = 60, color = hue.neutral300, markers = [], lineGap = 1.42, eol = null, fit = false } = {}) {
   ctx.font = `400 100px ${MONO}`;
   const charRatio = ctx.measureText("M").width / 100;
   let px = Math.max(8, Math.floor(box.w / (cols * charRatio)));
@@ -200,15 +201,15 @@ export function richText(ctx, text, box, { ranges = [], cols = 60, color = "#cbd
     const eolStyle = eol?.(line);
     if (eolStyle) {
       const x = box.x + (line.end - line.start) * cw + cw * 0.3;
-      ctx.fillStyle = MARKS[eolStyle]?.bg ?? "#22d3ee";
+      ctx.fillStyle = MARKS[eolStyle]?.bg ?? hue.cyan400;
       ctx.fillRect(x - cw * 0.15, y - px * 0.12, cw * 1.3, lh * 0.92);
-      ctx.fillStyle = "#67e8f9";
+      ctx.fillStyle = hue.cyan300;
       ctx.fillText("⏎", x, y);
     }
     for (const m of markers) {
       if (m.index >= line.start && m.index <= line.end) {
         const x = box.x + (m.index - line.start) * cw;
-        ctx.fillStyle = MARKS[m.style]?.bg ?? "#ef4444";
+        ctx.fillStyle = MARKS[m.style]?.bg ?? hue.red500;
         ctx.fillRect(x - 2, y - px * 0.3, 5, lh * 1.1);
       }
     }
@@ -216,14 +217,14 @@ export function richText(ctx, text, box, { ranges = [], cols = 60, color = "#cbd
     drawn++;
   }
   if (drawn < lines.length) {
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = hue.neutral500;
     ctx.fillText("…", box.x, Math.min(y, box.y + box.h - lh * 0.5));
   }
   return { lines: drawn, overflow: drawn < lines.length, lineHeight: lh, fontPx: px };
 }
 
 /** Testo proporzionale a capo automatico (per didascalie dentro le lavagne). */
-export function paragraph(ctx, text, x, y, w, { px = 22, color = "#e2e8f0", weight = 400, font = SANS, lineGap = 1.35, maxLines = 99 } = {}) {
+export function paragraph(ctx, text, x, y, w, { px = 22, color = hue.neutral200, weight = 400, font = SANS, lineGap = 1.35, maxLines = 99 } = {}) {
   ctx.font = `${weight} ${px}px ${font}`;
   ctx.fillStyle = color;
   ctx.textBaseline = "top";
@@ -251,15 +252,15 @@ export function paragraph(ctx, text, x, y, w, { px = 22, color = "#e2e8f0", weig
 /** Cornice di una finestra del browser (il frontend React del corso); restituisce l'area utile. */
 export function browserFrame(ctx, W, H, { url = "localhost:5173", title = "Gestionale" } = {}) {
   roundRect(ctx, 2, 2, W - 4, H - 4, 18);
-  ctx.fillStyle = "#0b1220";
+  ctx.fillStyle = hue.night900;
   ctx.fill();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = "#475569";
+  ctx.strokeStyle = hue.neutral600;
   ctx.stroke();
   const bar = Math.round(H * 0.085);
-  ctx.fillStyle = "#1e293b";
+  ctx.fillStyle = hue.neutral800;
   ctx.fillRect(4, 4, W - 8, bar);
-  ["#f87171", "#facc15", "#4ade80"].forEach((c, i) => {
+  [hue.red400, hue.yellow400, hue.green400].forEach((c, i) => {
     ctx.beginPath();
     ctx.arc(bar * 0.6 + i * bar * 0.55, 4 + bar / 2, bar * 0.17, 0, Math.PI * 2);
     ctx.fillStyle = c;
@@ -267,7 +268,7 @@ export function browserFrame(ctx, W, H, { url = "localhost:5173", title = "Gesti
   });
   const px = Math.round(bar * 0.42);
   ctx.font = `500 ${px}px ${MONO}`;
-  ctx.fillStyle = "#94a3b8";
+  ctx.fillStyle = hue.neutral400;
   ctx.textBaseline = "middle";
   ctx.fillText(`${url}  ·  ${title} (React)`, bar * 2.4, 4 + bar / 2, W - bar * 3);
   ctx.textBaseline = "top";
@@ -276,7 +277,7 @@ export function browserFrame(ctx, W, H, { url = "localhost:5173", title = "Gesti
 }
 
 /** Etichetta "pillola" colorata (es. badge "da rivedere"). */
-export function pill(ctx, text, x, y, { px = 20, color = "#0f172a", bg = "#fb923c" } = {}) {
+export function pill(ctx, text, x, y, { px = 20, color = hue.neutral900, bg = hue.orange400 } = {}) {
   ctx.font = `700 ${px}px ${SANS}`;
   const w = ctx.measureText(text).width + px;
   roundRect(ctx, x, y, w, px * 1.5, px * 0.75);

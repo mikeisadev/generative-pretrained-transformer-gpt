@@ -7,6 +7,7 @@ import { fmt } from "../../core/dom.js";
 import { ensureLab, latentGrid } from "./lab.js";
 import { fillGaussian, meanStd, mulberry32, samplingTimesteps, SCHEDULES } from "./math.js";
 import { ChannelTexture, RGBTexture } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 const f2 = (x) => fmt(x, 2);
 const SIM_NOTE = "Simulazione didattica: questo denoiser conosce già l'immagine finale.\nQuello vero è una rete addestrata (U-Net o DiT) che la deve indovinare.";
@@ -85,9 +86,9 @@ export function generateAction(tab) {
       lab.panel("ec", { texture: texEc.texture, x: -10.5, y: -4.4, w: 5.5, title: "ε con il prompt", titleHeight: 0.95 });
       gridEps = latentGrid(lab, "e", 2.5, 1, 9, `ε̂ = ε_u + s·(ε_c − ε_u)\ns = ${fmt(traj.scale, 1)}`, 1);
       lab.panel("preview", { texture: texPreview.texture, x: 18, y: 1, w: 12, title: "anteprima di ẑ_0", titleHeight: 1 });
-      lab.text("status", "", -2.5, 15.5, { height: 1.3, color: "#fde68a" });
-      lab.text("note", SIM_NOTE, -2.5, -11.8, { height: 0.85, color: "#fca5a5" });
-      lab.text("canale", "(canale 0)", -10.5, -7.9, { height: 0.6, color: "#94a3b8" });
+      lab.text("status", "", -2.5, 15.5, { height: 1.3, color: hue.amber200 });
+      lab.text("note", SIM_NOTE, -2.5, -11.8, { height: 0.85, color: hue.red300 });
+      lab.text("canale", "(canale 0)", -10.5, -7.9, { height: 0.6, color: hue.neutral400 });
       lab.show();
       invalidateDisplay();
       tab.plots.resetGeneration();

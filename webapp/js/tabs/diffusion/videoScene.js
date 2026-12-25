@@ -13,6 +13,7 @@ import { avgPool, renderScene, sceneVariant } from "./imagery.js";
 import { mulberry32 } from "./math.js";
 import { PALETTE, instancedBoxes, lineSegments, placeLabel, recolor, texturedPlane } from "./shapes.js";
 import { DynamicLabel, RGBTexture } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 export const FRAMES = 16;
 export const FRAME_SIZE = 64;
@@ -65,7 +66,7 @@ export function buildVideoScene() {
   const vaeItems = [0, 1, 2].map((i) => ({ x: -29.5 + i * 2.2, y: 1, z: 0, sx: 1.2, sy: 6 - i * 1.5, sz: 5 - i * 1.2, color: PALETTE.vae }));
   const vaeGroup = new THREE.Group();
   vaeGroup.add(instancedBoxes(vaeItems));
-  placeLabel(vaeGroup, "VAE 3D causale", -27.3, 7.4, 0, { size: 0.95, color: "#7dd3fc", sub: "encoder: 4× tempo, 8× spazio" });
+  placeLabel(vaeGroup, "VAE 3D causale", -27.3, 7.4, 0, { size: 0.95, color: hue.sky300, sub: "encoder: 4× tempo, 8× spazio" });
   group.add(vaeGroup);
   registry.set("videoVae", vaeGroup);
 
@@ -98,7 +99,7 @@ export function buildVideoScene() {
       gridPairs.push([new THREE.Vector3(cx - LAT.w / 2, cy + t, z), new THREE.Vector3(cx + LAT.w / 2, cy + t, z)]);
     }
   }
-  const patchGrid = lineSegments(gridPairs, 0xe2e8f0, { opacity: 0.7 });
+  const patchGrid = lineSegments(gridPairs, hue.neutral200, { opacity: 0.7 });
   patchGrid.visible = false; // compare con il passo "patch spazio-temporali"
   latentGroup.add(patchGrid);
   group.add(latentGroup);
@@ -112,16 +113,16 @@ export function buildVideoScene() {
     for (let r = 0; r < GRID; r++)
       for (let c = 0; c < GRID; c++) {
         tokenPosition(f, r, c, p);
-        tokenItems.push({ x: p.x, y: p.y, z: p.z, sx: 0.5, sy: 0.5, sz: 0.5, color: [0x22d3ee, 0x38bdf8, 0x818cf8, 0xc084fc][f], f, r, c });
+        tokenItems.push({ x: p.x, y: p.y, z: p.z, sx: 0.5, sy: 0.5, sz: 0.5, color: [hue.cyan400, hue.sky400, hue.indigo400, hue.purple400][f], f, r, c });
       }
   const tokens = instancedBoxes(tokenItems);
   tokens.visible = false;
   group.add(tokens);
-  const seqLabel = placeLabel(group, "sequenza di 64 token (4 latenti × 16 patch)", -12, -11, 0, { size: 0.8, color: "#67e8f9" });
+  const seqLabel = placeLabel(group, "sequenza di 64 token (4 latenti × 16 patch)", -12, -11, 0, { size: 0.8, color: hue.cyan300 });
   seqLabel.visible = false;
 
   // linee di attention da un token "query" (max TOKENS − 1 segmenti, una sola draw call)
-  const attention = lineSegments([], 0xfde68a, { opacity: 1, maxSegments: TOKENS });
+  const attention = lineSegments([], hue.amber200, { opacity: 1, maxSegments: TOKENS });
   attention.material.depthTest = false; // le linee restano visibili anche dietro ai piani
   attention.renderOrder = 20;
   group.add(attention);
@@ -129,16 +130,16 @@ export function buildVideoScene() {
   // --- denoiser video
   const blockItems = [
     { x: 6, y: -2.2, z: 0, sx: 2.2, sy: 2.4, sz: 3.6, color: PALETTE.attn, kind: "spatial" },
-    { x: 6, y: 0.6, z: 0, sx: 2.2, sy: 2.4, sz: 3.6, color: 0x22d3ee, kind: "temporal" },
+    { x: 6, y: 0.6, z: 0, sx: 2.2, sy: 2.4, sz: 3.6, color: hue.cyan400, kind: "temporal" },
     { x: 6, y: 3.4, z: 0, sx: 2.2, sy: 2.4, sz: 3.6, color: PALETTE.resnet, kind: "mlp" },
   ];
   const denoiser = new THREE.Group();
   const blockMesh = instancedBoxes(blockItems);
   denoiser.add(blockMesh);
-  placeLabel(denoiser, "Transformer", 6, 7.4, 0, { size: 0.95, color: "#fde68a", sub: "× N blocchi, T passi" });
-  placeLabel(denoiser, "spaziale", 9.3, -2.2, 0, { size: 0.62, color: "#c4b5fd" });
-  placeLabel(denoiser, "temporale", 9.3, 0.6, 0, { size: 0.62, color: "#67e8f9" });
-  placeLabel(denoiser, "MLP", 8.6, 3.4, 0, { size: 0.62, color: "#fcd34d" });
+  placeLabel(denoiser, "Transformer", 6, 7.4, 0, { size: 0.95, color: hue.amber200, sub: "× N blocchi, T passi" });
+  placeLabel(denoiser, "spaziale", 9.3, -2.2, 0, { size: 0.62, color: hue.violet300 });
+  placeLabel(denoiser, "temporale", 9.3, 0.6, 0, { size: 0.62, color: hue.cyan300 });
+  placeLabel(denoiser, "MLP", 8.6, 3.4, 0, { size: 0.62, color: hue.amber300 });
   group.add(denoiser);
   registry.set("videoDenoiser", denoiser);
 
@@ -172,13 +173,13 @@ export function buildVideoScene() {
     indep.push({ data: a, tex: ta });
     joint.push({ data: b, tex: tb });
   }
-  placeLabel(compare, "Un frame alla volta, ognuno per conto suo", 43.3, 6.1, 0, { size: 0.8, color: "#fca5a5" });
-  placeLabel(compare, "Tutti i frame insieme", 43.3, 0.5, 0, { size: 0.8, color: "#86efac" });
-  placeLabel(compare, "simulazione didattica", 43.3, -4.8, 0, { size: 0.62, color: "#94a3b8" });
+  placeLabel(compare, "Un frame alla volta, ognuno per conto suo", 43.3, 6.1, 0, { size: 0.8, color: hue.red300 });
+  placeLabel(compare, "Tutti i frame insieme", 43.3, 0.5, 0, { size: 0.8, color: hue.green300 });
+  placeLabel(compare, "simulazione didattica", 43.3, -4.8, 0, { size: 0.62, color: hue.neutral400 });
   group.add(compare);
   registry.set("videoCompare", compare);
 
-  placeLabel(group, "Video: tutti i frame nascono insieme", 2, 15, 0, { size: 1.9, color: "#e2e8f0" });
+  placeLabel(group, "Video: tutti i frame nascono insieme", 2, 15, 0, { size: 1.9, color: hue.neutral200 });
 
   // --- metodi per le azioni (nessuna allocazione nei metodi chiamati a ogni frame)
   const m = new THREE.Matrix4();
@@ -250,7 +251,7 @@ export function buildVideoScene() {
         if (!mode) return it.color;
         if (i === query) return 0xffffff;
         const seen = mode === "full" || (mode === "spatial" && it.f === qi.f) || (mode === "temporal" && it.r === qi.r && it.c === qi.c);
-        return seen ? hex : 0x334155;
+        return seen ? hex : hue.neutral700;
       });
       return n;
     },

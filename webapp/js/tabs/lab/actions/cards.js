@@ -13,11 +13,12 @@ import { roundRect } from "../../../core/diagram.js";
 import { NumericMatrix } from "../../../core/matrixNumbers.js";
 import { CELL } from "../scene/layout.js";
 import { LabelAtlas, disposeLabelMesh, labelMesh } from "../scene/labels.js";
+import { hue } from "../../../core/theme.js";
 
 const FONT = `600 64px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`;
 const MONO = `500 56px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-export const CARD_COLORS = Object.freeze({ input: "#38bdf8", output: "#4ade80", product: "#fbbf24", grad: "#f472b6", mask: "#94a3b8", probs: "#a78bfa" });
-const MARK_COLOR = 0xfde047;
+export const CARD_COLORS = Object.freeze({ input: hue.sky400, output: hue.green400, product: hue.amber400, grad: hue.pink400, mask: hue.neutral400, probs: hue.violet400 });
+const MARK_COLOR = hue.yellow300;
 /** Ordine di disegno: foglio, celle (numeri +1), bordo, marcature, etichetta. Sopra la scena (velo dei pesi: +3). */
 const ORDER = { plate: 9, cells: 10, border: 12, mark: 13, label: 12 };
 
@@ -34,7 +35,7 @@ export const LABEL_PX = 15;
  * Un'etichetta di testo (canvas) su una "pillola" scura: un piano unitario da scalare (larghezza =
  * altezza × userData.aspect). Il testo è disegnato con fillText: nessun HTML.
  */
-export function textPlane(text, { color = "#e2e8f0", mono = false, createCanvas = () => document.createElement("canvas") } = {}) {
+export function textPlane(text, { color = hue.neutral200, mono = false, createCanvas = () => document.createElement("canvas") } = {}) {
   const canvas = createCanvas();
   const ctx = canvas.getContext("2d");
   ctx.font = mono ? MONO : FONT;
@@ -292,11 +293,11 @@ export class TokenStrip {
    * @param {{x: number, y: number}[]} positions centro di ogni etichetta nel mondo
    * @param {{height?: number, z?: number, color?: string, marked?: number|null}} [o]
    */
-  constructor(texts, positions, { height = 0.032, z = 0.43, color = "#cbd5e1", marked = null, createCanvas } = {}) {
+  constructor(texts, positions, { height = 0.032, z = 0.43, color = hue.neutral300, marked = null, createCanvas } = {}) {
     this.atlas = createCanvas ? new LabelAtlas({ createCanvas }) : new LabelAtlas();
     const px = 40;
     const items = texts.map((text, i) => {
-      const key = this.atlas.add({ key: `${i === marked ? "m" : "t"}|${text}`, align: "center", lines: [[{ text, font: "code", px, color: i === marked ? "#fde047" : color }]] });
+      const key = this.atlas.add({ key: `${i === marked ? "m" : "t"}|${text}`, align: "center", lines: [[{ text, font: "code", px, color: i === marked ? hue.yellow300 : color }]] });
       return { key, x: positions[i].x, y: positions[i].y, anchor: "center", scale: height / (px * 1.28), z };
     });
     this.object3d = labelMesh(items, this.atlas.build(), { renderOrder: 12 });

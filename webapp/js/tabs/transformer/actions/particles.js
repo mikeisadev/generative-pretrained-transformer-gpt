@@ -5,6 +5,7 @@
  * trace). Un solo THREE.Points con buffer preallocati: per frame si aggiornano solo i numeri.
  */
 import * as THREE from "three";
+import { hue } from "../../../core/theme.js";
 
 const BINS = 512;
 
@@ -40,7 +41,7 @@ export class BackwardParticles {
     this.points.userData.noBounds = true;
     this.points.visible = false;
     this.intensity = new Float32Array(BINS); // 0..1 lungo il binario
-    this.base = new THREE.Color(0xf472b6);
+    this.base = new THREE.Color(hue.pink400);
     this.tmp = new THREE.Vector3();
     this.flow = this.length / 6; // unità al secondo: un passaggio completo in circa 6 secondi
   }

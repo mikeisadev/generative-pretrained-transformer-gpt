@@ -44,6 +44,7 @@ import { buildConditioning, buildCrossAttention, buildDecoder, buildDelay, build
 import { buildBlocks, buildFlows, buildMacro } from "./sceneLod.js";
 import { WHISPER_TOKENS, buildWhisper } from "./sceneWhisper.js";
 import { showSnippet } from "./snippets.js";
+import { hue } from "../../core/theme.js";
 
 
 const FRONT = new THREE.Vector3(0, 0.08, 1).normalize();
@@ -110,7 +111,7 @@ export async function createTab(root, app) {
   const sceneRoot = new THREE.Group();
   sceneRoot.position.set(SCENE_OFFSET.x, SCENE_OFFSET.y, 0);
   host.scene.add(sceneRoot);
-  const grid = new THREE.GridHelper(240, 120, 0x1e293b, 0x111827);
+  const grid = new THREE.GridHelper(240, 120, hue.neutral800, hue.gray900);
   grid.position.y = -24;
   host.scene.add(grid);
 

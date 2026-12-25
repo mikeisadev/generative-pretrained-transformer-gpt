@@ -15,6 +15,7 @@ import { makeBlock, makeFlow } from "../../core/diagram.js";
 import { mulberry32, timestepEmbedding } from "./math.js";
 import { PALETTE, instancedBoxes, lineSegments, placeLabel, placeText, texturedPlane } from "./shapes.js";
 import { ChannelTexture, RGBTexture, matrixTexture } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 export const PROMPT = "un faro su una scogliera al tramonto";
 // Suddivisione indicativa: il tokenizer BPE di CLIP lavora su pezzi di parola e spezzerebbe
@@ -62,26 +63,26 @@ function latentStack(textures, size, title, sub) {
 function buildTextSide(group, registry) {
   // prompt
   const prompt = new THREE.Group();
-  placeLabel(prompt, `"${PROMPT}"`, LAYOUT.prompt.x + 4, 13.4, 0, { size: 0.95, color: "#e0e7ff" });
-  placeLabel(prompt, "Prompt", LAYOUT.prompt.x - 6.5, 15, 0, { size: 0.8, color: "#c4b5fd" });
+  placeLabel(prompt, `"${PROMPT}"`, LAYOUT.prompt.x + 4, 13.4, 0, { size: 0.95, color: hue.indigo100 });
+  placeLabel(prompt, "Prompt", LAYOUT.prompt.x - 6.5, 15, 0, { size: 0.8, color: hue.violet300 });
   group.add(prompt);
   registry.set("prompt", prompt);
 
   // token: un InstancedMesh di "gettoni" con etichetta
   const tokenGroup = new THREE.Group();
-  const items = TOKENS.map((_, i) => ({ x: LAYOUT.prompt.x, y: 6.1 - i * 1.35, z: 0, sx: 5.4, sy: 1.1, sz: 0.4, color: i === TOKENS.length - 1 ? 0x334155 : 0x312e81 }));
+  const items = TOKENS.map((_, i) => ({ x: LAYOUT.prompt.x, y: 6.1 - i * 1.35, z: 0, sx: 5.4, sy: 1.1, sz: 0.4, color: i === TOKENS.length - 1 ? hue.neutral700 : hue.indigo900 }));
   const chips = instancedBoxes(items);
   tokenGroup.add(chips);
-  TOKENS.forEach((tok, i) => placeLabel(tokenGroup, tok, LAYOUT.prompt.x, items[i].y, 0.3, { size: 0.6, color: i === TOKENS.length - 1 ? "#94a3b8" : "#e0e7ff" }));
-  placeLabel(tokenGroup, "Tokenizer", LAYOUT.prompt.x, 9.2, 0, { size: 0.95, color: "#c4b5fd", sub: "testo → token" });
+  TOKENS.forEach((tok, i) => placeLabel(tokenGroup, tok, LAYOUT.prompt.x, items[i].y, 0.3, { size: 0.6, color: i === TOKENS.length - 1 ? hue.neutral400 : hue.indigo100 }));
+  placeLabel(tokenGroup, "Tokenizer", LAYOUT.prompt.x, 9.2, 0, { size: 0.95, color: hue.violet300, sub: "testo → token" });
   group.add(tokenGroup);
   registry.set("tokens", tokenGroup);
 
   // text encoder: 12 layer transformer (CLIP ViT-L/14: 12 layer, larghezza 768)
   const encGroup = new THREE.Group();
-  const layers = Array.from({ length: 12 }, (_, i) => ({ x: LAYOUT.encoder.x - 3.6 + i * 0.65, y: 0, z: 0, sx: 0.36, sy: 10, sz: 4, color: i % 2 ? 0x7c3aed : 0x6d28d9 }));
+  const layers = Array.from({ length: 12 }, (_, i) => ({ x: LAYOUT.encoder.x - 3.6 + i * 0.65, y: 0, z: 0, sx: 0.36, sy: 10, sz: 4, color: i % 2 ? hue.violet600 : hue.violet700 }));
   encGroup.add(instancedBoxes(layers));
-  placeLabel(encGroup, "Text encoder", LAYOUT.encoder.x, 7.6, 0, { size: 0.95, color: "#c4b5fd", sub: "CLIP · 12 layer" });
+  placeLabel(encGroup, "Text encoder", LAYOUT.encoder.x, 7.6, 0, { size: 0.95, color: hue.violet300, sub: "CLIP · 12 layer" });
   group.add(encGroup);
   registry.set("textEncoder", encGroup);
 
@@ -92,7 +93,7 @@ function buildTextSide(group, registry) {
   emb.position.copy(LAYOUT.textEmb);
   const embGroup = new THREE.Group();
   embGroup.add(emb);
-  placeLabel(embGroup, "Embedding", LAYOUT.textEmb.x, 7.6, 0, { size: 0.95, color: "#c4b5fd", sub: "77 × 768" });
+  placeLabel(embGroup, "Embedding", LAYOUT.textEmb.x, 7.6, 0, { size: 0.95, color: hue.violet300, sub: "77 × 768" });
   group.add(embGroup);
   registry.set("textEmb", embGroup);
 }
@@ -180,14 +181,14 @@ function buildUNet(textAnchor) {
   group.add(tLines);
 
   // etichette
-  placeLabel(group, "U-Net", 0, 13.8, 0, { size: 1.6, color: "#fde68a", sub: "circa 860 milioni di parametri" });
-  placeLabel(group, "Encoder", -14.5, 10.4, 0, { size: 1.1, color: "#e2e8f0" });
-  placeLabel(group, "Decoder", 14.5, 10.4, 0, { size: 1.1, color: "#e2e8f0" });
-  UNET_LEVELS.forEach((l, i) => placeLabel(group, `${l.res}×${l.res} · ${l.ch} canali`, 0, rowY[i] + 0.85, 0, { size: 0.9, color: "#94a3b8" }));
-  placeLabel(group, "blocco centrale 8×8", 0, middleY - 1.9, 0, { size: 0.9, color: "#94a3b8" });
-  placeLabel(group, "skip connection", 0, rowY[0] - 0.85, 0, { size: 0.85, color: "#67e8f9" });
-  placeLabel(group, "passo t → ogni ResNet", 0, busY - 1, 0, { size: 0.9, color: "#86efac" });
-  placeLabel(group, "cross-attention", -21.5, 10.4, 0, { size: 0.9, color: "#c4b5fd" });
+  placeLabel(group, "U-Net", 0, 13.8, 0, { size: 1.6, color: hue.amber200, sub: "circa 860 milioni di parametri" });
+  placeLabel(group, "Encoder", -14.5, 10.4, 0, { size: 1.1, color: hue.neutral200 });
+  placeLabel(group, "Decoder", 14.5, 10.4, 0, { size: 1.1, color: hue.neutral200 });
+  UNET_LEVELS.forEach((l, i) => placeLabel(group, `${l.res}×${l.res} · ${l.ch} canali`, 0, rowY[i] + 0.85, 0, { size: 0.9, color: hue.neutral400 }));
+  placeLabel(group, "blocco centrale 8×8", 0, middleY - 1.9, 0, { size: 0.9, color: hue.neutral400 });
+  placeLabel(group, "skip connection", 0, rowY[0] - 0.85, 0, { size: 0.85, color: hue.cyan300 });
+  placeLabel(group, "passo t → ogni ResNet", 0, busY - 1, 0, { size: 0.9, color: hue.green300 });
+  placeLabel(group, "cross-attention", -21.5, 10.4, 0, { size: 0.9, color: hue.violet300 });
 
   return { group, mesh, items, cross, tLines, skips, rowY, middleY };
 }
@@ -197,9 +198,9 @@ function buildDiT(textAnchor) {
   const group = new THREE.Group();
   const items = [];
   // patchify: griglia 8 × 8 di patch (rappresentativa)
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) items.push({ x: -17.5 + c * 0.62, y: 2.2 - r * 0.62, z: 0, sx: 0.54, sy: 0.54, sz: 0.25, color: 0x0e7490, kind: "patch" });
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) items.push({ x: -17.5 + c * 0.62, y: 2.2 - r * 0.62, z: 0, sx: 0.54, sy: 0.54, sz: 0.25, color: hue.cyan700, kind: "patch" });
   // sequenza di token
-  for (let i = 0; i < 8; i++) items.push({ x: -11.2, y: 4.6 - i * 0.95, z: 0, sx: 0.8, sy: 0.75, sz: 0.8, color: 0x0891b2, kind: "token" });
+  for (let i = 0; i < 8; i++) items.push({ x: -11.2, y: 4.6 - i * 0.95, z: 0, sx: 0.8, sy: 0.75, sz: 0.8, color: hue.cyan600, kind: "token" });
   // 8 blocchi DiT, ognuno con 4 sotto-strati (dal basso): adaLN, self-attention, adaLN, MLP
   const sub = [
     { kind: "ada", color: PALETTE.time, h: 1.0 },
@@ -220,7 +221,7 @@ function buildDiT(textAnchor) {
     items.push({ x, y: 6.6, z: 0, sx: 0.8, sy: 1.6, sz: 1.6, color: PALETTE.text, kind: "textStream" });
   }
   // strato finale + unpatchify
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) items.push({ x: 12.6 + c * 0.62, y: 2.2 - r * 0.62, z: 0, sx: 0.54, sy: 0.54, sz: 0.25, color: 0x155e75, kind: "patchOut" });
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) items.push({ x: 12.6 + c * 0.62, y: 2.2 - r * 0.62, z: 0, sx: 0.54, sy: 0.54, sz: 0.25, color: hue.cyan800, kind: "patchOut" });
   const mesh = instancedBoxes(items);
   group.add(mesh);
 
@@ -245,16 +246,16 @@ function buildDiT(textAnchor) {
   );
   group.add(flow);
 
-  const cond = makeBlock({ title: "c = emb(t) + emb(classe o testo) → MLP → scale, shift, gate", width: 17 / 2.6, height: 3.4 / 2.6, color: "#86efac" });
+  const cond = makeBlock({ title: "c = emb(t) + emb(classe o testo) → MLP → scale, shift, gate", width: 17 / 2.6, height: 3.4 / 2.6, color: hue.green300 });
   cond.scale.setScalar(2.6);
   cond.position.set(0.2, condY - 0.7, 0);
   group.add(cond);
 
-  placeLabel(group, "Diffusion Transformer", 0.3, 13.8, 0, { size: 1.6, color: "#fde68a", sub: "DiT-XL/2: 28 blocchi · qui 8" });
+  placeLabel(group, "Diffusion Transformer", 0.3, 13.8, 0, { size: 1.6, color: hue.amber200, sub: "DiT-XL/2: 28 blocchi · qui 8" });
   placeLabel(group, "Patchify", -15.3, 4.8, 0, { size: 1, sub: "patch 2×2" });
   placeLabel(group, "Unpatchify", 14.8, 4.8, 0, { size: 1, sub: "token → latente" });
   placeText(group, "ogni blocco, dal basso:\nadaLN · attention\nadaLN · MLP", -15.3, -4.9, 0, { height: 0.75 });
-  placeLabel(group, "testo (MMDiT, SD3): attention congiunta", 0.3, 8.8, 0, { size: 0.9, color: "#c4b5fd" });
+  placeLabel(group, "testo (MMDiT, SD3): attention congiunta", 0.3, 8.8, 0, { size: 0.9, color: hue.violet300 });
   return { group, mesh, items, condLines, joint, blockX };
 }
 
@@ -269,8 +270,8 @@ function buildVAE() {
   ];
   const items = stages.map((s, i) => ({ x: LAYOUT.vae.x - 4.2 + i * 2.8, y: 0, z: 0, sx: 1.2, sy: s.h, sz: s.d, color: PALETTE.vae, kind: "vae" }));
   group.add(instancedBoxes(items));
-  stages.forEach((s, i) => placeLabel(group, String(s.res), items[i].x, -s.h / 2 - 0.8, 0, { size: 0.62, color: "#94a3b8" }));
-  placeLabel(group, "VAE decoder", LAYOUT.vae.x, 6.6, 0, { size: 0.95, color: "#7dd3fc", sub: "fattore 8" });
+  stages.forEach((s, i) => placeLabel(group, String(s.res), items[i].x, -s.h / 2 - 0.8, 0, { size: 0.62, color: hue.neutral400 }));
+  placeLabel(group, "VAE decoder", LAYOUT.vae.x, 6.6, 0, { size: 0.95, color: hue.sky300, sub: "fattore 8" });
   return { group, items };
 }
 
@@ -295,7 +296,7 @@ export function buildPipeline() {
   const tGroup = new THREE.Group();
   tPlane.position.copy(LAYOUT.timestep);
   tGroup.add(tPlane);
-  placeLabel(tGroup, "Passo t", LAYOUT.timestep.x, LAYOUT.timestep.y + 1.9, 0, { size: 0.8, color: "#86efac", sub: "seni e coseni" });
+  placeLabel(tGroup, "Passo t", LAYOUT.timestep.x, LAYOUT.timestep.y + 1.9, 0, { size: 0.8, color: hue.green300, sub: "seni e coseni" });
   group.add(tGroup);
   registry.set("timestep", tGroup);
 
@@ -315,7 +316,7 @@ export function buildPipeline() {
   registry.set("eps", eps);
 
   // scheduler e anello del campionamento
-  const scheduler = makeBlock({ title: "Scheduler (DDIM)", subtitle: "z_t, ε̂ → z_t−1", text: "Toglie il rumore previsto. Si ripete a ogni passo.", width: 11 / 1.8, height: 3.4 / 1.8, color: "#a5f3fc" });
+  const scheduler = makeBlock({ title: "Scheduler (DDIM)", subtitle: "z_t, ε̂ → z_t−1", text: "Toglie il rumore previsto. Si ripete a ogni passo.", width: 11 / 1.8, height: 3.4 / 1.8, color: hue.cyan200 });
   scheduler.scale.setScalar(1.8);
   scheduler.position.copy(LAYOUT.scheduler);
   group.add(scheduler);
@@ -327,12 +328,12 @@ export function buildPipeline() {
     makeFlow([new THREE.Vector3(18.8, 1, 0), new THREE.Vector3(LAYOUT.eps.x - 2.5, 1, 0)], { radius: 0.09 }),
     makeFlow([new THREE.Vector3(-51.7, 0, 0), new THREE.Vector3(-48.9, 0, 0)], { radius: 0.09 }),
     makeFlow([new THREE.Vector3(-41.3, 0, 0), new THREE.Vector3(-38.2, 0, 0)], { radius: 0.09 }),
-    makeFlow([new THREE.Vector3(LAYOUT.eps.x + 2.6, LAYOUT.scheduler.y + 0.6, 0), new THREE.Vector3(LAYOUT.vae.x - 4.2, LAYOUT.scheduler.y + 0.6, 0), new THREE.Vector3(LAYOUT.vae.x - 4.2, -1.8, 0)], { radius: 0.07, color: "#7dd3fc" }),
+    makeFlow([new THREE.Vector3(LAYOUT.eps.x + 2.6, LAYOUT.scheduler.y + 0.6, 0), new THREE.Vector3(LAYOUT.vae.x - 4.2, LAYOUT.scheduler.y + 0.6, 0), new THREE.Vector3(LAYOUT.vae.x - 4.2, -1.8, 0)], { radius: 0.07, color: hue.sky300 }),
     makeFlow([new THREE.Vector3(LAYOUT.vae.x + 5, 0, 0), new THREE.Vector3(LAYOUT.image.x - 4.6, 0, 0)], { radius: 0.09 }),
   ];
   flows.forEach((f) => group.add(f));
-  placeLabel(group, "z_t−1: di nuovo, con t più piccolo", -17, LAYOUT.scheduler.y - 1.2, 0, { size: 0.68, color: "#a5f3fc" });
-  placeLabel(group, "alla fine: z_0", LAYOUT.vae.x - 4.5, LAYOUT.scheduler.y + 1.8, 0, { size: 0.68, color: "#7dd3fc" });
+  placeLabel(group, "z_t−1: di nuovo, con t più piccolo", -17, LAYOUT.scheduler.y - 1.2, 0, { size: 0.68, color: hue.cyan200 });
+  placeLabel(group, "alla fine: z_0", LAYOUT.vae.x - 4.5, LAYOUT.scheduler.y + 1.8, 0, { size: 0.68, color: hue.sky300 });
 
   const vae = buildVAE();
   group.add(vae.group);

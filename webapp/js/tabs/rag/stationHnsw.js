@@ -15,6 +15,7 @@ import { fmt } from "../../core/dom.js";
 import { label } from "../../core/visuals.js";
 import { Board, panel, paragraph } from "./board.js";
 import { DOC_COLORS, STATION_H, makeStation } from "./scene3d.js";
+import { hue } from "../../core/theme.js";
 
 const LW = 28; // larghezza dei piani (x)
 const LD = 17; // profondità dei piani (z)
@@ -24,15 +25,15 @@ const CLOUD_R = 8;
 const LABEL_W = 9; // spazio a sinistra dei piani per le etichette "livello …"
 
 const C = {
-  visited: new THREE.Color("#64748b"),
-  candidate: new THREE.Color("#facc15"),
-  found: new THREE.Color("#4ade80"),
+  visited: new THREE.Color(hue.neutral500),
+  candidate: new THREE.Color(hue.yellow400),
+  found: new THREE.Color(hue.green400),
   current: new THREE.Color("#ffffff"),
-  result: new THREE.Color("#22c55e"),
-  edge: [new THREE.Color("#334155"), new THREE.Color("#475569"), new THREE.Color("#64748b"), new THREE.Color("#94a3b8")],
-  edgeNew: new THREE.Color("#38bdf8"),
-  path: new THREE.Color("#fde047"),
-  dim: new THREE.Color("#1e293b"),
+  result: new THREE.Color(hue.green500),
+  edge: [new THREE.Color(hue.neutral700), new THREE.Color(hue.neutral600), new THREE.Color(hue.neutral500), new THREE.Color(hue.neutral400)],
+  edgeNew: new THREE.Color(hue.sky400),
+  path: new THREE.Color(hue.yellow300),
+  dim: new THREE.Color(hue.neutral800),
 };
 
 export function buildHnsw(kb) {
@@ -59,14 +60,14 @@ export function buildHnsw(kb) {
   for (let l = 0; l <= maxLevel; l++) {
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(LW, LD),
-      new THREE.MeshBasicMaterial({ color: l === 0 ? 0x0c4a6e : 0x1e3a5f, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: l === 0 ? hue.sky900 : 0x1e3a5f, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }),
     );
     plane.rotation.x = -Math.PI / 2;
     plane.position.set(STACK_X, layerY(l) - 0.05, 0);
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(plane.geometry), new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 }));
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(plane.geometry), new THREE.LineBasicMaterial({ color: hue.sky400, transparent: true, opacity: 0.5 }));
     edge.rotation.copy(plane.rotation);
     edge.position.copy(plane.position);
-    const tag = label(`livello ${l}${l === 0 ? " (tutti i nodi)" : ""}`, { size: 0.9, color: "#bae6fd" });
+    const tag = label(`livello ${l}${l === 0 ? " (tutti i nodi)" : ""}`, { size: 0.9, color: hue.sky200 });
     tag.position.set(STACK_X - LW / 2 - 0.4, layerY(l) + 0.6, LD / 2);
     tag.center.set(1, 0.5);
     planes.add(plane, edge, tag);
@@ -98,7 +99,7 @@ export function buildHnsw(kb) {
   st.group.add(nodes);
 
   // --- fili verticali tra le copie dello stesso nodo
-  const vertical = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.45 }));
+  const vertical = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: hue.neutral600, transparent: true, opacity: 0.45 }));
   {
     const pos = [];
     inserts.forEach((r, i) => {
@@ -139,9 +140,9 @@ export function buildHnsw(kb) {
   pathGeo.setAttribute("position", new THREE.BufferAttribute(pathPos, 3));
   const path = new THREE.LineSegments(pathGeo, new THREE.LineBasicMaterial({ color: C.path, transparent: true }));
   path.frustumCulled = false;
-  const query = new THREE.Mesh(new THREE.OctahedronGeometry(0.85), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true }));
+  const query = new THREE.Mesh(new THREE.OctahedronGeometry(0.85), new THREE.MeshBasicMaterial({ color: hue.yellow300, transparent: true }));
   query.userData.noBounds = true;
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.09, 8, 32), new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.09, 8, 32), new THREE.MeshBasicMaterial({ color: hue.pink400, transparent: true }));
   ring.rotation.x = Math.PI / 2;
   ring.userData.noBounds = true;
   st.group.add(path, query, ring);
@@ -159,16 +160,16 @@ export function buildHnsw(kb) {
   });
   const sphere = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(CLOUD_R * 1.05, 1)),
-    new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.35 }),
+    new THREE.LineBasicMaterial({ color: hue.neutral700, transparent: true, opacity: 0.35 }),
   );
-  const cloudQuery = new THREE.Mesh(new THREE.OctahedronGeometry(0.6), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true }));
+  const cloudQuery = new THREE.Mesh(new THREE.OctahedronGeometry(0.6), new THREE.MeshBasicMaterial({ color: hue.yellow300, transparent: true }));
   const linkPos = new Float32Array(16 * 6);
   const linkGeo = new THREE.BufferGeometry();
   linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPos, 3));
-  const links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: 0x4ade80, transparent: true }));
+  const links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: hue.green400, transparent: true }));
   links.frustumCulled = false;
   const explained = kb.projection.explainedVariance.reduce((s, x) => s + x, 0);
-  const cloudTitle = label("Nuvola dei vettori (PCA 3D)", { size: 1.0, color: "#e2e8f0", sub: `3 direzioni su ${kb.embedder.dimensions}: ${fmt(explained * 100)}% della varianza` });
+  const cloudTitle = label("Nuvola dei vettori (PCA 3D)", { size: 1.0, color: hue.neutral200, sub: `3 direzioni su ${kb.embedder.dimensions}: ${fmt(explained * 100)}% della varianza` });
   cloudTitle.position.set(0, CLOUD_R + 2.4, 0);
   cloud.add(cloudPts, sphere, cloudQuery, links, cloudTitle);
   st.group.add(cloud);
@@ -297,20 +298,20 @@ export function buildHnsw(kb) {
     const prunes = r.events.filter((e) => e.type === "prune");
     const m = r.entry.metadata;
     info.redraw(`I${k}`, (ctx, W, H) => {
-      const box = panel(ctx, W, H, { title: `Inserimento del nodo ${k - 1}: ${m.original_filename}, pag. ${m.page_number}`, border: "#38bdf8" });
+      const box = panel(ctx, W, H, { title: `Inserimento del nodo ${k - 1}: ${m.original_filename}, pag. ${m.page_number}`, border: hue.sky400 });
       const lines = [];
       lines.push(`Livello estratto a caso: ⌊−ln(U) · mL⌋ = ${r.level}${start.entryPoint < 0 ? " · indice vuoto: diventa il punto di ingresso" : ""}.`);
       if (connects.length) lines.push(`Collegato a: ${connects.map((c) => `livello ${c.layer} → ${c.neighbors.length} vicini`).join(", ")}${prunes.length ? ` · ${prunes.length} vicini troppo connessi potati` : ""}.`);
       if (end.entryPointChanged && start.entryPoint >= 0) lines.push("Ha il livello più alto: è il nuovo punto di ingresso (anello rosa).");
-      paragraph(ctx, lines.join("\n"), box.x, box.y, box.w, { px: 30, color: "#e2e8f0", maxLines: 4 });
+      paragraph(ctx, lines.join("\n"), box.x, box.y, box.w, { px: 30, color: hue.neutral200, maxLines: 4 });
     });
   }
 
   function genericInfo(k) {
     info.redraw(`G${k}`, (ctx, W, H) => {
-      const box = panel(ctx, W, H, { title: k ? `Indice HNSW: ${k} nodi, ${maxLevel + 1} ${maxLevel ? "livelli" : "livello"}` : "Indice HNSW vuoto", border: "#38bdf8" });
+      const box = panel(ctx, W, H, { title: k ? `Indice HNSW: ${k} nodi, ${maxLevel + 1} ${maxLevel ? "livelli" : "livello"}` : "Indice HNSW vuoto", border: hue.sky400 });
       const { M, efConstruction, efSearch } = kb.config.hnswPreset.options;
-      paragraph(ctx, `m = ${M} vicini per nodo (${2 * M} al livello 0), ef_construction = ${efConstruction}, ef_search = ${efSearch}. Colori = documenti; anello rosa = punto di ingresso.`, box.x, box.y, box.w, { px: 30, color: "#cbd5e1", maxLines: 3 });
+      paragraph(ctx, `m = ${M} vicini per nodo (${2 * M} al livello 0), ef_construction = ${efConstruction}, ef_search = ${efSearch}. Colori = documenti; anello rosa = punto di ingresso.`, box.x, box.y, box.w, { px: 30, color: hue.neutral300, maxLines: 3 });
     });
   }
 
@@ -393,13 +394,13 @@ export function buildHnsw(kb) {
     }
     info.redraw(key, (ctx, W, H) => {
       const titles = { start: "Partenza dal punto di ingresso", layer: `Livello ${layer}`, step: `Livello ${layer}: esploro i vicini del nodo ${frame.current}`, end: `Fine del livello ${layer}`, done: "Ricerca finita" };
-      const box = panel(ctx, W, H, { title: titles[frame.kind], border: "#fde047", accent: "#fde047" });
+      const box = panel(ctx, W, H, { title: titles[frame.kind], border: hue.yellow300, accent: hue.yellow300 });
       const best = frame.found
         .slice(0, 5)
         .map((x) => `${x.index} (${(1 - x.distance).toFixed(2)})`)
         .join(", ");
       const mode = layer > 0 ? "discesa golosa: ef = 1, tengo solo il nodo più vicino" : `ricerca a fascio con ef = ${run.frames[0].ef}`;
-      paragraph(ctx, `${mode}. Calcoli di distanza finora: ${frame.comparisons} (ricerca esatta: ${n}).\nMigliori (nodo e score): ${best || "—"}`, box.x, box.y, box.w, { px: 29, color: "#e2e8f0", maxLines: 3 });
+      paragraph(ctx, `${mode}. Calcoli di distanza finora: ${frame.comparisons} (ricerca esatta: ${n}).\nMigliori (nodo e score): ${best || "—"}`, box.x, box.y, box.w, { px: 29, color: hue.neutral200, maxLines: 3 });
     });
     return frame;
   }

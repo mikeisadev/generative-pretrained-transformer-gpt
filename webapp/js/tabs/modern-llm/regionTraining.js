@@ -4,6 +4,7 @@
  * Il "modello" è una sfera che passa da una fase all'altra.
  */
 import { alongPath, arrow, card, packet, PALETTE, Plate } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const STAGES = [
   {
@@ -34,13 +35,13 @@ const PATH = [[-16.5, 5.6], [stageX(0), 5.6], [stageX(1), 5.6], [stageX(2), 5.6]
 
 export function buildTraining(group) {
   const stages = STAGES.map((s, k) => card(group, { x: stageX(k), y: 5.6, w: 9.6, h: 3.6, title: s.title, sub: s.sub, color: PALETTE.ok, size: 0.55 }));
-  arrow(group, [[stageX(0) + 4.9, 5.6], [stageX(1) - 4.9, 5.6]], { color: 0x4ade80 });
-  arrow(group, [[stageX(1) + 4.9, 5.6], [stageX(2) - 4.9, 5.6]], { color: 0x4ade80 });
-  const data = STAGES.map((s, k) => new Plate({ w: 10.6, h: 3.8, size: 0.49, align: "center", background: "#0f172a", border: "#334155" }).place(group, stageX(k), -0.4).set(s.data));
-  const methods = METHODS.map((m, k) => card(group, { x: stageX(k), y: -6.4, w: 10.6, h: 2.4, title: m.title, sub: m.sub, color: "#86efac", size: 0.4 }));
-  arrow(group, [[stageX(2), 3.6], [stageX(2), 1.7]], { color: 0x86efac, radius: 0.05 });
+  arrow(group, [[stageX(0) + 4.9, 5.6], [stageX(1) - 4.9, 5.6]], { color: hue.green400 });
+  arrow(group, [[stageX(1) + 4.9, 5.6], [stageX(2) - 4.9, 5.6]], { color: hue.green400 });
+  const data = STAGES.map((s, k) => new Plate({ w: 10.6, h: 3.8, size: 0.49, align: "center", background: hue.neutral900, border: hue.neutral700 }).place(group, stageX(k), -0.4).set(s.data));
+  const methods = METHODS.map((m, k) => card(group, { x: stageX(k), y: -6.4, w: 10.6, h: 2.4, title: m.title, sub: m.sub, color: hue.green300, size: 0.4 }));
+  arrow(group, [[stageX(2), 3.6], [stageX(2), 1.7]], { color: hue.green300, radius: 0.05 });
   const note = new Plate({ w: 34, h: 2.8, size: 0.55, align: "center" }).place(group, 0, -10.4);
-  const ball = packet("#fde047", 0.55);
+  const ball = packet(hue.yellow300, 0.55);
   group.add(ball);
   const tmp = { x: 0, y: 0 };
 

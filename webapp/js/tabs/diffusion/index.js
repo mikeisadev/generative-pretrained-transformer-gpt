@@ -38,6 +38,7 @@ import { installSceneNav } from "./sceneNav.js";
 import { SNIPPETS } from "./snippets.js";
 import { installVideo } from "./videoActions.js";
 import { buildVideoScene } from "./videoScene.js";
+import { hue } from "../../core/theme.js";
 
 const IMAGE_SIZE = 256;
 
@@ -80,7 +81,7 @@ export async function createTab(root, app) {
     for (const f of pipeline.flows) f.userData.tick(dt);
   });
   // pavimento sotto la parte video: solo nel livello Dettaglio (negli schemi taglierebbe i blocchi)
-  const grid = new THREE.GridHelper(400, 100, 0x1e293b, 0x111827);
+  const grid = new THREE.GridHelper(400, 100, hue.neutral800, hue.gray900);
   grid.position.y = VIDEO_Y - 16;
   detail.add(grid);
 

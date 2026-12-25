@@ -15,6 +15,7 @@ import { MODE } from "./activations.js";
 import { ARC_KIND } from "./links.js";
 import { ACTIVATION, AXIS_COLORS, HEAD_COLORS, LINK_COLORS } from "./roles.js";
 import { ghostMaterial, lineMaterial, neuronMaterial, rgb, slabMaterial } from "./shaders.js";
+import { hue } from "../theme.js";
 
 const COLOR = Object.fromEntries(Object.entries(ACTIVATION).map(([k, v]) => [k, rgb(v)]));
 
@@ -503,7 +504,7 @@ export function ghostBox(r) {
 export function structure(model, uniforms) {
   const { net, layout } = model;
   const faces = new Builder();
-  const ink = rgb("#cbd5e1");
+  const ink = rgb(hue.neutral300);
   // basamento di ogni sezione: mostra quanto è profonda anche quando la si guarda di lato
   for (const s of net.sections) {
     const box = layout.sections[s.index];

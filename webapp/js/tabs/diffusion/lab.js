@@ -5,6 +5,7 @@
  */
 import * as THREE from "three";
 import { ChannelTexture, DynamicLabel } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 /** Direzione della camera sul banco: quasi di fronte, così testi e immagini restano leggibili. */
 const LAB_DIR = new THREE.Vector3(0.06, 0.08, 1).normalize();
@@ -23,7 +24,7 @@ export class Lab {
    * Pannello con texture e didascalia sopra.
    * @returns {{mesh: THREE.Mesh, title: DynamicLabel}}
    */
-  panel(key, { texture, x, y, w, h = w, title = "", titleHeight = 0.5, below = false, frame = 0x475569 }) {
+  panel(key, { texture, x, y, w, h = w, title = "", titleHeight = 0.5, below = false, frame = hue.neutral600 }) {
     titleHeight *= this.textScale;
     const geo = new THREE.PlaneGeometry(w, h);
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));

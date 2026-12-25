@@ -43,6 +43,7 @@ import { DOC_COLORS, ROW_BOTTOM, ROW_TOP } from "./scene3d.js";
 import { SNIPPETS } from "./snippets.js";
 import { World } from "./world.js";
 import { CORPUS, EXAMPLE_QUESTIONS } from "../../shared/rag/index.js";
+import { hue } from "../../core/theme.js";
 
 /** Riquadri delle viste d'insieme (larghezza e altezza in unità di scena) e soglie del LOD. */
 const SCENE_CENTER = new THREE.Vector3(2, (ROW_TOP + ROW_BOTTOM) / 2 - 2, 0);
@@ -631,12 +632,12 @@ function legend() {
     el(
       "ul",
       {},
-      sw("#fde047", "domanda (rombo) e percorso"),
+      sw(hue.yellow300, "domanda (rombo) e percorso"),
       sw("#ffffff", "nodo corrente"),
-      sw("#facc15", "candidati da esplorare (C)"),
-      sw("#4ade80", "migliori trovati (W) e risultati"),
-      sw("#64748b", "nodi visitati"),
-      sw("#f472b6", "punto di ingresso (anello)"),
+      sw(hue.yellow400, "candidati da esplorare (C)"),
+      sw(hue.green400, "migliori trovati (W) e risultati"),
+      sw(hue.neutral500, "nodi visitati"),
+      sw(hue.pink400, "punto di ingresso (anello)"),
     ),
   );
 }

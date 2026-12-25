@@ -7,6 +7,7 @@ import { fmt } from "../../core/dom.js";
 import { focusLab } from "./lab.js";
 import { fillGaussian, mulberry32, qSample, SCHEDULES } from "./math.js";
 import { RGBTexture } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 const f2 = (x) => fmt(x, 2);
 
@@ -49,18 +50,18 @@ export function forwardAction(tab) {
       texX0 = lab.own(new RGBTexture(256).set(reference));
       texEps = lab.own(new RGBTexture(256).set(eps.map((v) => v / 3)));
       texXt = lab.own(new RGBTexture(256));
-      lab.text("formula", FORMULA.forward[0], -4, 15.6, { height: 1.6, color: "#fde68a" });
-      lab.text("formula-sub", FORMULA.forward[1], -4, 13.4, { height: 0.9, color: "#94a3b8" });
+      lab.text("formula", FORMULA.forward[0], -4, 15.6, { height: 1.6, color: hue.amber200 });
+      lab.text("formula-sub", FORMULA.forward[1], -4, 13.4, { height: 0.9, color: hue.neutral400 });
       lab.panel("x0", { texture: texX0.texture, x: -22, y: 2.5, w: 9, title: "x_0", titleHeight: 0.9 });
-      lab.text("plus", "+", -15, 2.5, { height: 2, color: "#e2e8f0" });
+      lab.text("plus", "+", -15, 2.5, { height: 2, color: hue.neutral200 });
       lab.panel("eps", { texture: texEps.texture, x: -8, y: 2.5, w: 9, title: "ε", titleHeight: 0.9 });
-      lab.text("eq", "=", -1.2, 2.5, { height: 2, color: "#e2e8f0" });
+      lab.text("eq", "=", -1.2, 2.5, { height: 2, color: hue.neutral200 });
       lab.panel("xt", { texture: texXt.texture, x: 9.5, y: 2.5, w: 13, title: "x_t", titleHeight: 1.1 });
       thumbs = TS.map((t, i) => {
         const tex = lab.own(new RGBTexture(256).set(qSample(new Float32Array(N), reference, eps, schedule.alphaBar[t])));
         return lab.panel(`thumb${i}`, { texture: tex.texture, x: -22 + i * 5.3, y: -11, w: 4.6, title: `t = ${t}`, titleHeight: 0.75 });
       });
-      lab.text("thumbs-title", "Lo stesso ε, sempre più forte:", -26.5, -5.6, { height: 0.85, color: "#94a3b8", align: "left" });
+      lab.text("thumbs-title", "Lo stesso ε, sempre più forte:", -26.5, -5.6, { height: 0.85, color: hue.neutral400, align: "left" });
       lab.show();
       last = undefined;
       show(-1);

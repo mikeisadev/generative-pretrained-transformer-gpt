@@ -28,6 +28,7 @@ import { createViewInfo, deepBox, formula, legend, sources, texNum, topChartsSec
 import { DepthLayout } from "./neuronDepth.js";
 import { DEFAULT_DEPTH_FRACTION, DEPTH_VIEW_ID, depthCounts, depthUnitNeuron, neuronDepthUnit } from "./neuronDepthSpec.js";
 import { ARRANGEMENTS, arrangementSwitch, depthControls, depthIntro, depthLegend, depthWhere, stageBar } from "./neuronDepthUi.js";
+import { hue } from "../../../core/theme.js";
 
 const DISTANCES = { detail: 30, blocks: 95 }; // la rete è alta ~103 unità, colonne a 3-4 unità di distanza
 /**
@@ -137,15 +138,15 @@ export function installNeuronsView(tab) {
     const allRow = el("div", { className: "tf-row" }, el("button", { type: "button", title: `${fmt(EDGE_COUNT)} linee: fluido con una scheda grafica, lento con il rendering software`, onclick: () => setFraction(1, true) }, "Mostra tutti i pesi"), el("button", { type: "button", onclick: () => setFraction(FRACTIONS[DEFAULT_FRACTION], true) }, "Solo i più forti"));
     const start = el("button", { type: "button", className: "tf-start", onclick: () => ui.player?.start("neurons-forward") }, "▶ Animazione: un passaggio in avanti");
     const rowsLegend = legend([
-      { color: "#e0f2fe", ring: true, label: "input layer: one-hot (un solo neurone acceso)" },
-      { color: "#fb923c", ring: true, label: "neurone hidden: attivazione positiva" },
-      { color: "#3b82f6", ring: true, label: "neurone hidden: attivazione negativa" },
-      { color: "#67e8f9", ring: true, label: "output layer: probabilità (più chiaro = più probabile)" },
-      { color: "#fb923c", line: true, label: "peso positivo (opacità = |peso|)" },
-      { color: "#3b82f6", line: true, label: "peso negativo" },
+      { color: hue.sky100, ring: true, label: "input layer: one-hot (un solo neurone acceso)" },
+      { color: hue.orange400, ring: true, label: "neurone hidden: attivazione positiva" },
+      { color: hue.blue500, ring: true, label: "neurone hidden: attivazione negativa" },
+      { color: hue.cyan300, ring: true, label: "output layer: probabilità (più chiaro = più probabile)" },
+      { color: hue.orange400, line: true, label: "peso positivo (opacità = |peso|)" },
+      { color: hue.blue500, line: true, label: "peso negativo" },
       { color: HEAD_COLORS[0], line: true, dashed: true, label: "attention: dipende dai dati, non è un peso" },
-      { color: "#64748b", line: true, label: "somma o copia: peso fisso 1" },
-      { color: "#0ea5e9", line: true, label: "connessione residua" },
+      { color: hue.neutral500, line: true, label: "somma o copia: peso fisso 1" },
+      { color: hue.sky500, line: true, label: "connessione residua" },
     ]);
     // l'attention si disegna diversamente nelle due disposizioni: tratteggiata a righe, archi colorati per head in profondità
     const attentionHint = {

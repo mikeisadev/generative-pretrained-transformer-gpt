@@ -36,6 +36,7 @@ import { melFilterbank, WHISPER } from "./dsp.js";
 import { formatPercent } from "./lab.js";
 import { SAMPLE_RATE } from "./song.js";
 import { WHISPER_TOKENS } from "./whisperTokens.js";
+import { hue } from "../../core/theme.js";
 
 // ------------------------------------------------------------------------------------------ costanti
 
@@ -327,10 +328,10 @@ function encodecPart() {
     { from: "ec_up", to: "ec_out", pattern: "conv", kernel: 3, density: 0.08 },
   ];
   const groups = [
-    { label: "EnCodec 24 kHz: un codec neurale vero", from: "ec_wave", to: "ec_out", color: "#fdba74", text: `Comprime il suono in pochi numeri interi per frame e lo ricostruisce: encoder convoluzionale, quantizzazione residua (RVQ) e decoder simmetrico, addestrati insieme. Struttura vera (codice ufficiale), valori simulati: questa rete non gira nel browser.` },
-    { label: "Encoder", from: "ec_conv", to: "ec_latent", color: "#fdba74", text: `Da 24.000 campioni al secondo a ${ENCODEC.frameRate} vettori da ${ENCODEC.dimension} numeri.` },
-    { label: "RVQ", from: "ec_cb1", to: "ec_quant", color: "#fde047", text: `Codebook in cascata da ${fmt(ENCODEC.codebookSize)} voci, ognuno sul residuo del precedente: da 2 a 32 a seconda della banda.` },
-    { label: "Decoder", from: "ec_dec", to: "ec_out", color: "#fdba74", text: "Lo specchio dell'encoder: dal latente quantizzato di nuovo ai campioni." },
+    { label: "EnCodec 24 kHz: un codec neurale vero", from: "ec_wave", to: "ec_out", color: hue.orange300, text: `Comprime il suono in pochi numeri interi per frame e lo ricostruisce: encoder convoluzionale, quantizzazione residua (RVQ) e decoder simmetrico, addestrati insieme. Struttura vera (codice ufficiale), valori simulati: questa rete non gira nel browser.` },
+    { label: "Encoder", from: "ec_conv", to: "ec_latent", color: hue.orange300, text: `Da 24.000 campioni al secondo a ${ENCODEC.frameRate} vettori da ${ENCODEC.dimension} numeri.` },
+    { label: "RVQ", from: "ec_cb1", to: "ec_quant", color: hue.yellow300, text: `Codebook in cascata da ${fmt(ENCODEC.codebookSize)} voci, ognuno sul residuo del precedente: da 2 a 32 a seconda della banda.` },
+    { label: "Decoder", from: "ec_dec", to: "ec_out", color: hue.orange300, text: "Lo specchio dell'encoder: dal latente quantizzato di nuovo ai campioni." },
   ];
   return { sections, links, groups };
 }
@@ -384,8 +385,8 @@ function codecPart(lab, style, v) {
   }
   for (let l = 0; l < CODEC.used; l++) links.push({ from: `toy_cb${l + 1}`, to: "toy_sum", pattern: "lookup", density: 0.5, label: "somma delle voci" });
   const groups = [
-    { label: "Il codec del tab: numeri veri calcolati qui", from: "toy_wave", to: "toy_sum", color: "#67e8f9", text: `Il codec giocattolo del tab, con i numeri calcolati nel browser sul brano «${lab.songs[style].style.prompt}»: un encoder fisso (lo spettro di ogni frame) e una RVQ con ${CODEC.used} codebook da ${k} voci trovati con il k-means. Non è una rete addestrata: encoder e decoder sono calcoli fissi, solo i codebook sono «imparati».` },
-    { label: `RVQ: ${CODEC.used} codebook in cascata`, from: "toy_cb1", to: "toy_cb4", color: "#fde047", text: "Ogni codebook quantizza il residuo lasciato dai precedenti (algoritmo 1 di SoundStream)." },
+    { label: "Il codec del tab: numeri veri calcolati qui", from: "toy_wave", to: "toy_sum", color: hue.cyan300, text: `Il codec giocattolo del tab, con i numeri calcolati nel browser sul brano «${lab.songs[style].style.prompt}»: un encoder fisso (lo spettro di ogni frame) e una RVQ con ${CODEC.used} codebook da ${k} voci trovati con il k-means. Non è una rete addestrata: encoder e decoder sono calcoli fissi, solo i codebook sono «imparati».` },
+    { label: `RVQ: ${CODEC.used} codebook in cascata`, from: "toy_cb1", to: "toy_cb4", color: hue.yellow300, text: "Ogni codebook quantizza il residuo lasciato dai precedenti (algoritmo 1 di SoundStream)." },
   ];
   return { sections, links, groups };
 }
@@ -453,7 +454,7 @@ function musicgenPart(lab, style, v) {
     { from: "mg_norm", to: "mg_heads", pattern: "dense", toSlab: "all", density: 0.015 },
   ];
   const groups = [
-    { label: "MusicGen small: il transformer che genera i token", from: "mg_tokens", to: "mg_heads", color: "#93c5fd", text: `Un transformer decoder come il GPT del corso, ma a ogni passo legge 4 token (uno per codebook) e ne prevede 4. Struttura vera (configurazione ufficiale: ${MUSICGEN.layers} layer, ${fmt(MUSICGEN.dim)} numeri, ${MUSICGEN.heads} head, circa 300 milioni di parametri); token del codec del tab e probabilità del suo modello a conteggi; neuroni interni simulati.` },
+    { label: "MusicGen small: il transformer che genera i token", from: "mg_tokens", to: "mg_heads", color: hue.blue300, text: `Un transformer decoder come il GPT del corso, ma a ogni passo legge 4 token (uno per codebook) e ne prevede 4. Struttura vera (configurazione ufficiale: ${MUSICGEN.layers} layer, ${fmt(MUSICGEN.dim)} numeri, ${MUSICGEN.heads} head, circa 300 milioni di parametri); token del codec del tab e probabilità del suo modello a conteggi; neuroni interni simulati.` },
   ];
   return { sections, links, groups };
 }
@@ -553,9 +554,9 @@ function whisperPart(lab, v) {
     { from: "wh_dln", to: "wh_logits", pattern: "dense", density: 0.3 },
   ];
   const groups = [
-    { label: "Whisper tiny: dalla voce al testo", from: "wh_mel", to: "wh_logits", color: "#c4b5fd", text: `Il percorso opposto: ascolta e scrive. Struttura vera (codice ufficiale; tiny: ${W.layers} + ${W.layers} layer, ${W.width} numeri, ${W.heads} head, 39 milioni di parametri; large: ${W.largeLayers} + ${W.largeLayers} layer, 1,55 miliardi), log-Mel e posizioni veri del brano, il resto simulato: qui Whisper non viene eseguito.` },
-    { label: "Encoder: attention in tutte le direzioni", from: "wh_conv1", to: "wh_enc_out", color: "#c4b5fd", text: "Due convoluzioni, la posizione, 4 layer con attention senza maschera." },
-    { label: "Decoder: causale + cross-attention", from: "wh_tok", to: "wh_logits", color: "#c4b5fd", text: "Testo token per token: attention verso il passato e cross-attention verso l'audio." },
+    { label: "Whisper tiny: dalla voce al testo", from: "wh_mel", to: "wh_logits", color: hue.violet300, text: `Il percorso opposto: ascolta e scrive. Struttura vera (codice ufficiale; tiny: ${W.layers} + ${W.layers} layer, ${W.width} numeri, ${W.heads} head, 39 milioni di parametri; large: ${W.largeLayers} + ${W.largeLayers} layer, 1,55 miliardi), log-Mel e posizioni veri del brano, il resto simulato: qui Whisper non viene eseguito.` },
+    { label: "Encoder: attention in tutte le direzioni", from: "wh_conv1", to: "wh_enc_out", color: hue.violet300, text: "Due convoluzioni, la posizione, 4 layer con attention senza maschera." },
+    { label: "Decoder: causale + cross-attention", from: "wh_tok", to: "wh_logits", color: hue.violet300, text: "Testo token per token: attention verso il passato e cross-attention verso l'audio." },
   ];
   return { sections, links, groups };
 }

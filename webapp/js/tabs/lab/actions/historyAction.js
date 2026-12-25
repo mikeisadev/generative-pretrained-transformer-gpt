@@ -9,6 +9,7 @@ import { codeFor } from "./code.js";
 import { int, num, pct } from "./format.js";
 import { padRect } from "./plan.js";
 import { historySeries, valLossNear } from "./training.js";
+import { hue } from "../../../core/theme.js";
 
 /** I passi; prima di tutto legge tutti gli snapshot (così durante l'azione ogni cambio di step è immediato). */
 export async function historySteps(stage, tab, settings = null) {
@@ -42,8 +43,8 @@ export async function historySteps(stage, tab, settings = null) {
   const rect = box ? padRect(box, 0.08) : null;
   const chartOf = (step) => ({
     series: [
-      { name: "train (media del batch)", points: series.train, color: "#38bdf8", width: 1.6, opacity: 0.85 },
-      { name: "validation", points: series.val, color: "#fbbf24", width: 2.2 },
+      { name: "train (media del batch)", points: series.train, color: hue.sky400, width: 1.6, opacity: 0.85 },
+      { name: "validation", points: series.val, color: hue.amber400, width: 2.2 },
     ],
     marker: step,
     xMax: series.maxStep,

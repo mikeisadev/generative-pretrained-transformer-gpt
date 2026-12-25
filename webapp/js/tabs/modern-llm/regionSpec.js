@@ -4,6 +4,7 @@
  * Le proposte sono un copione didattico (dichiarato); la regola di accettazione è quella del paper.
  */
 import { card, PALETTE, Plate, TokenStrip, arrow } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 /**
  * Copione: per ogni giro, le proposte della bozza, quante ne accetta il grande e il token che
@@ -17,18 +18,18 @@ export const SPEC_ROUNDS = [
 export const SPEC_PROMPT = ["Il"];
 
 const COLORS = {
-  done: { fill: "#1e293b", stroke: "#475569" },
-  draft: { fill: "#713f12", stroke: "#facc15" },
-  ok: { fill: "#14532d", stroke: "#4ade80" },
-  bad: { fill: "#7f1d1d", stroke: "#f87171", color: "#fecaca" },
-  bonus: { fill: "#1e3a8a", stroke: "#93c5fd" },
+  done: { fill: hue.neutral800, stroke: hue.neutral600 },
+  draft: { fill: hue.yellow900, stroke: hue.yellow400 },
+  ok: { fill: hue.green900, stroke: hue.green400 },
+  bad: { fill: hue.red900, stroke: hue.red400, color: hue.red200 },
+  bonus: { fill: hue.blue900, stroke: hue.blue300 },
 };
 
 export function buildSpec(group) {
   const draft = card(group, { x: -11.5, y: 6.4, w: 11, h: 2.6, title: "Bozza: modello piccolo", sub: "veloce, propone γ = 4 token uno alla volta", color: PALETTE.warn, size: 0.42 });
-  const target = card(group, { x: -11.5, y: -3.2, w: 11, h: 2.6, title: "Modello grande", sub: "verifica tutte le proposte in 1 passaggio", color: "#f472b6", size: 0.42 });
-  arrow(group, [[-5.6, 6.4], [-3.4, 4.4]], { color: 0xfacc15 });
-  arrow(group, [[-5.6, -3.2], [-3.4, -0.6]], { color: 0xf472b6 });
+  const target = card(group, { x: -11.5, y: -3.2, w: 11, h: 2.6, title: "Modello grande", sub: "verifica tutte le proposte in 1 passaggio", color: hue.pink400, size: 0.42 });
+  arrow(group, [[-5.6, 6.4], [-3.4, 4.4]], { color: hue.yellow400 });
+  arrow(group, [[-5.6, -3.2], [-3.4, -0.6]], { color: hue.pink400 });
   const strip = new TokenStrip({ w: 20.5, h: 7.4, font: 0.78, gap: 0.22 }).place(group, 7.3, 1.9);
   const legend = new Plate({ w: 34, h: 1.9, size: 0.52, align: "center", color: PALETTE.muted }).place(group, 0, -6.4);
   legend.set("grigio = testo già fissato · giallo = proposta della bozza\nverde = accettata · rosso = rifiutata · blu = token del modello grande");

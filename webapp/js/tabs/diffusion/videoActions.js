@@ -8,6 +8,7 @@
 import { fmt } from "../../core/dom.js";
 import { fillGaussian, mulberry32, qSample, SCHEDULES } from "./math.js";
 import { FRAMES, LATENT_FRAMES, TOKENS } from "./videoScene.js";
+import { hue } from "../../core/theme.js";
 
 const QUERY = 22; // token di esempio: latente 1, riga 1, colonna 2
 const FPS = 8;
@@ -126,21 +127,21 @@ export function installVideo(tab) {
     ...[
       {
         mode: "spatial",
-        color: 0xc4b5fd,
+        color: hue.violet300,
         title: "Attention spaziale",
         caption: "Attention spaziale: il token evidenziato guarda solo i token dello STESSO latente (stesso istante). Così si capisce la composizione di ogni frame.",
         code: ["dit_block", "DiT: self-attention tra le patch di un'immagine (spaziale)", ["self.attn("]],
       },
       {
         mode: "temporal",
-        color: 0x67e8f9,
+        color: hue.cyan300,
         title: "Attention temporale",
         caption: "Attention temporale: lo stesso punto guarda la stessa posizione negli ALTRI istanti. Video Diffusion Models (Ho et al., 2022) alterna attention spaziale e temporale.",
         code: TEMPORAL_CODE,
       },
       {
         mode: "full",
-        color: 0xfde68a,
+        color: hue.amber200,
         title: "Attention completa 3D",
         caption: `Attention completa: ogni token guarda tutti gli altri, nello spazio e nel tempo (HunyuanVideo la chiama "Full Attention"). Costa di più: con N token servono N² confronti (qui ${TOKENS}² = ${fmt(TOKENS * TOKENS)}).`,
         code: ["dit_block", "La stessa self-attention, su tutti i token del video", ["self.attn("]],
@@ -155,7 +156,7 @@ export function installVideo(tab) {
         v.tokens.visible = true;
         v.patchGrid.visible = true;
         v.setTokenLayout(0);
-        v.attention.material.color.setHex(s.color);
+        v.attention.material.color.set(s.color);
         v.setAttention(s.mode, QUERY, 0);
         tab.focus(v.regions.tokens(), { showFrame: false, margin: 1.05 });
       },

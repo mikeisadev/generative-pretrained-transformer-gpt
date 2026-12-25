@@ -35,6 +35,7 @@
  * Modulo puro: niente three.js né DOM (lo provano i test in tests/diffusion-reps.test.mjs).
  */
 import { fillGaussian, mulberry32, samplingTimesteps, SCHEDULES, timestepEmbedding } from "./math.js";
+import { hue } from "../../core/theme.js";
 
 // ------------------------------------------------------------------------------------------ costanti
 
@@ -525,13 +526,13 @@ export function buildDiffusionNetworkSpec() {
     sections: parts.flatMap((p) => p.sections),
     links: parts.flatMap((p) => p.links),
     groups: [
-      { label: "Text encoder CLIP", from: "txt_tokens", to: "txt_out", color: "#c4b5fd", text: "Il text encoder di CLIP ViT-L/14, circa 123 milioni di parametri. Legge il prompt una volta sola. È un transformer come il nostro GPT: 12 layer, 768 numeri per token, attention causale. Congelato: non si addestra con la U-Net." },
-      { label: "U-Net: il denoiser (circa 860 milioni di parametri)", from: "un_zt", to: "un_eps", color: "#fcd34d", text: "Riceve il latente rumoroso z_t, il passo t e il testo; restituisce il rumore previsto, della stessa forma del latente. Gira a ogni passo del campionatore." },
-      { label: "Encoder: la griglia si dimezza", from: "un_conv_in", to: "un_e3_x2", color: "#fdba74", text: "64 → 32 → 16 → 8 (qui 8 → 4 → 2 → 2) mentre i canali salgono 320 → 640 → 1.280: dai dettagli alla composizione." },
-      { label: "Centro", from: "un_m_res1", to: "un_m_res2", color: "#fdba74", text: "ResNet block, attention e ResNet block a 8 × 8 (qui 2 × 2)." },
-      { label: "Decoder: la griglia raddoppia", from: "un_d3_res", to: "un_eps", color: "#fdba74", text: "8 → 16 → 32 → 64 (qui 2 → 2 → 4 → 8). A ogni livello arrivano, con le skip connection, i canali dell'encoder della stessa risoluzione." },
-      { label: "Scheduler e VAE decoder", from: "sch", to: "vae_out", color: "#7dd3fc", text: "Lo scheduler toglie il rumore previsto (a ogni passo); alla fine il decoder del VAE porta il latente ai pixel." },
-      { label: "Video: un blocco a parte", from: "vid_in", to: "vid_out", color: "#67e8f9", text: "Un blocco di un denoiser video, un modello diverso dalla U-Net: token spazio-temporali (una riga per frame, una colonna per patch), attention spaziale e temporale." },
+      { label: "Text encoder CLIP", from: "txt_tokens", to: "txt_out", color: hue.violet300, text: "Il text encoder di CLIP ViT-L/14, circa 123 milioni di parametri. Legge il prompt una volta sola. È un transformer come il nostro GPT: 12 layer, 768 numeri per token, attention causale. Congelato: non si addestra con la U-Net." },
+      { label: "U-Net: il denoiser (circa 860 milioni di parametri)", from: "un_zt", to: "un_eps", color: hue.amber300, text: "Riceve il latente rumoroso z_t, il passo t e il testo; restituisce il rumore previsto, della stessa forma del latente. Gira a ogni passo del campionatore." },
+      { label: "Encoder: la griglia si dimezza", from: "un_conv_in", to: "un_e3_x2", color: hue.orange300, text: "64 → 32 → 16 → 8 (qui 8 → 4 → 2 → 2) mentre i canali salgono 320 → 640 → 1.280: dai dettagli alla composizione." },
+      { label: "Centro", from: "un_m_res1", to: "un_m_res2", color: hue.orange300, text: "ResNet block, attention e ResNet block a 8 × 8 (qui 2 × 2)." },
+      { label: "Decoder: la griglia raddoppia", from: "un_d3_res", to: "un_eps", color: hue.orange300, text: "8 → 16 → 32 → 64 (qui 2 → 2 → 4 → 8). A ogni livello arrivano, con le skip connection, i canali dell'encoder della stessa risoluzione." },
+      { label: "Scheduler e VAE decoder", from: "sch", to: "vae_out", color: hue.sky300, text: "Lo scheduler toglie il rumore previsto (a ogni passo); alla fine il decoder del VAE porta il latente ai pixel." },
+      { label: "Video: un blocco a parte", from: "vid_in", to: "vid_out", color: hue.cyan300, text: "Un blocco di un denoiser video, un modello diverso dalla U-Net: token spazio-temporali (una riga per frame, una colonna per patch), attention spaziale e temporale." },
     ],
     sources: NETWORK_SOURCES.map((s) => ({ ...s })),
   };

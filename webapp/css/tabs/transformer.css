@@ -3,7 +3,7 @@
 /* Riquadro informativo della vista attiva, nel pannello "Viste" della sidebar */
 .tf-view-info { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; line-height: 1.5; }
 .tf-view-info[hidden] { display: none; }
-.tf-view-info h3 { margin: 0 0 6px; font-size: 15px; color: #e0f2fe; }
+.tf-view-info h3 { margin: 0 0 6px; font-size: 15px; color: var(--sky-100); }
 .tf-view-info h4 { margin: 14px 0 6px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .tf-view-info p { margin: 6px 0; }
 .tf-view-info .formula { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -15,7 +15,7 @@
 .tf-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
 .tf-legend li { display: flex; gap: 8px; align-items: center; }
 .tf-swatch { flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--sw); border: 1px solid rgba(255, 255, 255, 0.15); }
-.tf-swatch.dashed { background: repeating-linear-gradient(135deg, var(--sw) 0 3px, #1e293b 3px 6px); }
+.tf-swatch.dashed { background: repeating-linear-gradient(135deg, var(--sw) 0 3px, var(--neutral-800) 3px 6px); }
 .tf-swatch.ring { background: transparent; border: 2px solid var(--sw); border-radius: 50%; }
 .tf-swatch.line { height: 3px; border: 0; border-radius: 2px; }
 .tf-swatch.line.dashed { background: repeating-linear-gradient(90deg, var(--sw) 0 4px, transparent 4px 7px); }
@@ -24,44 +24,44 @@
 .tf-bars { display: grid; gap: 5px; }
 .tf-bar { display: grid; grid-template-columns: 118px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
 .tf-bar-label { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tf-bar-track { height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; }
+.tf-bar-track { height: 8px; background: var(--neutral-800); border-radius: 4px; overflow: hidden; }
 .tf-bar-fill { display: block; height: 100%; min-width: 2px; border-radius: 4px; }
 .tf-bar-num { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Schede (tensore o neurone selezionato) */
-.tf-card { border: 1px solid #334155; border-left: 3px solid var(--accent); border-radius: 10px; padding: 8px 10px; margin: 10px 0; background: rgba(56, 189, 248, 0.04); }
+.tf-card { border: 1px solid var(--neutral-700); border-left: 3px solid var(--accent); border-radius: 10px; padding: 8px 10px; margin: 10px 0; background: color-mix(in srgb, var(--sky-400) 4%, transparent); }
 .tf-card[hidden] { display: none; }
 .tf-card h4 { margin: 0 0 4px; }
 .tf-card table.weights { margin-top: 6px; }
-.tf-tensor-name { color: #fbbf24; word-break: break-all; }
+.tf-tensor-name { color: var(--amber-400); word-break: break-all; }
 .tf-card .tf-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
 .tf-card .tf-meta b { color: var(--text); font-weight: 600; }
 
 /* Tooltip nella scena */
-.tf-tooltip { position: absolute; z-index: 14; pointer-events: none; display: grid; gap: 2px; max-width: 340px; padding: 6px 9px; font-size: 12px; background: var(--panel); border: 1px solid #f59e0b; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+.tf-tooltip { position: absolute; z-index: 14; pointer-events: none; display: grid; gap: 2px; max-width: 340px; padding: 6px 9px; font-size: 12px; background: var(--panel); border: 1px solid var(--amber-500); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
 .tf-tooltip[hidden] { display: none; }
-.tf-tooltip strong { font-family: "JetBrains Mono", ui-monospace, monospace; color: #fbbf24; font-weight: 600; word-break: break-all; }
+.tf-tooltip strong { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--amber-400); font-weight: 600; word-break: break-all; }
 .tf-tooltip small { color: var(--muted); }
 
 /* Controlli della vista Rete neurale */
 .tf-controls { display: grid; gap: 8px; margin: 10px 0; }
 .tf-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .tf-row label { font-size: 12.5px; color: var(--muted); }
-.tf-row textarea { flex: 1; min-width: 0; resize: vertical; font: 13px "JetBrains Mono", ui-monospace, monospace; color: var(--text); background: #0b1220; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; }
-.tf-row input[type="text"] { flex: 1; min-width: 0; font: 13px "JetBrains Mono", ui-monospace, monospace; color: var(--text); background: #0b1220; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; }
+.tf-row textarea { flex: 1; min-width: 0; resize: vertical; font: 13px "JetBrains Mono", ui-monospace, monospace; color: var(--text); background: var(--night-900); border: 1px solid var(--neutral-700); border-radius: 8px; padding: 6px 8px; }
+.tf-row input[type="text"] { flex: 1; min-width: 0; font: 13px "JetBrains Mono", ui-monospace, monospace; color: var(--text); background: var(--night-900); border: 1px solid var(--neutral-700); border-radius: 8px; padding: 6px 8px; }
 .tf-row input[type="range"] { flex: 1; accent-color: var(--accent); }
 .tf-row output { font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
 .tf-status { font-size: 12px; color: var(--muted); min-height: 1.2em; }
-.tf-status.error { color: #fca5a5; }
+.tf-status.error { color: var(--red-300); }
 .tf-positions { display: flex; flex-wrap: wrap; gap: 3px; }
 .tf-positions button { min-width: 24px; padding: 3px 5px; font: 12px "JetBrains Mono", ui-monospace, monospace; border-radius: 6px; }
-.tf-positions button.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #e0f2fe; }
+.tf-positions button.active { border-color: var(--accent); background: color-mix(in srgb, var(--sky-400) 18%, transparent); color: var(--sky-100); }
 .tf-positions button.future { opacity: 0.35; }
 .tf-contrib { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .tf-contrib td { padding: 2px 4px; border-bottom: 1px solid var(--border); }
 .tf-contrib td.num { text-align: right; }
-.tf-contrib td.pos { color: #fdba74; }
-.tf-contrib td.neg { color: #93c5fd; }
+.tf-contrib td.pos { color: var(--orange-300); }
+.tf-contrib td.neg { color: var(--blue-300); }
 .tf-start { width: 100%; margin-top: 6px; }
 
 
@@ -74,11 +74,11 @@
 
 /* ---------------------------------------------------------------- Rete neurale: disposizione "A righe" / "Orizzontale con profondità" */
 /* Interruttore (radiogroup): due voci con icona; nel riquadro della vista etichette intere, nello stage compatte */
-.tf-arrange { display: inline-flex; gap: 2px; padding: 3px; background: #0b1220; border: 1px solid #334155; border-radius: 10px; }
+.tf-arrange { display: inline-flex; gap: 2px; padding: 3px; background: var(--night-900); border: 1px solid var(--neutral-700); border-radius: 10px; }
 .tf-arrange-option { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; font-size: 12.5px; line-height: 1.2; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 7px; white-space: nowrap; }
-.tf-arrange-option:hover { color: var(--text); border-color: #334155; }
-.tf-arrange-option.active { color: #e0f2fe; background: rgba(56, 189, 248, 0.16); border-color: var(--accent); }
-.tf-arrange-option:focus-visible, .tf-bar-btn:focus-visible { outline: 2px solid #e0f2fe; outline-offset: 1px; }
+.tf-arrange-option:hover { color: var(--text); border-color: var(--neutral-700); }
+.tf-arrange-option.active { color: var(--sky-100); background: color-mix(in srgb, var(--sky-400) 16%, transparent); border-color: var(--accent); }
+.tf-arrange-option:focus-visible, .tf-bar-btn:focus-visible { outline: 2px solid var(--sky-100); outline-offset: 1px; }
 .tf-arrange-icon { width: 16px; height: 13px; flex: none; fill: currentColor; opacity: 0.85; }
 .tf-arrange-short { display: none; }
 .tf-arrange-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 10px; }
@@ -88,9 +88,9 @@
 .tf-neuron-bar { position: absolute; top: 56px; left: 10px; z-index: 11; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100% - 20px); }
 .tf-neuron-bar[hidden], .tf-bar-tools[hidden] { display: none; }
 .tf-neuron-bar .tf-arrange { background: var(--panel); }
-.tf-bar-tools { display: flex; gap: 4px; padding: 3px; background: var(--panel); border: 1px solid #334155; border-radius: 10px; }
-.tf-bar-btn { padding: 4px 9px; font-size: 12.5px; line-height: 1.2; white-space: nowrap; background: #1e293b; }
-.tf-bar-primary { border-color: rgba(56, 189, 248, 0.6); }
+.tf-bar-tools { display: flex; gap: 4px; padding: 3px; background: var(--panel); border: 1px solid var(--neutral-700); border-radius: 10px; }
+.tf-bar-btn { padding: 4px 9px; font-size: 12.5px; line-height: 1.2; white-space: nowrap; background: var(--neutral-800); }
+.tf-bar-primary { border-color: color-mix(in srgb, var(--sky-400) 60%, transparent); }
 /* i chip della navigazione (in alto al centro) scendono sotto la barra */
 .tab-root[data-tab="transformer"].tf-neurons-on .nav-hud { top: 100px; }
 /* in profondità il livello di dettaglio è della rete stessa (lastre da lontano, sfere da vicino): lo zoom del tab non serve */
@@ -124,15 +124,15 @@
 }
 
 /* Etichetta del neurone sotto il puntatore (rete orizzontale) */
-.tf-depth-tip { position: absolute; z-index: 18; pointer-events: none; display: flex; flex-direction: column; gap: 1px; max-width: min(300px, calc(100% - 12px)); padding: 6px 9px; font-size: 12px; color: var(--muted); background: var(--panel-solid); border: 1px solid #334155; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+.tf-depth-tip { position: absolute; z-index: 18; pointer-events: none; display: flex; flex-direction: column; gap: 1px; max-width: min(300px, calc(100% - 12px)); padding: 6px 9px; font-size: 12px; color: var(--muted); background: var(--panel-solid); border: 1px solid var(--neutral-700); border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
 .tf-depth-tip[hidden] { display: none; }
 .tf-depth-tip strong { color: var(--text); font-size: 12.5px; }
-.tf-depth-value { color: #fde68a; font-variant-numeric: tabular-nums; }
+.tf-depth-value { color: var(--amber-200); font-variant-numeric: tabular-nums; }
 .tf-depth-head { display: inline-flex; align-items: center; gap: 5px; }
 .tf-depth-head i { width: 10px; height: 3px; border-radius: 2px; }
-.tf-depth-hint { margin-top: 3px; padding-top: 3px; border-top: 1px solid #334155; color: #a5f3fc; }
+.tf-depth-hint { margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--neutral-700); color: var(--cyan-200); }
 /* scheda del neurone in profondità: dove sta nella rete orizzontale */
-.tf-card .tf-depth-where { margin: 4px 0 2px; padding: 3px 8px; font-size: 12px; color: var(--muted); background: rgba(103, 232, 249, 0.07); border-left: 2px solid #67e8f9; border-radius: 0 6px 6px 0; }
+.tf-card .tf-depth-where { margin: 4px 0 2px; padding: 3px 8px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--cyan-300) 7%, transparent); border-left: 2px solid var(--cyan-300); border-radius: 0 6px 6px 0; }
 .tf-card .tf-depth-where b { color: var(--text); font-weight: 600; }
 
 /* Riquadro della vista in profondità: assi, analogia, onestà, comandi, legenda */
@@ -140,7 +140,7 @@
 .tf-depth-intro[hidden], .tf-depth-controls[hidden], .tf-depth-legend[hidden], .tf-rows-intro[hidden], .tf-row[hidden], .tf-legend[hidden], .tf-start[hidden] { display: none; }
 .tf-axes { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
 .tf-axes b { display: inline-block; min-width: 1.2em; font-family: "JetBrains Mono", ui-monospace, monospace; }
-.tf-analogy { padding: 6px 10px; border-left: 3px solid #a3e635; background: rgba(163, 230, 53, 0.06); border-radius: 0 8px 8px 0; font-size: 13px; }
+.tf-analogy { padding: 6px 10px; border-left: 3px solid var(--lime-400); background: color-mix(in srgb, var(--lime-400) 6%, transparent); border-radius: 0 8px 8px 0; font-size: 13px; }
 .tf-honesty p { font-size: 12.5px; color: var(--muted); }
 .tf-depth-controls { display: grid; gap: 8px; }
 .tf-depth-controls .tf-row button { padding: 5px 9px; font-size: 12.5px; }
@@ -160,9 +160,9 @@
 .tf-numbers-step .tf-step { flex: 1 1 auto; min-width: 90px; }
 .tf-numbers-step .tf-bar-btn { flex: none; }
 /* cartellino dello step accanto al cursore: vero (azzurro) o stima (giallo, come l'etichetta del pannello) */
-.tf-bar-step { flex: none; min-width: 66px; padding: 2px 6px; font-size: 12px; line-height: 1.3; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: #e0f2fe; border: 1px solid transparent; border-radius: 6px; }
+.tf-bar-step { flex: none; min-width: 66px; padding: 2px 6px; font-size: 12px; line-height: 1.3; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--sky-100); border: 1px solid transparent; border-radius: 6px; }
 .tf-bar-step:empty { display: none; }
-.tf-bar-step.estimate { color: #fef08a; background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.45); }
+.tf-bar-step.estimate { color: var(--yellow-200); background: color-mix(in srgb, var(--yellow-400) 12%, transparent); border-color: color-mix(in srgb, var(--yellow-400) 45%, transparent); }
 /* I suggerimenti della navigazione (nav-hud) scendono sotto la barra, alla sua altezza vera (--tf-numbers-h,
    misurata da numbersView.js: la barra va a capo quando il codice o i grafici stringono la scena), e sotto il
    selettore delle rappresentazioni quando questo trova posto solo più in basso (--rep-safe-top del nucleo). */
@@ -201,65 +201,65 @@
 .tf-step { position: relative; min-width: 0; }
 .tf-step-track { position: relative; height: 22px; }
 .tf-step-range { position: absolute; inset: 0; width: 100%; margin: 0; accent-color: var(--accent); background: transparent; cursor: pointer; }
-.tf-step-range:focus-visible { outline: 2px solid #e0f2fe; outline-offset: 2px; border-radius: 4px; }
+.tf-step-range:focus-visible { outline: 2px solid var(--sky-100); outline-offset: 2px; border-radius: 4px; }
 .tf-step-ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 6px; pointer-events: none; }
-.tf-step-tick { position: absolute; bottom: 0; width: 1px; height: 4px; margin-left: -0.5px; background: #64748b; }
-.tf-step-tick.major { height: 6px; background: #94a3b8; }
+.tf-step-tick { position: absolute; bottom: 0; width: 1px; height: 4px; margin-left: -0.5px; background: var(--neutral-500); }
+.tf-step-tick.major { height: 6px; background: var(--neutral-400); }
 .tf-step-labels { position: relative; height: 14px; margin: 1px 8px 0; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tf-step-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .tf-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--muted); }
-.tf-step-value { color: #e0f2fe; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.tf-step-value { color: var(--sky-100); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .tf-step-chips { display: flex; flex-wrap: wrap; gap: 3px; margin: 6px 0 2px; }
 .tf-step-chip { min-width: 34px; padding: 2px 6px; font-size: 11.5px; font-variant-numeric: tabular-nums; border-radius: 6px; }
-.tf-step-chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #e0f2fe; }
-.tf-step-chip:focus-visible, .tf-tensor-item:focus-visible { outline: 2px solid #e0f2fe; outline-offset: 1px; }
+.tf-step-chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--sky-400) 18%, transparent); color: var(--sky-100); }
+.tf-step-chip:focus-visible, .tf-tensor-item:focus-visible { outline: 2px solid var(--sky-100); outline-offset: 1px; }
 .tf-training-controls { display: grid; gap: 4px; margin: 8px 0 4px; }
 .tf-check { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 12.5px; color: var(--text); cursor: pointer; }
 .tf-check input { margin-top: 2px; accent-color: var(--accent); }
 .tf-check small { color: var(--muted); }
 /* pulsante dentro una frase (porta a un'azione): sembra un link, ma è un pulsante vero (tastiera, lettori di schermo) */
-.tf-text-link { display: inline; padding: 0; font: inherit; color: #7dd3fc; background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-.tf-text-link:hover { color: #bae6fd; }
-.tf-text-link:focus-visible { outline: 2px solid #e0f2fe; outline-offset: 2px; border-radius: 3px; }
+.tf-text-link { display: inline; padding: 0; font: inherit; color: var(--sky-300); background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tf-text-link:hover { color: var(--sky-200); }
+.tf-text-link:focus-visible { outline: 2px solid var(--sky-100); outline-offset: 2px; border-radius: 3px; }
 
 /* Etichetta onesta della sorgente: vero (azzurro) o stima (giallo) */
-.tf-source-note { margin: 8px 0 4px; padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: rgba(56, 189, 248, 0.06); }
-.tf-source-note strong { display: block; font-size: 13px; color: #e0f2fe; }
+.tf-source-note { margin: 8px 0 4px; padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--sky-400) 6%, transparent); }
+.tf-source-note strong { display: block; font-size: 13px; color: var(--sky-100); }
 .tf-source-note p { margin: 3px 0 0; }
-.tf-source-note.estimate { border-left-color: #facc15; background: rgba(250, 204, 21, 0.07); }
-.tf-source-note.estimate strong { color: #fef08a; }
+.tf-source-note.estimate { border-left-color: var(--yellow-400); background: color-mix(in srgb, var(--yellow-400) 7%, transparent); }
+.tf-source-note.estimate strong { color: var(--yellow-200); }
 
 /* Elenco dei tensori raggruppati come il codice */
 .tf-tensor-groups { display: grid; gap: 4px; margin: 6px 0 8px; }
-.tf-tensor-section { border: 1px solid var(--border); border-radius: 8px; background: rgba(15, 23, 42, 0.5); }
+.tf-tensor-section { border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--neutral-900) 50%, transparent); }
 .tf-tensor-section > summary { padding: 5px 9px; cursor: pointer; font-size: 12.5px; color: var(--text); }
 .tf-tensor-section > summary small { color: var(--muted); }
-.tf-tensor-group { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: #93c5fd; }
+.tf-tensor-group { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--blue-300); }
 .tf-tensor-list { list-style: none; margin: 0; padding: 0 4px 5px; display: grid; gap: 1px; }
 .tf-tensor-item { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 3px 6px; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; }
-.tf-tensor-item:hover { border-color: #334155; background: rgba(56, 189, 248, 0.06); }
-.tf-tensor-item.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+.tf-tensor-item:hover { border-color: var(--neutral-700); background: color-mix(in srgb, var(--sky-400) 6%, transparent); }
+.tf-tensor-item.active { border-color: var(--accent); background: color-mix(in srgb, var(--sky-400) 14%, transparent); }
 .tf-tensor-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px "JetBrains Mono", ui-monospace, monospace; color: var(--text); }
 .tf-tensor-shape { flex: none; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Scheda del tensore scelto */
 .tf-num-card { --tt-max-height: 300px; }
 .tf-num-card h4 { margin-top: 0; }
-.tf-pyline { margin: 4px 0; padding: 4px 7px; background: #0b1220; border: 1px solid #1e293b; border-radius: 6px; overflow-x: auto; white-space: nowrap; }
-.tf-pyline code { font: 12px "JetBrains Mono", ui-monospace, monospace; color: #a5f3fc; }
+.tf-pyline { margin: 4px 0; padding: 4px 7px; background: var(--night-900); border: 1px solid var(--neutral-800); border-radius: 6px; overflow-x: auto; white-space: nowrap; }
+.tf-pyline code { font: 12px "JetBrains Mono", ui-monospace, monospace; color: var(--cyan-200); }
 .tf-pyline small { color: var(--muted); }
 .tf-num-actions button { font-size: 12.5px; padding: 5px 9px; }
 .tf-num-actions button:disabled { opacity: 0.5; cursor: default; }
 
 /* Cella sotto il puntatore, nella scena */
-.tf-num-tip { position: absolute; z-index: 18; pointer-events: none; display: flex; flex-direction: column; gap: 1px; max-width: min(320px, calc(100% - 12px)); padding: 6px 9px; font-size: 12px; color: var(--muted); background: var(--panel-solid); border: 1px solid #334155; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+.tf-num-tip { position: absolute; z-index: 18; pointer-events: none; display: flex; flex-direction: column; gap: 1px; max-width: min(320px, calc(100% - 12px)); padding: 6px 9px; font-size: 12px; color: var(--muted); background: var(--panel-solid); border: 1px solid var(--neutral-700); border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
 .tf-num-tip[hidden] { display: none; }
-.tf-num-tip strong { font: 600 12px "JetBrains Mono", ui-monospace, monospace; color: #fbbf24; word-break: break-all; }
-.tf-num-value { color: #fde68a; font-variant-numeric: tabular-nums; font-size: 13px; }
-.tf-num-hint { margin-top: 3px; padding-top: 3px; border-top: 1px solid #334155; color: #a5f3fc; }
+.tf-num-tip strong { font: 600 12px "JetBrains Mono", ui-monospace, monospace; color: var(--amber-400); word-break: break-all; }
+.tf-num-value { color: var(--amber-200); font-variant-numeric: tabular-nums; font-size: 13px; }
+.tf-num-hint { margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--neutral-700); color: var(--cyan-200); }
 
 /* la didascalia scorre sopra matrici piene di numeri: una fascia scura la tiene leggibile */
-.tab-root[data-tab="transformer"].tf-numbers-on .caption { padding: 3px 10px; border-radius: 8px; background: rgba(13, 17, 23, 0.82); }
+.tab-root[data-tab="transformer"].tf-numbers-on .caption { padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--night-950) 82%, transparent); }
 
 /* "Flusso" disattivato dove il flusso non si vede o lo muove un'azione */
-.tab-root[data-tab="transformer"] .flow-toggle:disabled { opacity: 0.45; cursor: default; border-color: #334155; }
+.tab-root[data-tab="transformer"] .flow-toggle:disabled { opacity: 0.45; cursor: default; border-color: var(--neutral-700); }

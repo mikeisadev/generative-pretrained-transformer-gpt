@@ -5,6 +5,7 @@
  */
 import { grpoAdvantages } from "./sim.js";
 import { card, Cells, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const QUESTION = "Quanto fa 17 × 24?";
 /** Quattro tentativi: passi di ragionamento (brevi) e risposta finale. 17 × 24 = 408. */
@@ -25,15 +26,15 @@ const X_REWARD = 6.4;
 const X_ADV = 12.6;
 
 export function buildReasoning(group) {
-  const question = new Plate({ w: 16, h: 1.6, size: 0.81, align: "center", background: "#1a2e05", border: "#a3e635" }).place(group, -8.4, 8.9).set([{ text: QUESTION, bold: true }]);
-  const verifier = card(group, { x: 9.6, y: 8.9, w: 12, h: 1.9, title: "Verificatore", sub: "controlla il numero finale", color: "#a3e635", size: 0.42 });
+  const question = new Plate({ w: 16, h: 1.6, size: 0.81, align: "center", background: hue.lime950, border: hue.lime400 }).place(group, -8.4, 8.9).set([{ text: QUESTION, bold: true }]);
+  const verifier = card(group, { x: 9.6, y: 8.9, w: 12, h: 1.9, title: "Verificatore", sub: "controlla il numero finale", color: hue.lime400, size: 0.42 });
   text(group, "passi di pensiero", -10, 6.75, { size: 0.38, color: PALETTE.muted });
   text(group, "risposta", X_ANSWER, 6.75, { size: 0.38, color: PALETTE.muted });
   const rewardHead = text(group, "ricompensa", X_REWARD, 6.75, { size: 0.38, color: PALETTE.muted });
   const advHead = text(group, "vantaggio", X_ADV, 6.75, { size: 0.38, color: PALETTE.muted });
 
-  const steps = CHAINS.map((c, r) => Array.from({ length: STEP_SLOTS }, (_, j) => new Plate({ w: 4.3, h: 1.6, size: 0.43, align: "center", background: "#14231a", border: "#3f6212" }).place(group, stepX(j), rowY(r))));
-  const answers = CHAINS.map((c, r) => new Plate({ w: 3.6, h: 1.6, size: 0.72, align: "center", background: "#0f172a", border: "#475569" }).place(group, X_ANSWER, rowY(r)));
+  const steps = CHAINS.map((c, r) => Array.from({ length: STEP_SLOTS }, (_, j) => new Plate({ w: 4.3, h: 1.6, size: 0.43, align: "center", background: "#14231a", border: hue.lime800 }).place(group, stepX(j), rowY(r))));
+  const answers = CHAINS.map((c, r) => new Plate({ w: 3.6, h: 1.6, size: 0.72, align: "center", background: hue.neutral900, border: hue.neutral600 }).place(group, X_ANSWER, rowY(r)));
   const bars = new Cells(CHAINS.length * 2, { w: 1, h: 1.2, d: 0.3 });
   group.add(bars.mesh);
   const values = CHAINS.map(() => new Plate({ w: 2.4, h: 1, size: 0.55, align: "center" }));
@@ -68,8 +69,8 @@ export function buildReasoning(group) {
       api.verdictOn = t > 0;
       CHAINS.forEach((c, r) => {
         const ok = c.answer === CORRECT;
-        answers[r].opts.background = t > 0 ? (ok ? "#14532d" : "#7f1d1d") : "#0f172a";
-        answers[r].opts.border = t > 0 ? (ok ? "#4ade80" : "#f87171") : "#475569";
+        answers[r].opts.background = t > 0 ? (ok ? hue.green900 : hue.red900) : hue.neutral900;
+        answers[r].opts.border = t > 0 ? (ok ? hue.green400 : hue.red400) : hue.neutral600;
         answers[r].key = null; // forza il ridisegno con i nuovi colori
         answers[r].set([{ text: `${c.answer}${t > 0 ? (ok ? "  giusta" : "  errata") : ""}`, bold: true }]);
       });
@@ -88,13 +89,13 @@ export function buildReasoning(group) {
           return;
         }
         bars.place(r * 2, X_REWARD - 1.5 + Math.max(rw, 0.05) / 2, rowY(r), 0, Math.max(rw, 0.05), 1, 1);
-        bars.color(r * 2, REWARDS[r] ? "#4ade80" : "#475569");
+        bars.color(r * 2, REWARDS[r] ? hue.green400 : hue.neutral600);
         if (a > 0) bars.place(r * 2 + 1, X_ADV + adv / 2, rowY(r), 0, Math.max(Math.abs(adv), 0.05), 1, 1);
         else bars.hide(r * 2 + 1);
-        bars.color(r * 2 + 1, adv >= 0 ? "#4ade80" : "#f87171");
+        bars.color(r * 2 + 1, adv >= 0 ? hue.green400 : hue.red400);
         values[r].mesh.visible = a > 0.5;
         if (values[r].ref) return; // il testo del vantaggio non cambia: basta scriverlo una volta
-        values[r].set([{ text: (advantages[r] >= 0 ? "+" : "") + advantages[r].toFixed(2).replace(".", ","), color: adv >= 0 ? "#bbf7d0" : "#fecaca", bold: true }]);
+        values[r].set([{ text: (advantages[r] >= 0 ? "+" : "") + advantages[r].toFixed(2).replace(".", ","), color: adv >= 0 ? hue.green200 : hue.red200, bold: true }]);
       });
     },
     note(lines) {

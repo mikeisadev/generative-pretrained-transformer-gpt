@@ -12,17 +12,18 @@
  */
 import * as THREE from "three";
 import { easeInOut, layoutText, visibleChar } from "./math.js";
+import { hue } from "../../../core/theme.js";
 
 const MONO = "'JetBrains Mono', ui-monospace, monospace";
 const PX = 64; // pixel di canvas per unità di cella
 
 /** Stati dei cubi → colore (il colore dell'istanza moltiplica il bianco del materiale). */
 export const TOKEN_COLORS = {
-  idle: new THREE.Color(0x334155),
-  context: new THREE.Color(0x0e7490),
-  outside: new THREE.Color(0x1e293b),
-  generated: new THREE.Color(0xb45309),
-  current: new THREE.Color(0x0ea5e9),
+  idle: new THREE.Color(hue.neutral700),
+  context: new THREE.Color(hue.cyan700),
+  outside: new THREE.Color(hue.neutral800),
+  generated: new THREE.Color(hue.amber700),
+  current: new THREE.Color(hue.sky500),
 };
 
 function makeLabelPlane(widthUnits, heightUnits) {
@@ -77,7 +78,7 @@ export class TokenTape {
     this.rows = 1;
     this.labels = null;
     this.dummy = new THREE.Object3D();
-    this.bracket = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    this.bracket = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: hue.sky400 }));
     this.bracket.geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(4 * 2 * 3 * 64), 3));
     this.bracket.geometry.setDrawRange(0, 0);
     this.bracket.frustumCulled = false;
@@ -200,11 +201,11 @@ export class TokenTape {
       const y = row * c * 1.45 + c / 2;
       const ch = this.chars[i];
       g.font = `600 ${c * 0.5}px ${MONO}`;
-      g.fillStyle = ch === " " || ch === "\n" ? "#94a3b8" : "#f8fafc";
+      g.fillStyle = ch === " " || ch === "\n" ? hue.neutral400 : hue.neutral50;
       g.fillText(visibleChar(ch), x, y);
       if (i < this.idsShown) {
         g.font = `600 ${c * 0.3}px ${MONO}`;
-        g.fillStyle = this.states[i] === "outside" ? "#64748b" : "#fbbf24";
+        g.fillStyle = this.states[i] === "outside" ? hue.neutral500 : hue.amber400;
         g.fillText(String(this.ids[i]), x, y + c * 0.82);
       }
     }
@@ -264,7 +265,7 @@ export class StoiTable {
     g.fillStyle = "rgba(8, 13, 24, 0.92)";
     g.fillRect(0, 0, canvas.width, canvas.height);
     g.textBaseline = "middle";
-    g.fillStyle = "#38bdf8";
+    g.fillStyle = hue.sky400;
     g.font = `700 ${0.36 * sx}px Inter, system-ui, sans-serif`;
     g.fillText("stoi: carattere → id (65 caratteri)", 0.2 * sx, 0.42 * sx);
     const cw = this.cell * 1.25 * sx;
@@ -273,14 +274,14 @@ export class StoiTable {
       const x = (id % this.cols) * cw;
       const y = 0.9 * sx + Math.floor(id / this.cols) * ch;
       const isCurrent = id === current;
-      g.fillStyle = isCurrent ? "#0ea5e9" : used.has(id) ? "#0e4a5c" : "#1e293b";
+      g.fillStyle = isCurrent ? hue.sky500 : used.has(id) ? "#0e4a5c" : hue.neutral800;
       g.fillRect(x + 3, y + 3, cw - 6, ch - 6);
       g.textAlign = "center";
       g.font = `600 ${ch * 0.42}px ${MONO}`;
-      g.fillStyle = isCurrent || used.has(id) ? "#f8fafc" : "#64748b";
+      g.fillStyle = isCurrent || used.has(id) ? hue.neutral50 : hue.neutral500;
       g.fillText(visibleChar(c), x + cw * 0.3, y + ch / 2);
       g.font = `500 ${ch * 0.32}px ${MONO}`;
-      g.fillStyle = isCurrent ? "#0f172a" : "#fbbf24";
+      g.fillStyle = isCurrent ? hue.neutral900 : hue.amber400;
       g.fillText(String(id), x + cw * 0.72, y + ch / 2);
     });
     g.textAlign = "left";
@@ -342,11 +343,11 @@ export class ContextColumn {
       const cy = top + t * this.step * sx + (this.step * sx) / 2;
       g.textAlign = "center";
       g.font = `600 ${this.size * 0.7 * sx}px ${MONO}`;
-      g.fillStyle = "#f8fafc";
+      g.fillStyle = hue.neutral50;
       g.fillText(visibleChar(chars[t]), canvas.width - (this.size / 2 + 0.06) * sx, cy);
       g.textAlign = "right";
       g.font = `500 ${this.size * 0.55 * sx}px ${MONO}`;
-      g.fillStyle = "#fbbf24";
+      g.fillStyle = hue.amber400;
       g.fillText(`${t}: ${ids[t]}`, canvas.width - (this.size + 0.18) * sx, cy);
     }
     texture.needsUpdate = true;
@@ -366,7 +367,7 @@ export class ContextColumn {
 /* ============================================================================================ */
 
 export class LinkLines {
-  constructor(capacity = 96, color = 0xfbbf24) {
+  constructor(capacity = 96, color = hue.amber400) {
     this.capacity = capacity;
     this.positions = new Float32Array(capacity * 2 * 3);
     const geometry = new THREE.BufferGeometry();
@@ -404,7 +405,7 @@ export class LinkLines {
 
 export class RowMarks {
   /** Barre luminose sopra le righe di una matrice (una istanza per riga letta). */
-  constructor(capacity = 64, color = 0xfbbf24) {
+  constructor(capacity = 64, color = hue.amber400) {
     this.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }), capacity);
     this.mesh.count = 0;
     this.mesh.frustumCulled = false;
@@ -454,7 +455,7 @@ export class FlyingToken {
   constructor(size = 0.6) {
     this.size = size;
     this.group = new THREE.Group();
-    this.cube = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), new THREE.MeshStandardMaterial({ color: 0xb45309, emissive: 0x7c2d12, roughness: 0.4 }));
+    this.cube = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), new THREE.MeshStandardMaterial({ color: hue.amber700, emissive: hue.orange900, roughness: 0.4 }));
     this.plane = makeLabelPlane(size, size);
     this.plane.mesh.position.z = size / 2 + 0.01;
     this.group.add(this.cube, this.plane.mesh);
@@ -466,7 +467,7 @@ export class FlyingToken {
   set(char) {
     const { ctx: g, canvas, texture } = this.plane;
     g.clearRect(0, 0, canvas.width, canvas.height);
-    g.fillStyle = "#f8fafc";
+    g.fillStyle = hue.neutral50;
     g.font = `700 ${canvas.height * 0.62}px ${MONO}`;
     g.textAlign = "center";
     g.textBaseline = "middle";

@@ -19,10 +19,11 @@ import { colormapLUT } from "../../../core/matrixNumbers.js";
 import { el } from "../../../core/dom.js";
 import { quantizeSigned, quantizeUnsigned, textColorFor } from "../../../shared/weights/display.js";
 import { num } from "./format.js";
+import { hue } from "../../../core/theme.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const TONES = new Set(["num", "pos", "neg", "muted", "accent", "good", "bad", "code"]);
-const SERIES_COLORS = ["#38bdf8", "#fbbf24", "#f472b6", "#4ade80"];
+const SERIES_COLORS = [hue.sky400, hue.amber400, hue.pink400, hue.green400];
 
 export class Board {
   /** @param {HTMLElement} parent lo stage del tab */

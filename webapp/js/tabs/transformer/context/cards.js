@@ -8,6 +8,7 @@
  */
 import * as THREE from "three";
 import { roundRect } from "../../../core/diagram.js";
+import { hue } from "../../../core/theme.js";
 
 // Pixel per unità di scena: 20 unità → 960 px. Da vicino (Dettaglio) una scheda occupa ~20-40 px
 // per unità sullo schermo: 48 basta per un testo nitido e, rispetto a 64, quasi dimezza la memoria
@@ -15,11 +16,11 @@ import { roundRect } from "../../../core/diagram.js";
 const PX = 48;
 const FONT = "Inter, system-ui, sans-serif";
 const MONO = '"JetBrains Mono", ui-monospace, monospace';
-export const INK = { text: "#e2e8f0", muted: "#94a3b8", dim: "#64748b", ok: "#34d399", bad: "#f87171", panel: "rgba(15,23,42,0.94)", line: "#334155" };
+export const INK = { text: hue.neutral200, muted: hue.neutral400, dim: hue.neutral500, ok: hue.emerald400, bad: hue.red400, panel: "rgba(15,23,42,0.94)", line: hue.neutral700 };
 
 export class Card {
   /** @param {{w: number, h: number, color?: string}} slot dimensioni nel mondo */
-  constructor({ w, h, color = "#38bdf8" }) {
+  constructor({ w, h, color = hue.sky400 }) {
     this.w = w;
     this.h = h;
     this.color = color;
@@ -209,12 +210,12 @@ export class Pen {
   /** Barra orizzontale: valore in [0, max], con una tacca opzionale (es. la soglia). */
   bar(x, y, w, h, value, max, color, mark = null) {
     const { ctx } = this;
-    ctx.fillStyle = "#1e293b";
+    ctx.fillStyle = hue.neutral800;
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = color;
     ctx.fillRect(x, y, Math.max(0.03, (w * Math.min(value, max)) / max), h);
     if (mark !== null) {
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = hue.neutral50;
       ctx.fillRect(x + (w * mark) / max - 0.025, y - 0.12, 0.05, h + 0.24);
     }
   }

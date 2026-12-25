@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { ropeFrequency } from "./sim.js";
 import { PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 const POSITIONS = 6;
 const RADIUS = 1.75;
@@ -37,11 +38,11 @@ export function buildRope(group) {
     for (let m = 0; m < POSITIONS; m++) {
       const ring = new THREE.LineLoop(
         new THREE.BufferGeometry().setFromPoints(Array.from({ length: 48 }, (_, k) => new THREE.Vector3(Math.cos((k / 48) * 2 * Math.PI) * RADIUS, Math.sin((k / 48) * 2 * Math.PI) * RADIUS, 0))),
-        new THREE.LineBasicMaterial({ color: "#475569" }),
+        new THREE.LineBasicMaterial({ color: hue.neutral600 }),
       );
       ring.position.set(dialX(m), row.y, 0);
       group.add(ring);
-      const a = dialArrow(r === 0 ? "#c084fc" : "#f0abfc");
+      const a = dialArrow(r === 0 ? hue.purple400 : hue.fuchsia300);
       a.position.set(dialX(m), row.y, 0.1);
       group.add(a);
       arrows.push({ arrow: a, m, theta: row.theta, row: r });

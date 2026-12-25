@@ -13,6 +13,7 @@
  * Il formato dei campi è descritto in full/models/index.js; tests/modern-llm-full.test.mjs controlla
  * che i conti tornino con quelli della ricerca.
  */
+import { hue } from "../../../../core/theme.js";
 export const DEEPSEEK_V41_FLASH = {
   id: "deepseek-v4.1-flash",
   name: "DeepSeek-V4.1-Flash",
@@ -76,23 +77,23 @@ export const DEEPSEEK_V41_FLASH = {
     /** Il prefill esegue solo questo segmento (encoder-decoder causale): 8B attivi invece di 16B. */
     prefillSegment: "encoder",
     flags: {
-      engram: { layers: [1, 14], label: "Engram", color: "#fb923c" },
-      dsparkTarget: { layers: [37, 38, 39], label: "→ DSpark", color: "#f472b6" },
+      engram: { layers: [1, 14], label: "Engram", color: hue.orange400 },
+      dsparkTarget: { layers: [37, 38, 39], label: "→ DSpark", color: hue.pink400 },
     },
     segments: [
-      { id: "encoder", label: "ENCODER causale", sub: "layer 0-19 · il prefill si ferma qui", from: 0, to: 19, color: "#38bdf8" },
-      { id: "decoder", label: "DECODER", sub: "layer 20-39 · KV dall'uscita dell'encoder (H20)", from: 20, to: 39, color: "#4ade80" },
+      { id: "encoder", label: "ENCODER causale", sub: "layer 0-19 · il prefill si ferma qui", from: 0, to: 19, color: hue.sky400 },
+      { id: "decoder", label: "DECODER", sub: "layer 20-39 · KV dall'uscita dell'encoder (H20)", from: 20, to: 39, color: hue.green400 },
     ],
   },
 
   /** Tipi di layer: etichetta breve (blocchi), nome, colore e cosa fa l'attention. */
   kinds: {
-    S: { label: "SWA", name: "Solo finestra (SWA)", color: "#2dd4bf", text: "Finestra di 128 token + attention sink: nessun KV globale." },
-    F: { label: "Full", name: "CSA2 Full (m = 2)", color: "#38bdf8", text: "Finestra 128 + KV globale compresso (2 token → 1 voce) + indexer top-512." },
-    R: { label: "Reuse", name: "CSA2 Reuse", color: "#94a3b8", text: "Riusa KV globale e top-512 dell'ultimo layer Full; calcola solo la sua finestra." },
-    D: { label: "Full ← H20", name: "Full del decoder (m = 1)", color: "#22d3ee", text: "KV globale proiettato dall'uscita dell'encoder (H20); indexer a due livelli." },
-    U: { label: "Reuse", name: "Reuse del decoder", color: "#94a3b8", text: "Riusa il KV del 20 e il top-512 del 20 o dell'ultimo Reindex; calcola solo la sua finestra." },
-    X: { label: "Reindex", name: "CSA2 Reindex", color: "#a5b4fc", text: "Riusa il KV globale del layer 20 e ricalcola il top-512 dentro i candidati." },
+    S: { label: "SWA", name: "Solo finestra (SWA)", color: hue.teal400, text: "Finestra di 128 token + attention sink: nessun KV globale." },
+    F: { label: "Full", name: "CSA2 Full (m = 2)", color: hue.sky400, text: "Finestra 128 + KV globale compresso (2 token → 1 voce) + indexer top-512." },
+    R: { label: "Reuse", name: "CSA2 Reuse", color: hue.neutral400, text: "Riusa KV globale e top-512 dell'ultimo layer Full; calcola solo la sua finestra." },
+    D: { label: "Full ← H20", name: "Full del decoder (m = 1)", color: hue.cyan400, text: "KV globale proiettato dall'uscita dell'encoder (H20); indexer a due livelli." },
+    U: { label: "Reuse", name: "Reuse del decoder", color: hue.neutral400, text: "Riusa il KV del 20 e il top-512 del 20 o dell'ultimo Reindex; calcola solo la sua finestra." },
+    X: { label: "Reindex", name: "CSA2 Reindex", color: hue.indigo300, text: "Riusa il KV globale del layer 20 e ricalcola il top-512 dentro i candidati." },
   },
 
   /**
@@ -119,25 +120,25 @@ export const DEEPSEEK_V41_FLASH = {
 
   /** Ingresso e uscita del livello Blocchi (da sinistra a destra). */
   input: [
-    { id: "tokenizer", title: "Tokenizer", sub: "BPE · 129.280 voci", text: "Byte-level BPE: 128.000 voci + token speciali (<think>, DSML, immagine).", params: 0, color: "#fbbf24", detail: ["<｜begin▁of▁sentence｜> = 0 · <｜end▁of▁sentence｜> = 1", "<think> … </think> · <｜User｜> · <｜Assistant｜>", "｜DSML｜ · <dsml: … </dsml: (strumenti)", "<｜image｜> = 129.264 · <｜ref｜> <｜box｜>", "cifre a gruppi di 3 · CJK separato"] },
-    { id: "embedding", title: "Embedding", sub: "[129.280 × 5.120]", text: "Una riga da 5.120 numeri per ogni token del vocabolario (BF16).", params: 661913600, color: "#fbbf24", detail: ["embed.weight [129280, 5120] · BF16", "661,9 milioni di parametri", "non legata alla head (tie = false)", "+ image_start / image_end / image_newline"] },
-    { id: "residual", title: "mHC", sub: "1 → 4 flussi", text: "Il residuo diventa 4 flussi da 5.120 che i layer mescolano.", params: 0, color: "#38bdf8", narrow: true, detail: ["4 flussi × 5.120", "mescolati con matrici doppiamente stocastiche", "Sinkhorn: 20 iterazioni"] },
+    { id: "tokenizer", title: "Tokenizer", sub: "BPE · 129.280 voci", text: "Byte-level BPE: 128.000 voci + token speciali (<think>, DSML, immagine).", params: 0, color: hue.amber400, detail: ["<｜begin▁of▁sentence｜> = 0 · <｜end▁of▁sentence｜> = 1", "<think> … </think> · <｜User｜> · <｜Assistant｜>", "｜DSML｜ · <dsml: … </dsml: (strumenti)", "<｜image｜> = 129.264 · <｜ref｜> <｜box｜>", "cifre a gruppi di 3 · CJK separato"] },
+    { id: "embedding", title: "Embedding", sub: "[129.280 × 5.120]", text: "Una riga da 5.120 numeri per ogni token del vocabolario (BF16).", params: 661913600, color: hue.amber400, detail: ["embed.weight [129280, 5120] · BF16", "661,9 milioni di parametri", "non legata alla head (tie = false)", "+ image_start / image_end / image_newline"] },
+    { id: "residual", title: "mHC", sub: "1 → 4 flussi", text: "Il residuo diventa 4 flussi da 5.120 che i layer mescolano.", params: 0, color: hue.sky400, narrow: true, detail: ["4 flussi × 5.120", "mescolati con matrici doppiamente stocastiche", "Sinkhorn: 20 iterazioni"] },
   ],
   output: [
-    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 5120, color: "#e2e8f0", narrow: true, detail: ["norm.weight [5120]", "BF16"] },
-    { id: "head", title: "Head", sub: "[129.280 × 5.120]", text: "Un punteggio (logit) per ognuna delle 129.280 voci.", params: 661913600, color: "#fbbf24", detail: ["head.weight [129280, 5120] · BF16", "661,9 milioni di parametri", "serve solo per i token da generare"] },
-    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token; se ne sceglie uno.", params: 0, color: "#4ade80", narrow: true, detail: ["129.280 probabilità", "che sommano a 1"] },
+    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 5120, color: hue.neutral200, narrow: true, detail: ["norm.weight [5120]", "BF16"] },
+    { id: "head", title: "Head", sub: "[129.280 × 5.120]", text: "Un punteggio (logit) per ognuna delle 129.280 voci.", params: 661913600, color: hue.amber400, detail: ["head.weight [129280, 5120] · BF16", "661,9 milioni di parametri", "serve solo per i token da generare"] },
+    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token; se ne sceglie uno.", params: 0, color: hue.green400, narrow: true, detail: ["129.280 probabilità", "che sommano a 1"] },
   ],
   /** Rami fuori dalla linea principale: visione sopra l'embedding, draft multi-token sotto l'uscita. */
   branches: [
-    { id: "vision", title: "Visione (ViT)", sub: "32 blocchi · patch 14", text: "Immagine → ViT → 3×3 → MLP: fino a 1.024 token immagine in 5.120.", params: 485253120, attach: "embedding", side: "top", color: "#fda4af", detail: ["32 blocchi · dim 1.024 · 16 head · SwiGLU 2.816", "RoPE 2D · patch 14", "downsample 3 × 3 → MLP 9.216 → 5.120 → 5.120", "al massimo 1.024 token per immagine"] },
-    { id: "dspark", title: "DSpark", sub: "3 blocchi draft · 5 token", text: "Feature dei layer 37-39 → 3 blocchi (SWA + MoE 128e top-3) → 5 token proposti, poi verificati.", params: 14225362530, attach: "last", side: "bottom", color: "#f472b6", detail: ["main_proj 15.360 → 5.120 (layer 37, 38, 39)", "3 blocchi: finestra 128 + MoE 128e top-3", "testa di Markov (rango 256) + confidence head", "5 token per giro · 14,2B parametri"] },
+    { id: "vision", title: "Visione (ViT)", sub: "32 blocchi · patch 14", text: "Immagine → ViT → 3×3 → MLP: fino a 1.024 token immagine in 5.120.", params: 485253120, attach: "embedding", side: "top", color: hue.rose300, detail: ["32 blocchi · dim 1.024 · 16 head · SwiGLU 2.816", "RoPE 2D · patch 14", "downsample 3 × 3 → MLP 9.216 → 5.120 → 5.120", "al massimo 1.024 token per immagine"] },
+    { id: "dspark", title: "DSpark", sub: "3 blocchi draft · 5 token", text: "Feature dei layer 37-39 → 3 blocchi (SWA + MoE 128e top-3) → 5 token proposti, poi verificati.", params: 14225362530, attach: "last", side: "bottom", color: hue.pink400, detail: ["main_proj 15.360 → 5.120 (layer 37, 38, 39)", "3 blocchi: finestra 128 + MoE 128e top-3", "testa di Markov (rango 256) + confidence head", "5 token per giro · 14,2B parametri"] },
   ],
   /** Riga delle cache sotto i layer: chi le scrive e quanto pesano. */
   caches: [
-    { id: "kv", title: "KV globale compressa (FP4)", sub: "890 B per token · sempre in HBM", text: "Scritta dai layer Full 2, 8, 14 (2 token → 1 voce) e 20; la leggono gli altri layer compressi (Reuse e Reindex). I layer 0-1 e DSpark hanno solo la finestra.", layers: [2, 8, 14, 20], color: "#22d3ee", detail: ["voce FP4: 512 × 4 bit + 32 scale = 288 B", "chiave dell'indexer: 64 + 4 = 68 B", "2,5 voci per token × 356 B = 890 B"] },
-    { id: "swa", title: "Finestre SWA", sub: "128 token × 43 layer · ≈2,9 MB per sequenza", text: "Ogni layer tiene gli ultimi 128 token (FP8): non cresce con il contesto.", layers: "all", color: "#2dd4bf", detail: ["528 B per token per layer (512 FP8 + 16 di scale)", "128 token × 40 layer ≈ 2,7 MB (≈ 2,9 MB con DSpark)"] },
-    { id: "engram", title: "Tabelle Engram", sub: "196,6B valori · 183 GiB FP8", text: "Indirizzo deterministico: possono stare nella DRAM dell'host ed essere prefetchate.", layers: [1, 14], color: "#fb923c", detail: ["384.006.168 righe (layer 1), 384.016.682 (layer 14)", "256 numeri per riga · FP8 con scala ogni 32"] },
+    { id: "kv", title: "KV globale compressa (FP4)", sub: "890 B per token · sempre in HBM", text: "Scritta dai layer Full 2, 8, 14 (2 token → 1 voce) e 20; la leggono gli altri layer compressi (Reuse e Reindex). I layer 0-1 e DSpark hanno solo la finestra.", layers: [2, 8, 14, 20], color: hue.cyan400, detail: ["voce FP4: 512 × 4 bit + 32 scale = 288 B", "chiave dell'indexer: 64 + 4 = 68 B", "2,5 voci per token × 356 B = 890 B"] },
+    { id: "swa", title: "Finestre SWA", sub: "128 token × 43 layer · ≈2,9 MB per sequenza", text: "Ogni layer tiene gli ultimi 128 token (FP8): non cresce con il contesto.", layers: "all", color: hue.teal400, detail: ["528 B per token per layer (512 FP8 + 16 di scale)", "128 token × 40 layer ≈ 2,7 MB (≈ 2,9 MB con DSpark)"] },
+    { id: "engram", title: "Tabelle Engram", sub: "196,6B valori · 183 GiB FP8", text: "Indirizzo deterministico: possono stare nella DRAM dell'host ed essere prefetchate.", layers: [1, 14], color: hue.orange400, detail: ["384.006.168 righe (layer 1), 384.016.682 (layer 14)", "256 numeri per riga · FP8 con scala ogni 32"] },
   ],
 
   /** Livello Panoramica: dalla raccolta dei dati al token generato. */

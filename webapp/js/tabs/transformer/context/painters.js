@@ -5,6 +5,7 @@
 import { tokenize } from "../../../shared/rag/index.js";
 import { INK, compact } from "./cards.js";
 import { PRODUCTION_MODEL, ROLE_STYLE, contextSegments } from "./pipeline.js";
+import { hue } from "../../../core/theme.js";
 
 const it = (n, d = 0) => Number(n).toLocaleString("it-IT", { maximumFractionDigits: d, minimumFractionDigits: d });
 const shown = (t) => t.replace(/\n/g, "⏎").replace(/ /g, "·");
@@ -25,7 +26,7 @@ export const PAINTERS = {
   react(pen, s, st) {
     pen.header("Chat del gestionale", "frontend React");
     pen.text("Tu", { size: 0.48, color: INK.muted, weight: 600, gap: 0.05 });
-    pen.text(s.question, { size: 0.6, color: "#bae6fd", maxLines: 3 });
+    pen.text(s.question, { size: 0.6, color: hue.sky200, maxLines: 3 });
     pen.text("Assistente", { size: 0.48, color: INK.muted, weight: 600, gap: 0.05 });
     const n = Math.min(st.streamed, s.answer.tokens.length);
     if (n <= 0) pen.text(st.streamed < 0 ? "" : "in attesa della risposta…", { size: 0.55, color: INK.dim });
@@ -77,7 +78,7 @@ export const PAINTERS = {
       pen.font(0.55, { weight: ok ? 700 : 400 });
       ctx.fillStyle = ok ? INK.text : INK.dim;
       ctx.fillText(`${i + 1}. ${r.metadata.original_filename.replace(".pdf", "")} p.${r.metadata.page_number}`, pen.pad, y);
-      pen.bar(pen.pad + 11.2, y + 0.14, 4.6, 0.36, r.score, 0.8, ok ? INK.ok : "#475569", s.threshold);
+      pen.bar(pen.pad + 11.2, y + 0.14, 4.6, 0.36, r.score, 0.8, ok ? INK.ok : hue.neutral600, s.threshold);
       pen.font(0.52, { mono: true });
       ctx.fillStyle = ok ? INK.ok : INK.dim;
       ctx.textAlign = "right";
@@ -142,7 +143,7 @@ export const PAINTERS = {
     pen.y += 0.2;
     s.calls.forEach((c, i) => {
       const active = st.call === i + 1;
-      pen.text(`${c.label}: ${it(c.input)} token in ingresso → ${c.produces} (${it(c.output)} token)`, { size: 0.52, color: active ? "#67e8f9" : st.call > i + 1 ? INK.text : INK.dim, weight: active ? 700 : 400, maxLines: 2 });
+      pen.text(`${c.label}: ${it(c.input)} token in ingresso → ${c.produces} (${it(c.output)} token)`, { size: 0.52, color: active ? hue.cyan300 : st.call > i + 1 ? INK.text : INK.dim, weight: active ? 700 : 400, maxLines: 2 });
     });
     pen.footer("Leggere il contesto non cambia i pesi: il modello non impara dai documenti.");
   },
@@ -151,7 +152,7 @@ export const PAINTERS = {
     pen.header("Richiesta di strumento", "1ª chiamata");
     if (!s.toolCall) return unused(pen, "Per questa domanda non serve nessuno strumento: l'LLM risponde subito.");
     if (!st.tool) return unused(pen, "In attesa della risposta dell'LLM…");
-    pen.text(s.toolCall.json, { size: 0.55, mono: true, color: "#fecdd3", maxLines: 8 });
+    pen.text(s.toolCall.json, { size: 0.55, mono: true, color: hue.rose200, maxLines: 8 });
     pen.footer("Formato semplificato (ogni provider ha il suo). Scelta simulata.");
   },
 
@@ -159,7 +160,7 @@ export const PAINTERS = {
     pen.header("EmployeeTools.java", "backend Spring");
     if (!s.toolCall) return unused(pen, "Nessuno strumento da eseguire.");
     if (st.tool < 2) return unused(pen, "Il metodo non è ancora stato chiamato.");
-    pen.text(`findEmployeesByDepartment("${s.toolCall.department}", toolContext)`, { size: 0.55, mono: true, color: "#fecdd3", maxLines: 2 });
+    pen.text(`findEmployeesByDepartment("${s.toolCall.department}", toolContext)`, { size: 0.55, mono: true, color: hue.rose200, maxLines: 2 });
     pen.check("Utente dal login", "ToolContext", true);
     pen.check("Permessi", "canAccessDepartment", true);
     pen.check("Query JPA", "findTop50ByDepartment…", true);
@@ -170,7 +171,7 @@ export const PAINTERS = {
     pen.header("Risultato (JSON)", s.toolResult ? `${it(s.toolResult.tokens)} token` : "");
     if (!s.toolResult) return unused(pen, "Nessun risultato: nessuno strumento chiamato.");
     if (st.tool < 3) return unused(pen, "In attesa del metodo Java…");
-    pen.text(compact(s.toolResult.json), { size: 0.5, mono: true, color: "#fbcfe8", maxLines: 6 });
+    pen.text(compact(s.toolResult.json), { size: 0.5, mono: true, color: hue.pink200, maxLines: 6 });
     pen.footer("Dati d'esempio inventati (AZIENDA ESEMPIO).");
   },
 
@@ -186,7 +187,7 @@ export const PAINTERS = {
     pen.font(0.5, { mono: true });
     shownFrames.forEach((f, i) => {
       const text = f.event === "sources" ? `event:sources  data:[${s.sources.length} fonti]` : `event:token    data:${shown(f.data)}`;
-      pen.chip(pen.pad, top + i * 0.95, text, f.event === "sources" ? "#34d399" : "#38bdf8", { size: 0.48 });
+      pen.chip(pen.pad, top + i * 0.95, text, f.event === "sources" ? hue.emerald400 : hue.sky400, { size: 0.48 });
     });
     const col = 10.2;
     pen.y = top;

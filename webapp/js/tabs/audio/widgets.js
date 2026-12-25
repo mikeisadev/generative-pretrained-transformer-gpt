@@ -7,6 +7,7 @@
  */
 import * as THREE from "three";
 import { label } from "../../core/visuals.js";
+import { hue } from "../../core/theme.js";
 
 /** Rampa per spettrogrammi su sfondo scuro: blu notte → viola → arancio → giallo chiaro. */
 const RAMP = [
@@ -42,7 +43,7 @@ export function tokenColor(id, out = new THREE.Color()) {
 export const tokenCss = (id) => `#${tokenColor(id).getHexString()}`;
 
 /** Forma d'onda come inviluppo min/max: una linea verticale per colonna (un solo draw call). */
-export function waveformMesh(env, { width, height, color = 0x67e8f9, capacity = env.length / 2 } = {}) {
+export function waveformMesh(env, { width, height, color = hue.cyan300, capacity = env.length / 2 } = {}) {
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(capacity * 6);
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -63,7 +64,7 @@ export function waveformMesh(env, { width, height, color = 0x67e8f9, capacity = 
 }
 
 /** Polilinea con capacità fissa (aggiornabile senza allocare): restituisce {line, set(points, count)}. */
-export function dynamicLine(capacity, { color = 0xe2e8f0, opacity = 1 } = {}) {
+export function dynamicLine(capacity, { color = hue.neutral200, opacity = 1 } = {}) {
   const positions = new Float32Array(capacity * 3);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -96,7 +97,7 @@ export function tokenGrid(q, T, { width, rowHeight = 0.7, gap = 0.12, depth = 0.
     for (let t = 0; t < T; t++) {
       matrix.makeTranslation(-width / 2 + (t + 0.5) * cell, y, 0);
       mesh.setMatrixAt(t, matrix);
-      mesh.setColorAt(t, color.set(0x334155));
+      mesh.setColorAt(t, color.set(hue.neutral700));
     }
     mesh.instanceMatrix.needsUpdate = true;
     mesh.instanceColor.needsUpdate = true;
@@ -150,7 +151,7 @@ export function canvasPanel(width, height, draw, { pxPerUnit = 110 } = {}) {
 }
 
 /** Lastra (strato di rete) con un'etichetta accanto. */
-export function slab({ width, height, depth = 1.2, color = 0x1e293b, emissive = 0x0e7490, intensity = 0.25, text = null, labelSize = 0.42, labelSide = "right" }) {
+export function slab({ width, height, depth = 1.2, color = hue.neutral800, emissive = hue.cyan700, intensity = 0.25, text = null, labelSize = 0.42, labelSide = "right" }) {
   const mesh = new THREE.Mesh(
     new THREE.BoxGeometry(width, height, depth),
     new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: intensity, roughness: 0.5, transparent: true, opacity: 0.95 }),

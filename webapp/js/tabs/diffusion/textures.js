@@ -5,6 +5,7 @@
  * il contenuto e si segna `needsUpdate`, senza creare nuovi oggetti a ogni frame.
  */
 import * as THREE from "three";
+import { hue } from "../../core/theme.js";
 
 const clamp255 = (x) => (x < 0 ? 0 : x > 255 ? 255 : x | 0);
 
@@ -115,7 +116,7 @@ export function matrixTexture(rows, cols, valueAt) {
  * testo cambia davvero. `lines` è una stringa con "\n" per andare a capo.
  */
 export class DynamicLabel {
-  constructor(text = "", { height = 0.5, color = "#e2e8f0", sub = "#94a3b8", maxWidth = 1400, align = "center" } = {}) {
+  constructor(text = "", { height = 0.5, color = hue.neutral200, sub = hue.neutral400, maxWidth = 1400, align = "center" } = {}) {
     this.height = height;
     this.color = color;
     this.subColor = sub;

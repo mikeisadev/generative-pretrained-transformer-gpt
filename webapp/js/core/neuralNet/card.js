@@ -10,6 +10,7 @@ import { el, fmt } from "../dom.js";
 import { MODE } from "./activations.js";
 import { badgeOf, honestyLines, plural, valueSources } from "./honesty.js";
 import { ACTIVATION, AXIS_COLORS, HEAD_COLORS, LINK_COLORS, PATTERNS, ROLES } from "./roles.js";
+import { hue } from "../theme.js";
 
 const NARROW = "(max-width: 640px)";
 const COMPACT_STAGE = 980; // px di stage sotto i quali la scheda parte ridotta
@@ -242,7 +243,7 @@ export class NetworkCard {
         el(
           "button",
           { type: "button", className: "nn-index-item", onclick: () => this.on.select(item.kind, item.id, { frame: true }) },
-          el("i", { className: "nn-swatch", style: { background: item.kind === "repeat" ? "transparent" : item.color, borderColor: item.kind === "repeat" ? "#94a3b8" : "transparent" } }),
+          el("i", { className: "nn-swatch", style: { background: item.kind === "repeat" ? "transparent" : item.color, borderColor: item.kind === "repeat" ? hue.neutral400 : "transparent" } }),
           item.kind === "repeat" ? `× ${fmt(item.count)} · ${item.label.replace(/^×\s*[\d.]+\s*/, "")}` : item.label,
         ),
       ),

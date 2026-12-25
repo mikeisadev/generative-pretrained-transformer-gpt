@@ -4,6 +4,7 @@
  */
 import { RouterSim } from "./sim.js";
 import { card, Cells, Links, PALETTE, Plate, text, TokenStrip } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const MOE_TOKENS = ["Il", "gatto", "dorme", "sul", "divano", "."];
 /** Token mostrato quando la regione è a riposo (un esempio completo di instradamento). */
@@ -63,10 +64,10 @@ export function buildMoe(group) {
     /** Evidenzia il token i e lo collega al router. */
     setToken(i) {
       state.token = i;
-      tokens.forEach((s, k) => s.set([{ text: MOE_TOKENS[k], fill: k === i ? "#4c1d95" : "#1e293b", stroke: k === i ? "#c4b5fd" : "#475569" }]));
+      tokens.forEach((s, k) => s.set([{ text: MOE_TOKENS[k], fill: k === i ? hue.violet900 : hue.neutral800, stroke: k === i ? hue.violet300 : hue.neutral600 }]));
       if (i >= 0) links.set(0, X_TOKENS + 2.1, tokenY(i), 0.2, X_ROUTER - 2.7, 0.4, 0.2);
       else links.hide(0);
-      links.color(0, "#c4b5fd");
+      links.color(0, hue.violet300);
       router.set(i >= 0 ? 0.6 : 0);
     },
     /**
@@ -81,21 +82,21 @@ export function buildMoe(group) {
         if (len > 0) bars.place(e, X_BAR + len / 2, expertY(e), 0, len, 1, 1);
         else bars.hide(e);
         const on = chosen.includes(e);
-        bars.color(e, on ? "#c4b5fd" : "#475569");
+        bars.color(e, on ? hue.violet300 : hue.neutral600);
         experts[e].set(on ? Math.min(1, t * 1.5) : 0);
-        links.color(1 + e, on ? "#c4b5fd" : route ? "#334155" : "#1e293b");
+        links.color(1 + e, on ? hue.violet300 : route ? hue.neutral700 : hue.neutral800);
       }
       const shown = t > 0.6 && chosen.length > 0;
       if (route === state.route && shown === state.shown) return; // il resto non cambia con t
       state.route = route;
       state.shown = shown;
-      percents.forEach((plate, e) => plate.set([{ text: route ? `${(route.probs[e] * 100).toFixed(0)}%` : "", color: chosen.includes(e) ? "#ede9fe" : "#64748b", bold: chosen.includes(e) }]));
+      percents.forEach((plate, e) => plate.set([{ text: route ? `${(route.probs[e] * 100).toFixed(0)}%` : "", color: chosen.includes(e) ? hue.violet100 : hue.neutral500, bold: chosen.includes(e) }]));
       // collegamenti esperti scelti → somma pesata: visibili solo a decisione presa
       for (let k = 0; k < 2; k++) {
         const e = chosen[k];
         if (shown && e !== undefined) {
           links.set(1 + N_EXPERTS + k, X_EXPERT - 2.8, expertY(e), 0.25, X_ROUTER + 3.1, -8.2, 0.25);
-          links.color(1 + N_EXPERTS + k, "#4ade80");
+          links.color(1 + N_EXPERTS + k, hue.green400);
         } else links.hide(1 + N_EXPERTS + k);
       }
       output.set(t > 0.6 && chosen.length ? 0.7 : 0);

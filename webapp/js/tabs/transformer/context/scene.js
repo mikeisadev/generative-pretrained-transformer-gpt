@@ -23,6 +23,7 @@ import { buildBlocksLevel, buildMacroLevel } from "./levels.js";
 import { PAINTERS } from "./painters.js";
 import { contextSegments } from "./pipeline.js";
 import { STAGES } from "./texts.js";
+import { hue } from "../../../core/theme.js";
 
 /** Stato "tutto visibile": quello della vista quando non c'è un'animazione in corso. */
 export const FULL_STATE = Object.freeze({
@@ -37,8 +38,8 @@ export const FULL_STATE = Object.freeze({
   streamed: 9999, // token della risposta arrivati a React (-1 = conversazione vuota)
 });
 
-const NODE = { idle: new THREE.Color("#475569"), visited: new THREE.Color("#38bdf8"), hit: new THREE.Color("#34d399") };
-const EMBED_BARS = { pos: new THREE.Color("#fb923c"), neg: new THREE.Color("#3b82f6") };
+const NODE = { idle: new THREE.Color(hue.neutral600), visited: new THREE.Color(hue.sky400), hit: new THREE.Color(hue.emerald400) };
+const EMBED_BARS = { pos: new THREE.Color(hue.orange400), neg: new THREE.Color(hue.blue500) };
 const TOKEN_TILES = 120;
 const REDRAW_INTERVAL = 0.12; // secondi minimi tra due ridisegni della stessa scheda
 const REDRAWS_PER_FRAME = 2; // upload di texture al massimo per frame
@@ -89,7 +90,7 @@ export class ContextScene {
       this.cards.set(stage.id, card);
     }
     for (const c of connections()) {
-      const flow = makeFlow(c.points, { color: c.decorative ? "#7dd3fc" : "#67e8f9", radius: c.decorative ? 0.06 : 0.1, speed: 0.9 });
+      const flow = makeFlow(c.points, { color: c.decorative ? hue.sky300 : hue.cyan300, radius: c.decorative ? 0.06 : 0.1, speed: 0.9 });
       flow.userData.noBounds = true;
       d.add(flow);
       this.flows.push(flow);
@@ -116,18 +117,18 @@ export class ContextScene {
     this.nodes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 16, 12), new THREE.MeshBasicMaterial({ transparent: true }), 64);
     this.nodes.position.z = 0.3;
     this.nodes.count = 0;
-    this.edges = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45 }));
+    this.edges = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: hue.neutral500, transparent: true, opacity: 0.45 }));
     this.edges.position.z = 0.2;
-    this.query = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true }));
+    this.query = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshBasicMaterial({ color: hue.purple400, transparent: true }));
     this.query.position.z = 0.4;
-    this.queryLinks = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.8 }));
+    this.queryLinks = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: hue.emerald400, transparent: true, opacity: 0.8 }));
     this.queryLinks.position.z = 0.25;
     d.add(this.edges, this.nodes, this.query, this.queryLinks);
   }
 
   buildOutlines() {
     // un contorno per livello (materiali propri): evidenzia la fase attiva
-    this.outlines = { detail: makeOutline(0x67e8f9), blocks: makeOutline(0x67e8f9) };
+    this.outlines = { detail: makeOutline(hue.cyan300), blocks: makeOutline(hue.cyan300) };
     this.levels.detail.add(this.outlines.detail);
     this.levels.blocks.add(this.outlines.blocks);
     this.active = null;
@@ -135,8 +136,8 @@ export class ContextScene {
 
   buildPacket() {
     const packet = new THREE.Group();
-    packet.add(new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), new THREE.MeshBasicMaterial({ color: 0xe0f2fe })));
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.9, 18, 12), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.35, depthWrite: false }));
+    packet.add(new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), new THREE.MeshBasicMaterial({ color: hue.sky100 })));
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.9, 18, 12), new THREE.MeshBasicMaterial({ color: hue.cyan300, transparent: true, opacity: 0.35, depthWrite: false }));
     packet.add(halo);
     packet.userData.noBounds = true;
     packet.traverse((o) => (o.userData.noBounds = true));
@@ -220,7 +221,7 @@ export class ContextScene {
         const n = Math.round((g.tokens / total) * TOKEN_TILES);
         for (let i = 0; i < n && k < TOKEN_TILES; i++, k++) this.tileColors[call - 1].push(new THREE.Color(g.color));
       }
-      while (this.tileColors[call - 1].length < TOKEN_TILES) this.tileColors[call - 1].push(new THREE.Color(segs.at(-1)?.color ?? "#67e8f9"));
+      while (this.tileColors[call - 1].length < TOKEN_TILES) this.tileColors[call - 1].push(new THREE.Color(segs.at(-1)?.color ?? hue.cyan300));
     }
     for (const card of this.cards.values()) card.key = null; // forza il ridisegno
     this.drawn = {};

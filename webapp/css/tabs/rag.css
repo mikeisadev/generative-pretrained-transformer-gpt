@@ -5,11 +5,11 @@
   border-radius: 10px;
   padding: 10px 12px;
   margin-bottom: 10px;
-  background: rgba(15, 23, 42, 0.6);
+  background: color-mix(in srgb, var(--neutral-900) 60%, transparent);
 }
 .rag-box h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .rag-box h4 { margin: 10px 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
-.rag-box summary { cursor: pointer; color: #93c5fd; font-size: 13px; }
+.rag-box summary { cursor: pointer; color: var(--blue-300); font-size: 13px; }
 .rag-box[open] summary { margin-bottom: 8px; }
 
 .rag-question {
@@ -17,8 +17,8 @@
   resize: vertical;
   font: inherit;
   color: var(--text);
-  background: #0b1220;
-  border: 1px solid #334155;
+  background: var(--night-900);
+  border: 1px solid var(--neutral-700);
   border-radius: 8px;
   padding: 8px 10px;
 }
@@ -30,26 +30,26 @@
   padding: 3px 9px;
   border-radius: 999px;
   text-align: left;
-  background: #111c30;
+  background: var(--night-800);
 }
 
 .rag-params { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
 .rag-params label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
-.rag-params input[type="number"] { width: 56px; font: inherit; color: var(--text); background: #0b1220; border: 1px solid #334155; border-radius: 6px; padding: 3px 6px; }
+.rag-params input[type="number"] { width: 56px; font: inherit; color: var(--text); background: var(--night-900); border: 1px solid var(--neutral-700); border-radius: 6px; padding: 3px 6px; }
 .rag-params input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--accent); }
-.rag-params output { color: #e0f2fe; font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.rag-params output { color: var(--sky-100); font-variant-numeric: tabular-nums; min-width: 2.6em; }
 
-.rag-primary { width: 100%; background: #075985; border-color: var(--accent); color: #f0f9ff; font-weight: 600; }
-.rag-primary:hover { background: #0369a1; }
+.rag-primary { width: 100%; background: var(--sky-800); border-color: var(--accent); color: var(--sky-50); font-weight: 600; }
+.rag-primary:hover { background: var(--sky-700); }
 
 .rag-link { display: block; width: 100%; margin: 8px 0; text-align: left; font-size: 13px; }
-.rag-transformer { border-color: #a78bfa; color: #ede9fe; background: rgba(124, 58, 237, 0.16); }
-.rag-transformer:hover { border-color: #c4b5fd; }
+.rag-transformer { border-color: var(--violet-400); color: var(--violet-100); background: color-mix(in srgb, var(--violet-600) 16%, transparent); }
+.rag-transformer:hover { border-color: var(--violet-300); }
 .rag-item-extra { margin-top: 8px; }
 
 .rag-select { display: grid; gap: 4px; margin: 6px 0 10px; font-size: 13px; }
 .rag-select span { color: var(--muted); }
-.rag-select select { font: inherit; color: var(--text); background: #0b1220; border: 1px solid #334155; border-radius: 8px; padding: 5px 6px; }
+.rag-select select { font: inherit; color: var(--text); background: var(--night-900); border: 1px solid var(--neutral-700); border-radius: 8px; padding: 5px 6px; }
 .rag-select .hint { margin: 0; }
 
 .rag-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
@@ -59,7 +59,7 @@
 .rag-sources h3 { font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin: 6px 0; }
 .rag-sources ul { margin: 0; padding-left: 18px; }
 .rag-sources li { margin-bottom: 8px; }
-.rag-sources a { color: #7dd3fc; }
+.rag-sources a { color: var(--sky-300); }
 .rag-sources p { margin: 2px 0 0; }
 
 /* Pannello del codice in questo tab.
@@ -70,7 +70,7 @@
    - Durante un'azione non deve coprire la barra del player (in basso al centro). */
 .rag-tab .code-panel {
   backdrop-filter: none;
-  background: #0f172a;
+  background: var(--neutral-900);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 @media (min-width: 901px) {

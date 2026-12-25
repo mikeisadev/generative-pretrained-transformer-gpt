@@ -3,10 +3,11 @@
  * attiva) uno alla volta, ricolorando le istanze degli InstancedMesh (nessuna geometria nuova).
  */
 import { recolor } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export function insideAction(tab) {
   const { pipeline } = tab;
-  const dim = 0x1e293b;
+  const dim = hue.neutral800;
   const paintUNet = (pred) => recolor(pipeline.unet.mesh, (i, it) => (pred(it, i) ? it.color : dim));
   const paintDiT = (pred) => recolor(pipeline.dit.mesh, (i, it) => (pred(it, i) ? it.color : dim));
   const all = () => true;

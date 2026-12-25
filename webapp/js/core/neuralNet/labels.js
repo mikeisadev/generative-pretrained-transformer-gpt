@@ -19,6 +19,7 @@
 import * as THREE from "three";
 import { roundRect } from "../diagram.js";
 import { labelMaterial } from "./shaders.js";
+import { hue } from "../theme.js";
 
 const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const PAD = 10; // margine dentro il riquadro di un'etichetta (px della texture)
@@ -158,11 +159,11 @@ export class LabelLayer {
       ctx.fill();
     }
     ctx.textBaseline = "middle";
-    ctx.fillStyle = item.color ?? "#e2e8f0";
+    ctx.fillStyle = item.color ?? hue.neutral200;
     ctx.font = `700 ${r.titleF}px ${FONT}`;
     ctx.fillText(item.text, PAD + r.chip, PAD + (r.titleF * 1.25) / 2);
     if (item.sub) {
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = hue.neutral400;
       ctx.font = `500 ${r.subF}px ${FONT}`;
       ctx.fillText(item.sub, PAD + r.chip, PAD + r.titleF * 1.25 + (r.subF * 1.3) / 2);
     }

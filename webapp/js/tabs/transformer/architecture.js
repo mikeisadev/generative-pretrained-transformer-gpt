@@ -18,6 +18,7 @@
  */
 import * as THREE from "three";
 import { CELL, COLORS, addNode, attentionTexture, label, matrixPlane, tokenCube, weightTexture } from "../../core/visuals.js";
+import { hue } from "../../core/theme.js";
 
 const GAP = 0.9;
 const BAR_W = 0.12;
@@ -232,7 +233,7 @@ function buildBlock(spec, layout, layer) {
   const w1W = w1T.shape[1] * CELL;
   const fb1 = vectorBar(spec, `${p}.ffwd.net.0.bias`);
   fb1.position.x = w1W / 2 + 0.2;
-  const relu = label("ReLU", { size: 0.22, color: "#a5f3fc" });
+  const relu = label("ReLU", { size: 0.22, color: hue.cyan200 });
   relu.position.x = w1W / 2 + 0.8;
   const w2 = matrix(spec, `${p}.ffwd.net.2.weight`);
   const w2W = w2T.shape[1] * CELL;
@@ -256,12 +257,12 @@ function buildBlock(spec, layout, layer) {
   const height = Math.max(top, ffTop) * 2 + 0.6;
   const frame = new THREE.Mesh(
     new THREE.BoxGeometry(endX - startX + 0.8, height, 2.2),
-    new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.18, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: hue.neutral800, transparent: true, opacity: 0.18, depthWrite: false }),
   );
   frame.position.set((endX - startX) / 2, 0, -0.2);
   frame.userData.isFrame = true;
   block.add(frame);
-  const frameTag = label(`Block ${layer}`, { sub: `${(spec.params.filter((x) => x.name.startsWith(`${p}.`)).reduce((a, x) => a + x.numel, 0)).toLocaleString("it-IT")} pesi`, size: 0.4, color: "#7dd3fc" });
+  const frameTag = label(`Block ${layer}`, { sub: `${(spec.params.filter((x) => x.name.startsWith(`${p}.`)).reduce((a, x) => a + x.numel, 0)).toLocaleString("it-IT")} pesi`, size: 0.4, color: hue.sky300 });
   frameTag.position.set((endX - startX) / 2, height / 2 + 0.7, 0);
   block.add(frameTag);
 
@@ -271,7 +272,7 @@ function buildBlock(spec, layout, layer) {
 }
 
 /** Arco della connessione residua da x0 a x1 (coordinate del blocco), usato anche dal LOD. */
-export function residualArc(x0, x1, height, { color = 0x0ea5e9, opacity = 0.55, radius = 0.03, z = 0.6 } = {}) {
+export function residualArc(x0, x1, height, { color = hue.sky500, opacity = 0.55, radius = 0.03, z = 0.6 } = {}) {
   const curve = new THREE.CubicBezierCurve3(
     new THREE.Vector3(x0, 0, z),
     new THREE.Vector3(x0, height, z),
@@ -313,7 +314,7 @@ function buildOutput(spec, layout) {
     const len = Math.max(0.02, p * maxLen);
     const bar = new THREE.Mesh(
       new THREE.BoxGeometry(len, step * 0.75, 0.08),
-      new THREE.MeshStandardMaterial({ color: i === top[0] ? 0x38bdf8 : 0x475569, emissive: i === top[0] ? 0x0369a1 : 0 }),
+      new THREE.MeshStandardMaterial({ color: i === top[0] ? hue.sky400 : hue.neutral600, emissive: i === top[0] ? hue.sky700 : 0 }),
     );
     bar.position.set(len / 2, ((probs.length - 1) / 2 - i) * step, 0);
     bars.add(bar);
@@ -331,7 +332,7 @@ function buildOutput(spec, layout) {
   layout.place("logits", bars, maxLen + 1, "softmax: probabilità del prossimo carattere", { slot: SLOT.logits });
 
   const best = top[0];
-  const next = tokenCube(spec.vocab[best], 0.6, { color: 0x0c4a6e, emissive: 0x0369a1 });
+  const next = tokenCube(spec.vocab[best], 0.6, { color: hue.sky900, emissive: hue.sky700 });
   withLabel(next, "prossimo token", `'${spec.vocab[best]}' (${(probs[best] * 100).toFixed(1)}%)`, 0.6);
   layout.place("next_token", next, 0.6, "prossimo token → si aggiunge al contesto", { slot: SLOT.next });
 }
@@ -413,7 +414,7 @@ export function buildArchitecture(spec) {
   const path = flowPath(layout);
   const rail = new THREE.Mesh(
     new THREE.TubeGeometry(path, 600, 0.02, 6, false),
-    new THREE.MeshBasicMaterial({ color: 0x155e75 }),
+    new THREE.MeshBasicMaterial({ color: hue.cyan800 }),
   );
   rail.userData.isFrame = true; // non conta per l'inquadratura
   // Ogni mesh di pesi è rintracciabile con il nome PyTorch del tensore (es. "blocks.0.ffwd.net.0.weight"):

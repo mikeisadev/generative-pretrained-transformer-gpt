@@ -7,6 +7,7 @@
  */
 import { RAG_SOURCES } from "../../../shared/rag/index.js";
 import { PRODUCTION_MODEL } from "./pipeline.js";
+import { hue } from "../../../core/theme.js";
 
 const it = (n, d = 0) => Number(n).toLocaleString("it-IT", { maximumFractionDigits: d, minimumFractionDigits: d });
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -21,7 +22,7 @@ export const STAGES = [
     title: "Utente · frontend React",
     subtitle: "POST /api/chat/rag/stream",
     blocks: "Scrive la domanda; React la invia al backend con l'ID della conversazione.",
-    color: "#38bdf8",
+    color: hue.sky400,
     snippet: "react",
   },
   {
@@ -29,7 +30,7 @@ export const STAGES = [
     title: "Guardrail sull'input",
     subtitle: "InputGuard · codice Java",
     blocks: "Blocca frasi sospette e messaggi troppo lunghi, oscura IBAN e codice fiscale.",
-    color: "#fbbf24",
+    color: hue.amber400,
     snippet: "guard",
   },
   {
@@ -37,7 +38,7 @@ export const STAGES = [
     title: "Modello di embedding",
     subtitle: "text-embedding-3-small",
     blocks: "Trasforma la domanda in un vettore: frasi simili, vettori vicini.",
-    color: "#c084fc",
+    color: hue.purple400,
     snippet: "embed",
   },
   {
@@ -45,7 +46,7 @@ export const STAGES = [
     title: "Database vettoriale",
     subtitle: "PostgreSQL + pgvector · HNSW",
     blocks: "Cerca i chunk più vicini alla domanda con la distanza del coseno.",
-    color: "#34d399",
+    color: hue.emerald400,
     snippet: "vectordb",
   },
   {
@@ -53,7 +54,7 @@ export const STAGES = [
     title: "Chunk recuperati",
     subtitle: "topK = 5 · soglia 0,5",
     blocks: "Entrano solo i pezzi di documento abbastanza simili, con file e pagina.",
-    color: "#34d399",
+    color: hue.emerald400,
     snippet: "chunks",
   },
   {
@@ -61,7 +62,7 @@ export const STAGES = [
     title: "Assemblaggio del contesto",
     subtitle: "advisor di Spring AI",
     blocks: "La cartellina che l'LLM legge, sempre nello stesso ordine:\n1. definizioni degli strumenti\n2. system prompt\n3. storico della conversazione\n4. domanda dell'utente\n5. documenti recuperati con le fonti\nCon uno strumento si aggiungono richiesta e risultato, e si rimanda tutto.",
-    color: "#f59e0b",
+    color: hue.amber500,
     snippet: "prompt",
   },
   {
@@ -69,7 +70,7 @@ export const STAGES = [
     title: "Tokenizzazione",
     subtitle: "testo → id interi",
     blocks: "Il testo diventa una sequenza di token: è l'unica cosa che entra nel transformer.",
-    color: "#67e8f9",
+    color: hue.cyan300,
     snippet: "llm",
   },
   {
@@ -77,7 +78,7 @@ export const STAGES = [
     title: "LLM: la pila del transformer",
     subtitle: `${PRODUCTION_MODEL} nel corso`,
     blocks: "Legge tutti i token del contesto e genera la risposta un token alla volta.",
-    color: "#7dd3fc",
+    color: hue.sky300,
     snippet: "llm",
   },
   {
@@ -85,7 +86,7 @@ export const STAGES = [
     title: "L'LLM chiede uno strumento",
     subtitle: "tool calling",
     blocks: "Invece di rispondere, il modello genera una richiesta: nome dello strumento e argomenti.",
-    color: "#fb7185",
+    color: hue.rose400,
     snippet: "prompt.tools",
   },
   {
@@ -93,7 +94,7 @@ export const STAGES = [
     title: "Spring esegue il metodo Java",
     subtitle: "@Tool · ToolContext",
     blocks: "Il backend controlla i permessi ed esegue il metodo: il modello non tocca mai il database.",
-    color: "#fb7185",
+    color: hue.rose400,
     snippet: "java",
   },
   {
@@ -101,7 +102,7 @@ export const STAGES = [
     title: "Il risultato torna nel contesto",
     subtitle: "seconda chiamata all'LLM",
     blocks: "Il JSON del metodo si aggiunge al contesto e tutto viene rimandato al modello.",
-    color: "#f472b6",
+    color: hue.pink400,
     snippet: "toolresult",
   },
   {
@@ -109,7 +110,7 @@ export const STAGES = [
     title: "Risposta in streaming (SSE)",
     subtitle: "event: sources · event: token",
     blocks: "Prima le fonti, poi la risposta token dopo token, fino a React.",
-    color: "#38bdf8",
+    color: hue.sky400,
     snippet: "stream",
   },
 ];

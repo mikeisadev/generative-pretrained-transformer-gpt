@@ -10,6 +10,7 @@ import * as THREE from "three";
 import { meshBounds } from "../../../core/director.js";
 import { Board } from "./board.js";
 import { SceneTextures } from "./sceneTextures.js";
+import { hue } from "../../../core/theme.js";
 
 const GAP = 0.8;
 /**
@@ -282,9 +283,9 @@ export class Stage {
       const len = Math.max(0.02, (probs[i] ?? 0) * maxLen);
       info.mesh.scale.x = len / info.len;
       info.mesh.position.x = len / 2;
-      const color = i === chosen ? 0xfbbf24 : 0x475569;
-      info.mesh.material.color.setHex(color);
-      info.mesh.material.emissive?.setHex(i === chosen ? 0x92400e : 0);
+      const color = i === chosen ? hue.amber400 : hue.neutral600;
+      info.mesh.material.color.set(color);
+      info.mesh.material.emissive?.set(i === chosen ? hue.amber800 : 0);
       info.mesh.userData.baseColor = info.mesh.material.color.clone(); // il pulse del flusso parte da qui
     });
   }

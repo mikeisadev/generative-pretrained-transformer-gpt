@@ -15,11 +15,12 @@ import { backPlane, LineBatch, outline, rectBox, segments, textPlate } from "./d
 import { anatomyLayout } from "./layout.js";
 import { anatomyCards, cardState, formatCount, layerParams } from "./model.js";
 import { DTYPE_COLORS } from "./sceneMacro.js";
+import { hue } from "../../../core/theme.js";
 
 /** Colori delle sezioni dell'anatomia. */
-const SECTION = { attention: "#38bdf8", ffn: "#a78bfa", branch: "#fb923c", node: "#94a3b8" };
+const SECTION = { attention: hue.sky400, ffn: hue.violet400, branch: hue.orange400, node: hue.neutral400 };
 const EXPERT_OFF = new THREE.Color("#2e2850");
-const EXPERT_ON = new THREE.Color("#ddd6fe");
+const EXPERT_ON = new THREE.Color(hue.violet200);
 const tmpObject = new THREE.Object3D();
 
 /**
@@ -29,16 +30,16 @@ const tmpObject = new THREE.Object3D();
 function anatomyCard(parent, rect, spec, { state = "on", accent = SECTION.attention, kind, lines: batch } = {}) {
   const s = { ...spec, ...(spec.alt?.[kind] ?? {}) };
   const ghost = state === "ghost";
-  const material = new THREE.MeshStandardMaterial({ color: "#111827", emissive: accent, emissiveIntensity: 0, roughness: 0.6, transparent: true, opacity: ghost ? 0.45 : 0.95 });
+  const material = new THREE.MeshStandardMaterial({ color: hue.gray900, emissive: accent, emissiveIntensity: 0, roughness: 0.6, transparent: true, opacity: ghost ? 0.45 : 0.95 });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(rect.w, rect.h, 0.4), material);
   mesh.position.set(rect.x, rect.y, 0);
   mesh.userData.card = spec.id;
   parent.add(mesh);
-  if (ghost || !batch) outline(parent, rect, { color: ghost ? "#64748b" : accent, z: 0.25, dashed: ghost });
+  if (ghost || !batch) outline(parent, rect, { color: ghost ? hue.neutral500 : accent, z: 0.25, dashed: ghost });
   else batch.rect(rect, accent, 0.25); // contorni pieni: tutti in un solo oggetto
   const dtype = s.dtype ? ` · ${s.dtype}` : "";
-  const lines = [{ text: s.title, bold: true, color: ghost ? "#94a3b8" : "#f8fafc" }, { text: ghost ? `riusato · ${s.sub}` : s.sub, color: ghost ? "#64748b" : "#cbd5e1", scale: 0.66 }];
-  if (s.tensor) lines.push({ text: `${s.tensor}${dtype}`, color: ghost ? "#475569" : (DTYPE_COLORS[(s.dtype ?? "").split(" ")[0]] ?? "#94a3b8"), scale: 0.5 });
+  const lines = [{ text: s.title, bold: true, color: ghost ? hue.neutral400 : hue.neutral50 }, { text: ghost ? `riusato · ${s.sub}` : s.sub, color: ghost ? hue.neutral500 : hue.neutral300, scale: 0.66 }];
+  if (s.tensor) lines.push({ text: `${s.tensor}${dtype}`, color: ghost ? hue.neutral600 : (DTYPE_COLORS[(s.dtype ?? "").split(" ")[0]] ?? hue.neutral400), scale: 0.5 });
   const plate = textPlate({ w: rect.w - 0.4, h: rect.h - 0.3, size: Math.min(1.9, rect.h / 3.2), align: "center", lines });
   plate.place(parent, rect.x, rect.y, 0.3);
   plate.mesh.userData.card = spec.id;
@@ -90,15 +91,15 @@ export function buildAnatomy(model, layer, segmentName = "") {
     lp.parts.residual && `mHC ${formatCount(lp.parts.residual)}`,
     lp.parts.flagged && `Engram ${formatCount(lp.parts.flagged)}`,
   ].filter(Boolean);
-  const title = textPlate({ w: 150, h: 5, size: 3, align: "center", lines: [{ text: `Layer ${layer.number}${segmentName ? ` · ${segmentName}` : ""} · ${kind.name}`, color: "#f8fafc", bold: true }] });
+  const title = textPlate({ w: 150, h: 5, size: 3, align: "center", lines: [{ text: `Layer ${layer.number}${segmentName ? ` · ${segmentName}` : ""} · ${kind.name}`, color: hue.neutral50, bold: true }] });
   title.place(group, (box.minX + box.maxX) / 2 + (L.branch ? 14 : 0), 50, 0.3);
-  const sub = textPlate({ w: 170, h: 3.6, size: 1.8, align: "center", lines: [{ text: `${formatCount(lp.total)} parametri: ${parts.join(" · ")}`, color: "#94a3b8" }] });
+  const sub = textPlate({ w: 170, h: 3.6, size: 1.8, align: "center", lines: [{ text: `${formatCount(lp.total)} parametri: ${parts.join(" · ")}`, color: hue.neutral400 }] });
   sub.place(group, (box.minX + box.maxX) / 2 + (L.branch ? 14 : 0), 45.2, 0.3);
 
   // corsie del residuo
-  const railColors = ["#38bdf8", "#0ea5e9", "#7dd3fc", "#0284c7"];
+  const railColors = [hue.sky400, hue.sky500, hue.sky300, hue.sky600];
   L.rails.y.forEach((y, i) => segments(group, [[L.rails.x0, y, L.rails.x1, y]], { color: railColors[i % 4], z: 0.05 }));
-  const railLabel = textPlate({ w: 60, h: 3, size: 1.6, lines: [{ text: a.residual.label, color: "#7dd3fc", bold: true }] });
+  const railLabel = textPlate({ w: 60, h: 3, size: 1.6, lines: [{ text: a.residual.label, color: hue.sky300, bold: true }] });
   railLabel.place(group, L.rails.x0 + 31, L.rails.y[0] + 2.4, 0.3);
   const railTop = L.rails.y[0];
   const railBottom = L.rails.y.at(-1);
@@ -128,8 +129,8 @@ export function buildAnatomy(model, layer, segmentName = "") {
 
   // righe dell'attention: etichetta, note per le righe vuote
   for (const row of L.rows) {
-    textPlate({ w: 12, h: 3, size: 1.45, align: "left", lines: [{ text: row.label, color: "#7dd3fc", bold: true }] }).place(group, L.panels.attention.x0 + 7.4, row.y, 0.3);
-    if (row.note) textPlate({ w: 54, h: 3, size: 1.4, align: "left", lines: [{ text: row.note, color: "#64748b" }] }).place(group, -66 + 27, row.y, 0.3);
+    textPlate({ w: 12, h: 3, size: 1.45, align: "left", lines: [{ text: row.label, color: hue.sky300, bold: true }] }).place(group, L.panels.attention.x0 + 7.4, row.y, 0.3);
+    if (row.note) textPlate({ w: 54, h: 3, size: 1.4, align: "left", lines: [{ text: row.note, color: hue.neutral500 }] }).place(group, -66 + 27, row.y, 0.3);
   }
 
   // schede: attention, FFN, ramo
@@ -169,10 +170,10 @@ export function buildAnatomy(model, layer, segmentName = "") {
     const busX = Math.min(...firsts.map((r) => r.x - r.w / 2)) - 2.2;
     const ys = firsts.map((r) => r.y);
     const bus = [[n.normA.x + n.normA.w / 2, n.normA.y, busX, n.normA.y], [busX, Math.max(n.normA.y, ...ys), busX, Math.min(n.normA.y, ...ys)]];
-    segments(group, bus, { color: "#38bdf8", z: 0.15 });
+    segments(group, bus, { color: hue.sky400, z: 0.15 });
     for (const r of firsts) flow.push([busX, r.y, r.x - r.w / 2, r.y]);
   }
-  connectors(group, flow, "#38bdf8");
+  connectors(group, flow, hue.sky400);
 
   // corsie ↔ nodi: giù nel pre-mix, su dal post-mix
   const mix = [];
@@ -189,7 +190,7 @@ export function buildAnatomy(model, layer, segmentName = "") {
     if (attnExit) mix.push([attnExit.x + attnExit.w / 2, attnExit.y, n.normF.x - 6, attnExit.y], [n.normF.x - 6, attnExit.y, n.normF.x - 6, railY]);
     mix.push([n.normF.x, railY, n.normF.x, n.normF.y + n.normF.h / 2]);
   }
-  connectors(group, mix, "#7dd3fc");
+  connectors(group, mix, hue.sky300);
 
   // FFN: norm → router (o FFN densa), router → griglia, griglia → somma, somma → corsie
   const fflow = [];
@@ -204,14 +205,14 @@ export function buildAnatomy(model, layer, segmentName = "") {
   const exitFrom = sumRect ?? denseRect;
   if (exitFrom) fflow.push([exitFrom.x + exitFrom.w / 2, exitFrom.y, exitX, exitFrom.y], [exitX, exitFrom.y, exitX, n.postF ? n.postF.y - n.postF.h / 2 : railY]);
   if (n.postF) fflow.push([n.postF.x, n.postF.y + n.postF.h / 2, n.postF.x, railY]);
-  connectors(group, fflow, "#a78bfa");
+  connectors(group, fflow, hue.violet400);
 
   // griglia degli esperti (InstancedMesh): spenti, si accendono con route()
   let grid = null;
   if (L.grid) {
     const g = L.grid;
     const geometry = new THREE.BoxGeometry(g.cell * 0.82, g.cell * 0.82, 0.25);
-    const material = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#7c3aed", emissiveIntensity: 0.0, roughness: 0.55 });
+    const material = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: hue.violet600, emissiveIntensity: 0.0, roughness: 0.55 });
     const mesh = new THREE.InstancedMesh(geometry, material, g.count);
     for (let i = 0; i < g.count; i++) {
       const col = i % g.cols;
@@ -225,7 +226,7 @@ export function buildAnatomy(model, layer, segmentName = "") {
     mesh.userData.card = "experts";
     group.add(mesh);
     const moe = model.params.moe;
-    textPlate({ w: g.w + 2, h: 2.6, size: 1.35, align: "center", lines: [{ text: `${f.grid.label} · ${f.grid.dtype} · ${moe.active} accesi per token (simulazione didattica)`, color: "#c4b5fd", bold: true }] }).place(group, g.x, g.labelY, 0.3);
+    textPlate({ w: g.w + 2, h: 2.6, size: 1.35, align: "center", lines: [{ text: `${f.grid.label} · ${f.grid.dtype} · ${moe.active} accesi per token (simulazione didattica)`, color: hue.violet300, bold: true }] }).place(group, g.x, g.labelY, 0.3);
     anchors.set("detail:experts", { x: g.x, y: g.y + 2.2, w: g.w + 2, h: g.h + 8.4 }); // griglia + la sua etichetta
     grid = { mesh, count: g.count, lit: new Set() };
   }
@@ -278,7 +279,7 @@ export function buildAnatomy(model, layer, segmentName = "") {
     },
     /** Il nome del layer nel titolo cambia senza ricostruire (stesso tipo e stessi flag). */
     setTitle(text) {
-      title.set([{ text, color: "#f8fafc", bold: true }]);
+      title.set([{ text, color: hue.neutral50, bold: true }]);
     },
   };
 }
@@ -306,7 +307,7 @@ function precisionsUsed(model, layer, L) {
 function precisionLegend(group, dtypes, xRight, y) {
   if (!dtypes.length) return;
   const size = 1.8;
-  const items = [{ text: "colore del tensore = precisione:", color: "#94a3b8" }, ...dtypes.map((d) => ({ text: d, color: DTYPE_COLORS[d], bold: true }))];
+  const items = [{ text: "colore del tensore = precisione:", color: hue.neutral400 }, ...dtypes.map((d) => ({ text: d, color: DTYPE_COLORS[d], bold: true }))];
   let x = xRight;
   for (const item of items.reverse()) {
     const w = item.text.length * size * 0.6 + 1;
@@ -330,26 +331,26 @@ export function buildContext(group, model, strip, layout) {
   strip.blocks.forEach((b, i) => {
     const r = layout.blocks[i];
     if (b.type === "layer") {
-      const back = backPlane(group, r, { color: "#0b1220", opacity: 0.6, z: -1.2 });
+      const back = backPlane(group, r, { color: hue.night900, opacity: 0.6, z: -1.2 });
       back.userData.block = i;
       back.userData.isFrame = false; // cliccabile e parte dei confini del Dettaglio
       pickables.push(back);
       outline(group, r, { color: b.color, z: -1.1, opacity: 0.7 });
-      textPlate({ w: r.w - 1, h: 6, size: 2.3, align: "center", lines: [{ text: b.title, color: b.color, bold: true }, { text: b.sub, color: "#94a3b8", scale: 0.75 }] }).place(group, r.x, r.y + r.h / 2 - 4, -1);
+      textPlate({ w: r.w - 1, h: 6, size: 2.3, align: "center", lines: [{ text: b.title, color: b.color, bold: true }, { text: b.sub, color: hue.neutral400, scale: 0.75 }] }).place(group, r.x, r.y + r.h / 2 - 4, -1);
       return;
     }
-    const lines = [{ text: b.title, color: b.color ?? "#e2e8f0", bold: true }, ...(b.detail ?? [b.sub, b.text]).map((t) => ({ text: t, color: "#cbd5e1", scale: 0.62 }))];
-    const plate = textPlate({ w: r.w + 10, h: r.h, size: 2.4, align: "center", lines, background: "rgba(15, 23, 42, 0.95)", border: b.color ?? "#475569" });
+    const lines = [{ text: b.title, color: b.color ?? hue.neutral200, bold: true }, ...(b.detail ?? [b.sub, b.text]).map((t) => ({ text: t, color: hue.neutral300, scale: 0.62 }))];
+    const plate = textPlate({ w: r.w + 10, h: r.h, size: 2.4, align: "center", lines, background: "rgba(15, 23, 42, 0.95)", border: b.color ?? hue.neutral600 });
     plate.place(group, r.x, r.y, -0.5);
   });
   model.branches.forEach((br, i) => {
     const r = layout.branches[i];
-    const lines = [{ text: br.title, color: br.color, bold: true }, ...(br.detail ?? [br.sub, br.text]).map((t) => ({ text: t, color: "#cbd5e1", scale: 0.6 }))];
+    const lines = [{ text: br.title, color: br.color, bold: true }, ...(br.detail ?? [br.sub, br.text]).map((t) => ({ text: t, color: hue.neutral300, scale: 0.6 }))];
     textPlate({ w: r.w + 12, h: r.h + 4, size: 2.4, align: "center", lines, background: "rgba(15, 23, 42, 0.95)", border: br.color }).place(group, r.x, r.y, -0.5);
   });
   model.caches.forEach((c, i) => {
     const r = layout.caches[i];
-    const lines = [{ text: `${c.title} · ${c.sub}`, color: c.color, bold: true }, ...(c.detail ?? [c.text]).map((t) => ({ text: t, color: "#cbd5e1", scale: 0.8 }))];
+    const lines = [{ text: `${c.title} · ${c.sub}`, color: c.color, bold: true }, ...(c.detail ?? [c.text]).map((t) => ({ text: t, color: hue.neutral300, scale: 0.8 }))];
     const w = Math.min(r.x1 - r.x0, 140);
     textPlate({ w, h: Math.max(r.h, 2.6 + 2.2 * lines.length), size: 1.8, align: "left", lines, background: "rgba(15, 23, 42, 0.95)", border: c.color }).place(group, r.x0 + w / 2, r.y, -0.5);
   });

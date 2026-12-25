@@ -4,11 +4,12 @@
  */
 import { trainBpe, tokenText } from "./sim.js";
 import { PALETTE, Plate, TokenStrip } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const BPE_TEXT = "il gatto e la gatta guardano il gattino. È tardi!";
 export const BPE_MERGES = 10;
 
-const tokenColor = (id) => (id < 256 ? { fill: "#1e293b", stroke: "#475569" } : { fill: `hsl(${(id * 47) % 360} 55% 24%)`, stroke: `hsl(${(id * 47) % 360} 70% 62%)` });
+const tokenColor = (id) => (id < 256 ? { fill: hue.neutral800, stroke: hue.neutral600 } : { fill: `hsl(${(id * 47) % 360} 55% 24%)`, stroke: `hsl(${(id * 47) % 360} 70% 62%)` });
 const shown = (s) => s.replace(/ /g, "␣");
 
 export function buildBpe(group) {
@@ -37,7 +38,7 @@ export function buildBpe(group) {
         const inPair = pending && pair && ((id === pair[0] && ids[i + 1] === pair[1]) || (id === pair[1] && ids[i - 1] === pair[0]));
         const fresh = !pending && pair && id === step.idx;
         const c = tokenColor(id);
-        return { text: shown(tokenText(bytes)), fill: inPair ? "#713f12" : c.fill, stroke: inPair ? "#facc15" : fresh ? "#fde047" : c.stroke, strokeWidth: inPair || fresh ? 4 : 2 };
+        return { text: shown(tokenText(bytes)), fill: inPair ? hue.yellow900 : c.fill, stroke: inPair ? hue.yellow400 : fresh ? hue.yellow300 : c.stroke, strokeWidth: inPair || fresh ? 4 : 2 };
       });
       strip.set(tokens);
       const bytes = history[0].ids.length;

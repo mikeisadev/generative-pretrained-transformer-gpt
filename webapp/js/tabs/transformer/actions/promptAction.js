@@ -12,6 +12,7 @@ import { runPrompt } from "./promptRun.js";
 import { ContextColumn, FlyingToken, LinkLines, RowMarks, StoiTable, TokenTape, disposeObject } from "./tokens3d.js";
 import { CELL } from "../../../core/visuals.js";
 import { visibleChar } from "./math.js";
+import { hue } from "../../../core/theme.js";
 
 /** Durate (secondi a velocità 1×): il primo blocco con calma, gli altri più svelti. */
 const SLOW = 4.2;
@@ -49,8 +50,8 @@ export function createPromptAction({ tab, stage, charts, getOptions, onOutput })
     const column = new ContextColumn(run.config.blockSize);
     column.group.position.copy(anchor);
     const links = new LinkLines(96);
-    const tokMarks = new RowMarks(run.config.blockSize, 0xfbbf24);
-    const posMarks = new RowMarks(run.config.blockSize, 0x22d3ee);
+    const tokMarks = new RowMarks(run.config.blockSize, hue.amber400);
+    const posMarks = new RowMarks(run.config.blockSize, hue.cyan400);
     const flyer = new FlyingToken(0.5);
     stage.overlay.add(tape.group, stoi.group, column.group, links.lines, tokMarks.mesh, posMarks.mesh, flyer.group);
     stoi.group.visible = false;
@@ -96,7 +97,7 @@ export function createPromptAction({ tab, stage, charts, getOptions, onOutput })
     scene.links.clear();
     const a = new THREE.Vector3();
     ends.forEach((end, t) => scene.links.add(scene.column.worldPosition(t, a), end));
-    scene.links.lines.material.color.setHex(which === "tok" ? 0xfbbf24 : 0x22d3ee);
+    scene.links.lines.material.color.set(which === "tok" ? hue.amber400 : hue.cyan400);
     return ends.length;
   }
 

@@ -30,6 +30,7 @@ import { SHARED_DIMENSION, UNKNOWN_DIMENSION } from "../../shared/rag/embedder.j
 import { cosineSimilarity } from "../../shared/rag/similarity.js";
 import { tokenize } from "../../shared/rag/tokenizer.js";
 import { hnswCost } from "./hnswCost.js";
+import { hue } from "../../core/theme.js";
 
 /**
  * multilingual-e5-small (Microsoft), verificato su fonti ufficiali:
@@ -224,10 +225,10 @@ export function buildRagNetworkSpec({ kb, run, origin = "panel" }) {
     groups: [
       { label: "1 · Embedder", from: "emb.features", to: "emb.q", text: "Testo → feature → hashing → normalizzazione: un embedder a regole, senza una rete neurale, che simula text-embedding-3-small in modo dichiarato." },
       { label: "2 · Database", from: "db.chunks", to: "db.topk", text: "La ricerca di RagService.search: la domanda contro ogni chunk della tabella vector_store, poi topK e soglia come in PgVectorStore." },
-      { label: "Valori veri", from: "emb.features", to: "db.topk", color: "#86efac", text: "Le parti 1 e 2 sono il tab vero: ogni numero è calcolato nel browser da js/shared/rag e dalla pipeline del tab (pipeline.js), per la domanda scritta nell'introduzione." },
+      { label: "Valori veri", from: "emb.features", to: "db.topk", color: hue.green300, text: "Le parti 1 e 2 sono il tab vero: ogni numero è calcolato nel browser da js/shared/rag e dalla pipeline del tab (pipeline.js), per la domanda scritta nell'introduzione." },
       { label: "3 · Encoder E5", from: "enc.tokens", to: "enc.vec", text: "Come un modello neurale trasforma la domanda in un vettore: token in fila, attention in entrambe le direzioni, media dei token." },
       { label: "4 · LLM Llama 3", from: "llm.prompt", to: "llm.next", text: "Il decoder che legge il prompt aumentato (domanda + chunk scelti) e scrive la risposta un token alla volta." },
-      { label: "Illustrativo: valori simulati", from: "enc.tokens", to: "llm.next", color: "#fcd34d", text: "Le parti 3 e 4 mostrano due modelli aperti come esempio, con i numeri dei loro config ufficiali. Le attivazioni sono simulate con un seme: servono a vedere i meccanismi, non sono calcoli veri." },
+      { label: "Illustrativo: valori simulati", from: "enc.tokens", to: "llm.next", color: hue.amber300, text: "Le parti 3 e 4 mostrano due modelli aperti come esempio, con i numeri dei loro config ufficiali. Le attivazioni sono simulate con un seme: servono a vedere i meccanismi, non sono calcoli veri." },
     ],
     sources: SOURCES,
   };

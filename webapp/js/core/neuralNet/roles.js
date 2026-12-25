@@ -8,22 +8,23 @@
  * sezioni vicine nel flusso (es. conv → codebook → conv → uscita) restino distinguibili. Il colore
  * non è mai l'unico segnale: ogni sezione ha la sua etichetta, la scheda e il passaggio del mouse.
  */
+import { hue } from "../theme.js";
 
 /** Ruolo didattico di una sezione: etichetta per la legenda, colore e una frase di spiegazione. */
 export const ROLES = Object.freeze({
-  input: { label: "Ingresso", color: "#cbd5e1", text: "I dati che entrano: token, pixel del latente, campioni audio." },
-  embedding: { label: "Embedding", color: "#f59e0b", text: "Una tabella di pesi: ogni token prende la sua riga (un vettore)." },
-  norm: { label: "Normalizzazione", color: "#a78bfa", text: "LayerNorm, RMSNorm, GroupNorm: riporta i numeri su una scala comune, posizione per posizione." },
-  attention: { label: "Attention", color: "#38bdf8", text: "Ogni posizione raccoglie informazioni dalle altre posizioni: gli archi in profondità." },
-  mlp: { label: "Feed-forward (MLP)", color: "#34d399", text: "Strati densi applicati a ogni posizione separatamente: dove sta gran parte dei pesi." },
-  router: { label: "Router (MoE)", color: "#f87171", text: "Un punteggio per esperto e per token: sceglie i top-k esperti di ogni token." },
-  experts: { label: "Esperti (MoE)", color: "#a3e635", text: "Tante MLP in parallelo: ogni token ne usa solo poche (quelle accese)." },
-  conv: { label: "Convoluzione", color: "#fb923c", text: "Ogni posizione guarda solo i vicini nella griglia o nel tempo, con gli stessi pesi ovunque." },
-  latent: { label: "Latente / vettore", color: "#93c5fd", text: "Una rappresentazione compressa: il vettore che riassume l'ingresso." },
-  codebook: { label: "Codebook (quantizzazione)", color: "#fde047", text: "Un dizionario di vettori: ogni posizione viene sostituita dalla voce più vicina." },
-  add: { label: "Somma (residuo)", color: "#94a3b8", text: "x + f(x): l'uscita del blocco si somma al suo ingresso, numero per numero. Nessun peso." },
-  output: { label: "Uscita", color: "#f472b6", text: "Il risultato: logits e probabilità, rumore previsto, campioni ricostruiti." },
-  data: { label: "Dati / operazione", color: "#64748b", text: "Operazioni senza pesi (concatenazione, softmax, similarità) o dati esterni." },
+  input: { label: "Ingresso", color: hue.neutral300, text: "I dati che entrano: token, pixel del latente, campioni audio." },
+  embedding: { label: "Embedding", color: hue.amber500, text: "Una tabella di pesi: ogni token prende la sua riga (un vettore)." },
+  norm: { label: "Normalizzazione", color: hue.violet400, text: "LayerNorm, RMSNorm, GroupNorm: riporta i numeri su una scala comune, posizione per posizione." },
+  attention: { label: "Attention", color: hue.sky400, text: "Ogni posizione raccoglie informazioni dalle altre posizioni: gli archi in profondità." },
+  mlp: { label: "Feed-forward (MLP)", color: hue.emerald400, text: "Strati densi applicati a ogni posizione separatamente: dove sta gran parte dei pesi." },
+  router: { label: "Router (MoE)", color: hue.red400, text: "Un punteggio per esperto e per token: sceglie i top-k esperti di ogni token." },
+  experts: { label: "Esperti (MoE)", color: hue.lime400, text: "Tante MLP in parallelo: ogni token ne usa solo poche (quelle accese)." },
+  conv: { label: "Convoluzione", color: hue.orange400, text: "Ogni posizione guarda solo i vicini nella griglia o nel tempo, con gli stessi pesi ovunque." },
+  latent: { label: "Latente / vettore", color: hue.blue300, text: "Una rappresentazione compressa: il vettore che riassume l'ingresso." },
+  codebook: { label: "Codebook (quantizzazione)", color: hue.yellow300, text: "Un dizionario di vettori: ogni posizione viene sostituita dalla voce più vicina." },
+  add: { label: "Somma (residuo)", color: hue.neutral400, text: "x + f(x): l'uscita del blocco si somma al suo ingresso, numero per numero. Nessun peso." },
+  output: { label: "Uscita", color: hue.pink400, text: "Il risultato: logits e probabilità, rumore previsto, campioni ricostruiti." },
+  data: { label: "Dati / operazione", color: hue.neutral500, text: "Operazioni senza pesi (concatenazione, softmax, similarità) o dati esterni." },
 });
 export const ROLE_IDS = Object.freeze(Object.keys(ROLES));
 
@@ -48,7 +49,7 @@ export const PATTERNS = Object.freeze({
 export const PATTERN_IDS = Object.freeze(Object.keys(PATTERNS));
 
 /** Colori delle head di attention: i primi quattro come nel tab Transformer (neuronScene.js). */
-export const HEAD_COLORS = Object.freeze(["#c084fc", "#34d399", "#f472b6", "#facc15", "#38bdf8", "#fb923c", "#a3e635", "#f87171"]);
+export const HEAD_COLORS = Object.freeze([hue.purple400, hue.emerald400, hue.pink400, hue.yellow400, hue.sky400, hue.orange400, hue.lime400, hue.red400]);
 
 /**
  * Attivazioni: mappa divergente come le heatmap dei pesi del Transformer (core/visuals.js): blu
@@ -56,12 +57,12 @@ export const HEAD_COLORS = Object.freeze(["#c084fc", "#34d399", "#f472b6", "#fac
  * Colori sRGB: gli shader della rete lavorano nello spazio dello schermo, come le texture delle heatmap.
  */
 export const ACTIVATION = Object.freeze({
-  positive: "#fb923c",
-  negative: "#3b82f6",
+  positive: hue.orange400,
+  negative: hue.blue500,
   zero: "#5b6577", // un neurone a zero resta visibile sullo sfondo scuro
   pending: "#1e2532", // non ancora raggiunto dall'onda, o fuori dalla fetta scelta
-  probability: "#67e8f9", // uscite che sono probabilità (azzurro)
-  onehot: "#f1f5f9", // ingresso one-hot acceso (quasi bianco)
+  probability: hue.cyan300, // uscite che sono probabilità (azzurro)
+  onehot: hue.neutral100, // ingresso one-hot acceso (quasi bianco)
   off: "#141922", // esperto spento per quel token
   glow: "#fff4d6", // il fronte dell'onda
 });
@@ -71,14 +72,14 @@ export const ACTIVATION_KINDS = Object.freeze(["signed", "positive", "probs", "o
 
 /** Colori dei collegamenti che non sono pesi appresi. */
 export const LINK_COLORS = Object.freeze({
-  structural: "#64748b", // uno a uno, pooling, broadcast, down/up: copie e medie, non pesi
-  residual: "#67e8f9", // come il flusso del binario nella vista Architettura
-  route: "#a3e635", // come gli esperti
-  lookup: "#f59e0b", // come l'embedding
+  structural: hue.neutral500, // uno a uno, pooling, broadcast, down/up: copie e medie, non pesi
+  residual: hue.cyan300, // come il flusso del binario nella vista Architettura
+  route: hue.lime400, // come gli esperti
+  lookup: hue.amber500, // come l'embedding
 });
 
 /** Colori degli assi (gizmo 3D e chip della scheda): x flusso, y neuroni, z profondità. */
-export const AXIS_COLORS = Object.freeze({ x: "#e2e8f0", y: "#94a3b8", z: "#67e8f9" });
+export const AXIS_COLORS = Object.freeze({ x: hue.neutral200, y: hue.neutral400, z: hue.cyan300 });
 
 /**
  * Le sezioni collegate a una sezione, una voce per sezione: "Embedding (lookup dei token; lookup delle

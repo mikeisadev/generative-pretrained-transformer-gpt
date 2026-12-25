@@ -15,6 +15,7 @@
 import * as THREE from "three";
 import { roundRect } from "../../../core/diagram.js";
 import { packShelves } from "./pack.js";
+import { hue } from "../../../core/theme.js";
 
 export const FONTS = Object.freeze({
   title: (px) => `600 ${px}px Inter, system-ui, -apple-system, "Segoe UI", sans-serif`,
@@ -146,7 +147,7 @@ function draw(ctx, s, x, y) {
     let xx = s.align === "center" ? x + (s.w - line.w) / 2 : x + s.pad;
     for (const seg of line.segs) {
       ctx.font = FONTS[seg.font ?? "title"](seg.px);
-      ctx.fillStyle = seg.color ?? "#e2e8f0";
+      ctx.fillStyle = seg.color ?? hue.neutral200;
       ctx.fillText(seg.text, xx, yy + line.h / 2);
       xx += seg.w;
     }

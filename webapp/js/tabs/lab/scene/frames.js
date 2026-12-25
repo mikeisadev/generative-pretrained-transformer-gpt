@@ -8,6 +8,7 @@
  * livello un poco più avanti) si leggono a strati.
  */
 import * as THREE from "three";
+import { hue } from "../../../core/theme.js";
 
 const DEPTH = 0.03; // spessore della vaschetta
 
@@ -100,7 +101,7 @@ export function disposeFrames(group) {
  * Frecce piatte del flusso (Panoramica): un triangolo per punta e un rettangolo per asta, tutte in un mesh.
  * @param {{x0: number, x1: number, y: number, z: number}[]} arrows da sinistra a destra
  */
-export function buildArrows(arrows, { color = "#67e8f9", width = 0.5, head = 1.4 } = {}) {
+export function buildArrows(arrows, { color = hue.cyan300, width = 0.5, head = 1.4 } = {}) {
   const pos = [];
   for (const a of arrows) {
     const len = a.x1 - a.x0;

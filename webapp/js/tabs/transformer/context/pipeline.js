@@ -31,6 +31,7 @@ import {
   pca,
   tokenize,
 } from "../../../shared/rag/index.js";
+import { hue } from "../../../core/theme.js";
 
 /** Domanda d'esempio: serve sia il RAG (limite di spesa, nota spese) sia uno strumento (chi lavora in un reparto). */
 export const DEMO_QUESTION =
@@ -293,14 +294,14 @@ export function createContextModel({ search = COURSE_SEARCH_DEFAULTS } = {}) {
  * Le parti della seconda chiamata (richiesta e risultato dello strumento) sono in coda.
  */
 export const ROLE_STYLE = Object.freeze({
-  tools: { label: "Definizioni degli strumenti", color: "#f59e0b" },
-  system: { label: "System prompt", color: "#a78bfa" },
-  history: { label: "Storico della conversazione", color: "#94a3b8" },
-  question: { label: "Domanda dell'utente", color: "#38bdf8" },
-  "documents-header": { label: "Documenti recuperati (RAG)", color: "#34d399" },
-  document: { label: "Documenti recuperati (RAG)", color: "#34d399" },
-  "tool-call": { label: "Richiesta di strumento", color: "#fb7185" },
-  "tool-result": { label: "Risultato dello strumento", color: "#f472b6" },
+  tools: { label: "Definizioni degli strumenti", color: hue.amber500 },
+  system: { label: "System prompt", color: hue.violet400 },
+  history: { label: "Storico della conversazione", color: hue.neutral400 },
+  question: { label: "Domanda dell'utente", color: hue.sky400 },
+  "documents-header": { label: "Documenti recuperati (RAG)", color: hue.emerald400 },
+  document: { label: "Documenti recuperati (RAG)", color: hue.emerald400 },
+  "tool-call": { label: "Richiesta di strumento", color: hue.rose400 },
+  "tool-result": { label: "Risultato dello strumento", color: hue.pink400 },
 });
 
 /** Raggruppa le parti di buildPrompt per ruolo (documents-header insieme ai documenti), con i token. */

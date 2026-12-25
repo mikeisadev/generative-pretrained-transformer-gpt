@@ -12,9 +12,10 @@ import { CODEC } from "./codec.js";
 import { envelope } from "./dsp.js";
 import { SLOT } from "./layout3d.js";
 import { canvasPanel, placeLabel, setBaseOpacity, slab, tokenCss, tokenGrid, waveformMesh } from "./widgets.js";
+import { hue } from "../../core/theme.js";
 
-const CB_COLORS = [0x38bdf8, 0xa78bfa, 0xf472b6, 0xfbbf24]; // un colore per codebook (righe della scala)
-const CB_CSS = ["#38bdf8", "#a78bfa", "#f472b6", "#fbbf24"];
+const CB_COLORS = [hue.sky400, hue.violet400, hue.pink400, hue.amber400]; // un colore per codebook (righe della scala)
+const CB_CSS = [hue.sky400, hue.violet400, hue.pink400, hue.amber400];
 
 /* ===================================================================== testo e T5 === */
 
@@ -30,14 +31,14 @@ export function buildConditioning(lab, initialStyle) {
     let x = Math.max(6, (cw - widths.reduce((s, v) => s + v + gap, -gap)) / 2);
     words.forEach((wd, i) => {
       const on = state.active < 0 || i <= state.active;
-      ctx.fillStyle = on ? "#1e3a5f" : "#111827";
-      ctx.strokeStyle = on ? "#38bdf8" : "#334155";
+      ctx.fillStyle = on ? "#1e3a5f" : hue.gray900;
+      ctx.strokeStyle = on ? hue.sky400 : hue.neutral700;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(x, 18, widths[i], ch - 36, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = on ? "#e0f2fe" : "#64748b";
+      ctx.fillStyle = on ? hue.sky100 : hue.neutral500;
       ctx.fillText(wd, x + 14, ch / 2);
       x += widths[i] + gap;
     });
@@ -47,7 +48,7 @@ export function buildConditioning(lab, initialStyle) {
   textTitle.position.set(SLOT.text.x, SLOT.text.y + 1.6, 0);
   group.add(text, textTitle);
 
-  const t5 = slab({ width: SLOT.t5.w, height: 2.2, depth: 1.4, emissive: 0x7c3aed, intensity: 0.3 });
+  const t5 = slab({ width: SLOT.t5.w, height: 2.2, depth: 1.4, emissive: hue.violet600, intensity: 0.3 });
   t5.position.set(SLOT.t5.x, SLOT.t5.y, 0);
   const t5Title = label("T5 · text encoder", { size: 0.42, sub: "pre-addestrato, non riaddestrato" });
   t5Title.position.set(SLOT.t5.x, SLOT.t5.y + 1.85, 0);
@@ -102,34 +103,34 @@ export function buildTransformer() {
   const group = new THREE.Group();
   group.position.set(SLOT.transformer.x, SLOT.transformer.y, 0);
   const embeds = CB_COLORS.map((col, k) => {
-    const e = slab({ width: 1.7, height: 0.45, depth: 0.8, color: 0x0f172a, emissive: col, intensity: 0.45 });
+    const e = slab({ width: 1.7, height: 0.45, depth: 0.8, color: hue.neutral900, emissive: col, intensity: 0.45 });
     e.position.set(-2.7 + k * 1.8, -3.8, 0);
     group.add(e);
     return e;
   });
-  placeLabel(group, "embedding dei 4 token del passo precedente", 0, -4.55, 0, { size: 0.28, color: "#94a3b8" });
+  placeLabel(group, "embedding dei 4 token del passo precedente", 0, -4.55, 0, { size: 0.28, color: hue.neutral400 });
   const sum = addNode(0.32);
   sum.position.set(0, -2.85, 0);
   group.add(sum);
   const layers = [0, 1, 2].map((i) => {
-    const l = slab({ width: 7.4, height: 1.05, depth: 2.2, emissive: 0x0e7490, intensity: 0.25 });
+    const l = slab({ width: 7.4, height: 1.05, depth: 2.2, emissive: hue.cyan700, intensity: 0.25 });
     l.position.set(0, -1.6 + i * 1.45, 0);
     group.add(l);
     return l;
   });
-  const dots = label("⋮", { size: 0.5, color: "#94a3b8" });
+  const dots = label("⋮", { size: 0.5, color: hue.neutral400 });
   dots.position.set(0, 2.55, 1.2);
   group.add(dots);
   const tag = label("Blocchi transformer", { size: 0.38, sub: "self-attention causale · cross-attention · MLP" });
   tag.position.set(0, -0.15, 1.3);
   group.add(tag);
   const heads = CB_COLORS.map((col, k) => {
-    const hd = slab({ width: 1.7, height: 0.55, depth: 0.8, color: 0x0f172a, emissive: col, intensity: 0.45 });
+    const hd = slab({ width: 1.7, height: 0.55, depth: 0.8, color: hue.neutral900, emissive: col, intensity: 0.45 });
     hd.position.set(-2.7 + k * 1.8, 3.25, 0);
     group.add(hd);
     return hd;
   });
-  placeLabel(group, "4 teste lineari: una per codebook", 0, 4.05, 0, { size: 0.3, color: "#e2e8f0" });
+  placeLabel(group, "4 teste lineari: una per codebook", 0, 4.05, 0, { size: 0.3, color: hue.neutral200 });
   const title = label("Transformer decoder", { size: 0.5, sub: "prevede i prossimi token audio" });
   title.position.set(0, 5.2, 0);
   group.add(title);
@@ -154,7 +155,7 @@ export function buildCrossAttention(transformer, nWords = 8) {
   const positions = new Float32Array(segments * 6);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.25 }));
+  const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: hue.violet400, transparent: true, opacity: 0.25 }));
   lines.userData.noBounds = true;
   let s = 0;
   transformer.layers.forEach((layer) => {
@@ -189,13 +190,13 @@ export function buildDelay(lab) {
     const cellH = (ch - top - 54) / Q;
     ctx.textBaseline = "middle";
     ctx.font = "600 30px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = hue.neutral400;
     ctx.textAlign = "left";
     ctx.fillText("passo", 8, top - 28);
     for (let i = 0; i < LENS_STEPS; i++) {
       const s = state.start + i;
       ctx.textAlign = "center";
-      ctx.fillStyle = s === state.step ? "#ffffff" : "#94a3b8";
+      ctx.fillStyle = s === state.step ? "#ffffff" : hue.neutral400;
       ctx.fillText(String(s), padL + (i + 0.5) * cellW, top - 28);
     }
     for (let k = 0; k < Q; k++) {
@@ -215,15 +216,15 @@ export function buildDelay(lab) {
         ctx.beginPath();
         ctx.roundRect(x, y, cellW - 6, cellH - 6, 6);
         if (!done) {
-          ctx.strokeStyle = "#1e293b";
+          ctx.strokeStyle = hue.neutral800;
           ctx.lineWidth = 2;
           ctx.stroke();
           continue;
         }
         const tok = special ? null : state.gen.codes[k * T + frame];
-        ctx.fillStyle = special ? "#334155" : tokenCss(tok);
+        ctx.fillStyle = special ? hue.neutral700 : tokenCss(tok);
         ctx.fill();
-        ctx.fillStyle = special ? "#cbd5e1" : "#0b1220";
+        ctx.fillStyle = special ? hue.neutral300 : hue.night900;
         ctx.textAlign = "center";
         ctx.font = "700 30px 'JetBrains Mono', ui-monospace, monospace";
         ctx.fillText(special ? "S" : String(tok), x + (cellW - 6) / 2, y + (cellH - 6) / 2 - 9);
@@ -239,7 +240,7 @@ export function buildDelay(lab) {
       ctx.strokeRect(padL + i * cellW, top - 2, cellW, Q * cellH + 2);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = hue.neutral300;
     ctx.font = "500 27px Inter, system-ui, sans-serif";
     ctx.fillText("Ogni colonna è un passo: il codebook k scrive il frame f = passo − k. S = token speciale.", 8, ch - 26);
   });
@@ -253,7 +254,7 @@ export function buildDelay(lab) {
   grid.group.position.y = -2.85;
   grid.reveal(0);
   group.add(grid.group);
-  placeLabel(group, "token generati: 241 frame × 4 codebook", 0, -1.55, 0, { size: 0.3, color: "#e2e8f0" });
+  placeLabel(group, "token generati: 241 frame × 4 codebook", 0, -1.55, 0, { size: 0.3, color: hue.neutral200 });
 
   return {
     group,
@@ -282,7 +283,7 @@ export function buildDecoder() {
   group.position.set(SLOT.decoder.x, SLOT.decoder.y, 0);
   // piastre sempre più alte: il decoder AUMENTA la risoluzione nel tempo (upsampling)
   const plates = [1.6, 2.6, 3.7, 4.9].map((h, i) => {
-    const p = slab({ width: 0.55, height: h, depth: 1.6, emissive: 0x059669, intensity: 0.3 });
+    const p = slab({ width: 0.55, height: h, depth: 1.6, emissive: hue.emerald600, intensity: 0.3 });
     p.position.set(-2.4 + i * 1.6, 0, 0);
     group.add(p);
     return p;
@@ -290,7 +291,7 @@ export function buildDecoder() {
   const title = label("Decoder del codec", { size: 0.48, sub: "dai token al suono" });
   title.position.set(0, 3.6, 0);
   group.add(title);
-  placeLabel(group, "qui: somma dei centroidi + Griffin-Lim", 0, -3.2, 0, { size: 0.27, color: "#94a3b8" });
+  placeLabel(group, "qui: somma dei centroidi + Griffin-Lim", 0, -3.2, 0, { size: 0.27, color: hue.neutral400 });
   return {
     group,
     pulse(v) {
@@ -306,12 +307,12 @@ export function buildOutput(lab) {
   const group = new THREE.Group();
   group.position.set(SLOT.output.x, SLOT.output.y, 0);
   const amp = (h - 1) / 0.8;
-  const wave = waveformMesh(new Float32Array(1400), { width: w, height: amp, color: 0x34d399, capacity: 700 });
+  const wave = waveformMesh(new Float32Array(1400), { width: w, height: amp, color: hue.emerald400, capacity: 700 });
   const axis = new THREE.LineSegments(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-w / 2, 0, 0), new THREE.Vector3(w / 2, 0, 0)]),
-    new THREE.LineBasicMaterial({ color: 0x334155, transparent: true }),
+    new THREE.LineBasicMaterial({ color: hue.neutral700, transparent: true }),
   );
-  const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h - 0.6), new THREE.MeshBasicMaterial({ color: 0x0b1220, transparent: true, opacity: 0.6, depthWrite: false }));
+  const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h - 0.6), new THREE.MeshBasicMaterial({ color: hue.night900, transparent: true, opacity: 0.6, depthWrite: false }));
   box.position.z = -0.05;
   group.add(box, axis, wave);
   const titles = {

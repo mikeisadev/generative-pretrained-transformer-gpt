@@ -8,6 +8,7 @@
  * ha il suo nome e la riga Python.
  */
 import { ROLES as NET_ROLES } from "../../../core/neuralNet/roles.js";
+import { hue } from "../../../core/theme.js";
 
 export const LAB_ROLES = Object.freeze({
   embedding: { label: "Embedding", color: NET_ROLES.embedding.color, text: "Tabelle di pesi: ogni token (o posizione) prende la sua riga." },
@@ -15,9 +16,9 @@ export const LAB_ROLES = Object.freeze({
   mlp: { label: "Feed-forward", color: NET_ROLES.mlp.color, text: "Due nn.Linear con la ReLU in mezzo: ogni token elaborato per conto suo." },
   norm: { label: "Normalizzazione", color: NET_ROLES.norm.color, text: "LayerNorm: γ e β riscalano e spostano ogni dimensione." },
   output: { label: "Uscita", color: NET_ROLES.output.color, text: "lm_head: un punteggio (logit) per ogni carattere del vocabolario." },
-  block: { label: "Contenitore", color: "#94a3b8", text: "Moduli che ne contengono altri (GPTLanguageModel, blocks, Block)." },
-  buffer: { label: "Buffer (non è un peso)", color: "#64748b", text: "Numeri fissi del modulo, che il training non cambia (la maschera tril)." },
-  other: { label: "Altro modulo", color: "#cbd5e1", text: "Un modulo che il codice del corso non ha: viene da un'architettura modificata." },
+  block: { label: "Contenitore", color: hue.neutral400, text: "Moduli che ne contengono altri (GPTLanguageModel, blocks, Block)." },
+  buffer: { label: "Buffer (non è un peso)", color: hue.neutral500, text: "Numeri fissi del modulo, che il training non cambia (la maschera tril)." },
+  other: { label: "Altro modulo", color: hue.neutral300, text: "Un modulo che il codice del corso non ha: viene da un'architettura modificata." },
 });
 
 /** Ruolo di un nodo dell'albero (o di un nodo senza pesi) dal percorso e dal tipo PyTorch. */

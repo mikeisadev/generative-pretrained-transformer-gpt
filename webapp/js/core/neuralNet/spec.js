@@ -11,6 +11,7 @@
  * esperti, densità per schema…) così layout.js, links.js e la scena non devono più indovinare niente.
  */
 import { ACTIVATION_KINDS, PATTERN_IDS, ROLE_IDS, ROLES } from "./roles.js";
+import { hue } from "../theme.js";
 
 /** Limiti di sicurezza: oltre, la scena diventerebbe inutilizzabile (o il browser si fermerebbe). */
 export const LIMITS = Object.freeze({
@@ -203,7 +204,7 @@ export function normalizeSpec(raw) {
     if (!to) return fail(`${path}.to`, `id sconosciuto ${show(g.to)}`);
     if (from.order > to.order) return fail(path, `"${g.from}" viene dopo "${g.to}" nel flusso`);
     if (g.color !== undefined && !COLOR_RE.test(g.color)) fail(`${path}.color`, "colore #rrggbb");
-    groups.push({ index: groups.length, label: optString(g.label), text: optString(g.text), from, to, color: COLOR_RE.test(g.color ?? "") ? g.color : "#7dd3fc" });
+    groups.push({ index: groups.length, label: optString(g.label), text: optString(g.text), from, to, color: COLOR_RE.test(g.color ?? "") ? g.color : hue.sky300 });
   });
 
   // ------------------------------------------------------------ fonti (solo link http/https: la scheda li rende cliccabili)

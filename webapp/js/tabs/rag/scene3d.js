@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import { makeBlock } from "../../core/diagram.js";
 import { label } from "../../core/visuals.js";
+import { hue } from "../../core/theme.js";
 
 export const ROW_TOP = 0;
 export const ROW_BOTTOM = -46;
@@ -30,7 +31,7 @@ export const STATIONS = Object.freeze({
 });
 
 /** Un colore per documento (ordine di caricamento), leggibile su sfondo scuro. */
-export const DOC_COLORS = ["#fb923c", "#38bdf8", "#a78bfa", "#4ade80", "#f472b6", "#facc15", "#2dd4bf"];
+export const DOC_COLORS = [hue.orange400, hue.sky400, hue.violet400, hue.green400, hue.pink400, hue.yellow400, hue.teal400];
 
 export const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 export const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -52,7 +53,7 @@ export function makeStation(id) {
   bounds.position.y = 2;
   bounds.visible = false;
   group.add(bounds);
-  const title = label(`${spec.n} · ${spec.title}`, { size: 1.6, color: "#e0f2fe" });
+  const title = label(`${spec.n} · ${spec.title}`, { size: 1.6, color: hue.sky100 });
   title.position.set(0, h / 2 + 1.6, 0);
   group.add(title);
   return { id, spec, group, bounds, title };
@@ -80,11 +81,11 @@ export class VectorGrid {
     }
     this.frame = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.PlaneGeometry(size + 0.3, size + 0.3)),
-      new THREE.LineBasicMaterial({ color: 0x475569, transparent: true }),
+      new THREE.LineBasicMaterial({ color: hue.neutral600, transparent: true }),
     );
     this.group = new THREE.Group();
     this.group.add(this.mesh, this.frame);
-    this.colors = { empty: new THREE.Color("#1e293b"), pos: new THREE.Color("#fb923c"), neg: new THREE.Color("#60a5fa"), tmp: new THREE.Color() };
+    this.colors = { empty: new THREE.Color(hue.neutral800), pos: new THREE.Color(hue.orange400), neg: new THREE.Color(hue.blue400), tmp: new THREE.Color() };
     this.set(null, 0);
   }
 

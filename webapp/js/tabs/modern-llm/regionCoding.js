@@ -6,11 +6,12 @@
  * test → leggi l'errore → correggi (feedback di esecuzione).
  */
 import { alongPath, arrow, box, card, ease, packet, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const FIM_PARTS = [
-  { id: "pre", label: "prefisso", code: "def area(r):", color: "#3b82f6", w: 9 },
-  { id: "mid", label: "centro (da riempire)", code: "    return 3.14159 * r * r", color: "#eab308", w: 7 },
-  { id: "suf", label: "suffisso", code: "print(area(2))", color: "#22c55e", w: 8 },
+  { id: "pre", label: "prefisso", code: "def area(r):", color: hue.blue500, w: 9 },
+  { id: "mid", label: "centro (da riempire)", code: "    return 3.14159 * r * r", color: hue.yellow500, w: 7 },
+  { id: "suf", label: "suffisso", code: "print(area(2))", color: hue.green500, w: 8 },
 ];
 const Y_FIM = 6.3;
 const GAP = 0.6;
@@ -37,15 +38,15 @@ const LOOP = [
 ];
 const Y_LOOP = -4.4;
 
-const CODE_DOC = [{ text: "def area(r):", color: "#93c5fd" }, { text: "    return 3.14159 * r * r", color: "#fde047" }, { text: "print(area(2))", color: "#86efac" }];
-const CODE_FIM = [{ text: "<PRE>def area(r):", color: "#93c5fd" }, { text: "<SUF>print(area(2))", color: "#86efac" }, { text: "<MID>    return 3.14159 * r * r", color: "#fde047" }];
+const CODE_DOC = [{ text: "def area(r):", color: hue.blue300 }, { text: "    return 3.14159 * r * r", color: hue.yellow300 }, { text: "print(area(2))", color: hue.green300 }];
+const CODE_FIM = [{ text: "<PRE>def area(r):", color: hue.blue300 }, { text: "<SUF>print(area(2))", color: hue.green300 }, { text: "<MID>    return 3.14159 * r * r", color: hue.yellow300 }];
 const STATUS = new Map();
 /** Righe di stato dei test, create una volta per ogni esito. */
 const statusLines = (passed, total) => {
   const key = passed * 100 + total;
   if (!STATUS.has(key))
     STATUS.set(key, [
-      { text: `test superati: ${passed} / ${total}`, bold: true, color: passed === total ? "#86efac" : "#fca5a5" },
+      { text: `test superati: ${passed} / ${total}`, bold: true, color: passed === total ? hue.green300 : hue.red300 },
       { text: "Il feedback viene da un programma vero (i test), non da un'opinione.", color: PALETTE.muted },
     ]);
   return STATUS.get(key);
@@ -57,19 +58,19 @@ export function buildCoding(group) {
     b.material.emissiveIntensity = 0.25;
     b.position.set(DOC[p.id], Y_FIM, 0);
     group.add(b);
-    const tag = text(group, p.label, DOC[p.id], Y_FIM, { size: 0.42, z: 0.5, color: "#0b1220" });
+    const tag = text(group, p.label, DOC[p.id], Y_FIM, { size: 0.42, z: 0.5, color: hue.night900 });
     return { part: p, bar: b, tag };
   });
   const sentinels = new Plate({ w: 34, h: 1.1, size: 0.55, align: "center", mono: true, color: PALETTE.muted }).place(group, 0, 8.4);
-  const code = new Plate({ w: 34, h: 3.4, size: 0.55, align: "center", mono: true, background: "#0f172a", border: "#334155" }).place(group, 0, 2.6);
+  const code = new Plate({ w: 34, h: 3.4, size: 0.55, align: "center", mono: true, background: hue.neutral900, border: hue.neutral700 }).place(group, 0, 2.6);
 
-  const cards = LOOP.map((l) => card(group, { x: l.x, y: Y_LOOP, w: 9, h: 2.6, title: l.title, color: "#93c5fd", size: 0.48 }));
-  arrow(group, [[-6.9, Y_LOOP], [-4.6, Y_LOOP]], { color: 0x93c5fd });
-  arrow(group, [[4.6, Y_LOOP], [6.9, Y_LOOP]], { color: 0x93c5fd });
-  arrow(group, [[11.5, Y_LOOP - 1.4], [11.5, -7.2], [-11.5, -7.2], [-11.5, Y_LOOP - 1.4]], { color: 0x93c5fd });
+  const cards = LOOP.map((l) => card(group, { x: l.x, y: Y_LOOP, w: 9, h: 2.6, title: l.title, color: hue.blue300, size: 0.48 }));
+  arrow(group, [[-6.9, Y_LOOP], [-4.6, Y_LOOP]], { color: hue.blue300 });
+  arrow(group, [[4.6, Y_LOOP], [6.9, Y_LOOP]], { color: hue.blue300 });
+  arrow(group, [[11.5, Y_LOOP - 1.4], [11.5, -7.2], [-11.5, -7.2], [-11.5, Y_LOOP - 1.4]], { color: hue.blue300 });
   text(group, "correggi e riprova", 0, -6.6, { size: 0.38, color: PALETTE.muted });
   const status = new Plate({ w: 34, h: 2.6, size: 0.57, align: "center" }).place(group, 0, -9.9);
-  const ball = packet("#93c5fd", 0.45);
+  const ball = packet(hue.blue300, 0.45);
   group.add(ball);
   const loopPath = [[-11.5, Y_LOOP + 1.5], [0, Y_LOOP + 1.5], [11.5, Y_LOOP + 1.5], [11.5, -7.2], [-11.5, -7.2], [-11.5, Y_LOOP + 1.5]];
   const tmp = { x: 0, y: 0 };

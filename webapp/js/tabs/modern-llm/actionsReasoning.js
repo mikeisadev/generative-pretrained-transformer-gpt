@@ -6,6 +6,7 @@ import { actionInfo } from "./actionCatalog.js";
 import { AGENT_LEGS } from "./regionAgent.js";
 import { CHAINS, REWARDS } from "./regionReasoning.js";
 import { phase } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 /** Passi visibili per catena, riusato a ogni frame (niente array nuovi in update). */
 const shownSteps = [0, 0, 0, 0];
@@ -120,7 +121,7 @@ function grpoAction(tab) {
     },
     onStop() {
       r.grpo(0);
-      r.note([{ text: "Più calcolo al momento dell'inferenza: passi intermedi, più tentativi, un verificatore.", bold: true }, { text: "Le catene sono un copione didattico; il verificatore controlla davvero 17 × 24 = 408.", color: "#94a3b8" }]);
+      r.note([{ text: "Più calcolo al momento dell'inferenza: passi intermedi, più tentativi, un verificatore.", bold: true }, { text: "Le catene sono un copione didattico; il verificatore controlla davvero 17 × 24 = 408.", color: hue.neutral400 }]);
     },
     steps: [
       {
@@ -182,7 +183,7 @@ function grpoAction(tab) {
         enter() {
           r.verdict(1);
           r.grpo(1);
-          r.note([{ text: "R1-Zero: RL puro su DeepSeek-V3-Base. R1: cold start + 2 fasi RL + 2 SFT.", bold: true }, { text: "Fonte: README ufficiale di DeepSeek-R1.", color: "#94a3b8" }]);
+          r.note([{ text: "R1-Zero: RL puro su DeepSeek-V3-Base. R1: cold start + 2 fasi RL + 2 SFT.", bold: true }, { text: "Fonte: README ufficiale di DeepSeek-R1.", color: hue.neutral400 }]);
         },
       },
     ],

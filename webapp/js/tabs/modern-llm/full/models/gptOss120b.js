@@ -8,6 +8,7 @@
  * didattico: GQA classica, finestra alternata, MoE senza esperti condivisi.
  * Formato dei campi: full/models/index.js.
  */
+import { hue } from "../../../../core/theme.js";
 export const GPT_OSS_120B = {
   id: "gpt-oss-120b",
   name: "gpt-oss-120b",
@@ -46,12 +47,12 @@ export const GPT_OSS_120B = {
     base: 0,
     kinds: "BGBGBGBGBGBGBGBGBGBGBGBGBGBGBGBGBGBG",
     flags: {},
-    segments: [{ id: "stack", label: "36 LAYER", sub: "finestra di 128 e densa, alternate", from: 0, to: 35, color: "#38bdf8" }],
+    segments: [{ id: "stack", label: "36 LAYER", sub: "finestra di 128 e densa, alternate", from: 0, to: 35, color: hue.sky400 }],
   },
 
   kinds: {
-    B: { label: "Finestra 128", name: "GQA a finestra (banded)", color: "#2dd4bf", text: "Ogni token guarda solo gli ultimi 128 (layer pari), più il sink." },
-    G: { label: "Densa", name: "GQA densa", color: "#38bdf8", text: "Ogni token guarda tutto il contesto (layer dispari), più il sink." },
+    B: { label: "Finestra 128", name: "GQA a finestra (banded)", color: hue.teal400, text: "Ogni token guarda solo gli ultimi 128 (layer pari), più il sink." },
+    G: { label: "Densa", name: "GQA densa", color: hue.sky400, text: "Ogni token guarda tutto il contesto (layer dispari), più il sink." },
   },
 
   params: {
@@ -69,19 +70,19 @@ export const GPT_OSS_120B = {
   },
 
   input: [
-    { id: "tokenizer", title: "Tokenizer", sub: "o200k_harmony · 201.088", text: "BPE che estende o200k; formato di chat harmony.", params: 0, color: "#fbbf24" },
-    { id: "embedding", title: "Embedding", sub: "[201.088 × 2.880]", text: "Una riga da 2.880 numeri per token.", params: 579133440, color: "#fbbf24" },
-    { id: "residual", title: "Residuo", sub: "una corsia", text: "Residuo semplice, come nel nostro GPT.", params: 0, color: "#38bdf8", narrow: true },
+    { id: "tokenizer", title: "Tokenizer", sub: "o200k_harmony · 201.088", text: "BPE che estende o200k; formato di chat harmony.", params: 0, color: hue.amber400 },
+    { id: "embedding", title: "Embedding", sub: "[201.088 × 2.880]", text: "Una riga da 2.880 numeri per token.", params: 579133440, color: hue.amber400 },
+    { id: "residual", title: "Residuo", sub: "una corsia", text: "Residuo semplice, come nel nostro GPT.", params: 0, color: hue.sky400, narrow: true },
   ],
   output: [
-    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 2880, color: "#e2e8f0", narrow: true },
-    { id: "head", title: "Head", sub: "[201.088 × 2.880]", text: "Unembedding non legato all'embedding.", params: 579133440, color: "#fbbf24" },
-    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token.", params: 0, color: "#4ade80", narrow: true },
+    { id: "norm", title: "Norm", sub: "RMSNorm", text: "Normalizzazione finale.", params: 2880, color: hue.neutral200, narrow: true },
+    { id: "head", title: "Head", sub: "[201.088 × 2.880]", text: "Unembedding non legato all'embedding.", params: 579133440, color: hue.amber400 },
+    { id: "softmax", title: "Softmax", sub: "→ prossimo token", text: "Probabilità di ogni token.", params: 0, color: hue.green400, narrow: true },
   ],
   branches: [],
   caches: [
-    { id: "kv", title: "KV dei 18 layer densi", sub: "36.864 B per token (BF16)", text: "18 layer × 2 × 8 head × 64 × 2 B.", layers: "G", color: "#22d3ee" },
-    { id: "window", title: "Finestre dei 18 layer pari", sub: "128 token · ≈ 4,7 MB per sequenza", text: "Si fermano a 128 token: non crescono con il contesto.", layers: "B", color: "#2dd4bf" },
+    { id: "kv", title: "KV dei 18 layer densi", sub: "36.864 B per token (BF16)", text: "18 layer × 2 × 8 head × 64 × 2 B.", layers: "G", color: hue.cyan400 },
+    { id: "window", title: "Finestre dei 18 layer pari", sub: "128 token · ≈ 4,7 MB per sequenza", text: "Si fermano a 128 token: non crescono con il contesto.", layers: "B", color: hue.teal400 },
   ],
 
   pipeline: [

@@ -5,6 +5,7 @@
  */
 import { chinchillaOptimal } from "./sim.js";
 import { Cells, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const BUDGETS = [1e20, 1e21, 1e22, 1e23, 1e24];
 const BASE_Y = -5.2;
@@ -34,8 +35,8 @@ export function buildScaling(group) {
     text(group, `10^${Math.log10(C)} FLOP`, colX(k), BASE_Y - 1, { size: 0.42, color: PALETTE.muted });
     tops.push(new Plate({ w: 5.8, h: 2.6, size: 0.52, align: "center" }).place(group, colX(k), 7.6));
   });
-  text(group, "■ parametri N", -11.4, -7.9, { size: 0.45, color: "#fb923c" });
-  text(group, "■ token D", -5.4, -7.9, { size: 0.45, color: "#f472b6" });
+  text(group, "■ parametri N", -11.4, -7.9, { size: 0.45, color: hue.orange400 });
+  text(group, "■ token D", -5.4, -7.9, { size: 0.45, color: hue.pink400 });
   text(group, "altezza in scala log: ogni tacca = ×10", 6.2, -7.9, { size: 0.4, color: PALETTE.muted });
   const note = new Plate({ w: 34, h: 3.4, size: 0.55, align: "center" }).place(group, 0, -10.5);
 
@@ -49,13 +50,13 @@ export function buildScaling(group) {
         bars.place(k * 2, colX(k) - 1.05, BASE_Y + hN / 2, 0, 1, hN, 1);
         bars.place(k * 2 + 1, colX(k) + 1.05, BASE_Y + hD / 2, 0, 1, hD, 1);
         const on = focus === k;
-        bars.color(k * 2, on ? "#fdba74" : "#c2410c");
-        bars.color(k * 2 + 1, on ? "#f9a8d4" : "#be185d");
+        bars.color(k * 2, on ? hue.orange300 : hue.orange700);
+        bars.color(k * 2 + 1, on ? hue.pink300 : hue.pink700);
         if (focus === api.focus) return;
         tops[k].set([
-          { text: `N ≈ ${human(N)}`, color: "#fdba74", bold: on },
-          { text: `D ≈ ${human(D)}`, color: "#f9a8d4", bold: on },
-          { text: `L ≈ ${loss.toFixed(2).replace(".", ",")}`, color: on ? "#fef3c7" : PALETTE.muted },
+          { text: `N ≈ ${human(N)}`, color: hue.orange300, bold: on },
+          { text: `D ≈ ${human(D)}`, color: hue.pink300, bold: on },
+          { text: `L ≈ ${loss.toFixed(2).replace(".", ",")}`, color: on ? hue.amber100 : PALETTE.muted },
         ]);
       });
       api.focus = focus;

@@ -4,6 +4,7 @@
  * (lampeggio rosso). Celle in un solo InstancedMesh.
  */
 import { Cells, PALETTE, Plate, TokenStrip, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const KV_TOKENS = ["Il", "gatto", "dorme", "sul", "divano", "e", "sogna", "un", "topo", "di", "for", "maggio"];
 const T = KV_TOKENS.length;
@@ -14,8 +15,8 @@ const vY = (l) => -1.2 - l * 1.0;
 
 export function buildKv(group) {
   const header = new TokenStrip({ w: 33, h: 1.9, font: 0.74, gap: 0.14, align: "center" }).place(group, 0, 7.6);
-  text(group, "K", -14.6, kY(1.5), { size: 0.9, color: "#22d3ee" });
-  text(group, "V", -14.6, vY(1.5), { size: 0.9, color: "#f472b6" });
+  text(group, "K", -14.6, kY(1.5), { size: 0.9, color: hue.cyan400 });
+  text(group, "V", -14.6, vY(1.5), { size: 0.9, color: hue.pink400 });
   text(group, "4 layer", -14.6, kY(1.5) - 1.2, { size: 0.36, color: PALETTE.muted });
   text(group, "4 layer", -14.6, vY(1.5) - 1.2, { size: 0.36, color: PALETTE.muted });
 
@@ -39,7 +40,7 @@ export function buildKv(group) {
       const textKey = n * 2 + (cache ? 1 : 0);
       const textChanged = textKey !== api.textKey;
       api.textKey = textKey;
-      if (textChanged) header.set(KV_TOKENS.map((tok, t) => ({ text: tok, fill: t < n ? (t === n - 1 ? "#155e75" : "#1e293b") : "#0f172a", stroke: t < n ? (t === n - 1 ? "#67e8f9" : "#475569") : "#1e293b", color: t < n ? "#f1f5f9" : "#334155" })));
+      if (textChanged) header.set(KV_TOKENS.map((tok, t) => ({ text: tok, fill: t < n ? (t === n - 1 ? hue.cyan800 : hue.neutral800) : hue.neutral900, stroke: t < n ? (t === n - 1 ? hue.cyan300 : hue.neutral600) : hue.neutral800, color: t < n ? hue.neutral100 : hue.neutral700 })));
       for (let t = 0; t < T; t++)
         for (let l = 0; l < LAYERS; l++)
           for (let v = 0; v < 2; v++) {
@@ -50,18 +51,18 @@ export function buildKv(group) {
               continue;
             }
             cells.place(i, colX(t), isV ? vY(l) : kY(l), 0);
-            const base = isV ? "#9d174d" : "#155e75";
+            const base = isV ? hue.pink800 : hue.cyan800;
             const fresh = t === n - 1;
             const recomputed = !cache && !fresh;
-            if (fresh) cells.mix(i, base, isV ? "#f9a8d4" : "#a5f3fc", flash);
-            else if (recomputed) cells.mix(i, base, "#ef4444", flash);
+            if (fresh) cells.mix(i, base, isV ? hue.pink300 : hue.cyan200, flash);
+            else if (recomputed) cells.mix(i, base, hue.red500, flash);
             else cells.color(i, base);
           }
       if (!textChanged) return;
       const without = (n * (n + 1)) / 2;
       counter.set([
         { text: `${n} token · colonne K/V calcolate in tutto (per layer):`, color: PALETTE.muted },
-        { text: `con la cache ${n}   ·   senza cache ${without}`, bold: true, color: cache ? "#a5f3fc" : "#fca5a5" },
+        { text: `con la cache ${n}   ·   senza cache ${without}`, bold: true, color: cache ? hue.cyan200 : hue.red300 },
         { text: cache ? "Con la cache si calcola solo la colonna nuova; le altre si rileggono dalla memoria." : "Senza cache: a ogni passo si rifà tutto il prefisso (in rosso).", color: PALETTE.muted },
       ]);
     },

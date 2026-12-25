@@ -21,9 +21,10 @@ import { setBaseOpacity } from "../lod.js";
 import { KIND_COLORS } from "./archLevels.js";
 import { createViewInfo, deepBox, formula, legend, sources, topChartsSection } from "./panel.js";
 import { componentOf, componentTotals, countParams, partsSummary, shapeText } from "./paramGroups.js";
+import { hue } from "../../../core/theme.js";
 
 const DIM = 0.12; // opacità relativa di ciò che non è un peso
-const AMBER = 0xf59e0b;
+const AMBER = hue.amber500;
 /** Intero con il punto delle migliaia dentro KaTeX (il punto va protetto con {.}). */
 const texInt = (n) => fmt(n).replace(/\./g, "{.}");
 const pct = (n, total) => `${((n / total) * 100).toLocaleString("it-IT", { maximumFractionDigits: n / total < 0.01 ? 2 : 1 })}%`;
@@ -89,7 +90,7 @@ export function installWeightsView(tab) {
       if (!object || !entry) continue;
       const box = meshBounds(object).applyMatrix4(inv);
       const { title, sub } = componentLabel(id, entry, total);
-      const tag = label(title, { sub, size: id.endsWith(".ln1") || id.endsWith(".ln2") || id === "ln_f" ? 0.14 : 0.2, color: "#fbbf24", subColor: "#fde68a" });
+      const tag = label(title, { sub, size: id.endsWith(".ln1") || id.endsWith(".ln2") || id === "ln_f" ? 0.14 : 0.2, color: hue.amber400, subColor: hue.amber200 });
       tag.position.set((box.min.x + box.max.x) / 2, box.min.y - 0.55, 0.8);
       detail.add(tag);
     }
@@ -107,7 +108,7 @@ export function installWeightsView(tab) {
         detail.add(plane);
         trils.push(plane);
         if (h === cfg.n_head - 1) {
-          const tag = label(`tril (${cfg.block_size}, ${cfg.block_size}): buffer, NON appreso`, { sub: "0 parametri · 1 = può guardare, tratteggio = futuro", size: 0.13, color: "#cbd5e1" });
+          const tag = label(`tril (${cfg.block_size}, ${cfg.block_size}): buffer, NON appreso`, { sub: "0 parametri · 1 = può guardare, tratteggio = futuro", size: 0.13, color: hue.neutral300 });
           tag.position.set(plane.position.x, plane.position.y - 1.0, 0.9);
           detail.add(tag);
         }
@@ -125,7 +126,7 @@ export function installWeightsView(tab) {
     for (const [stationId, r] of rects) {
       const n = countOf(stationId);
       const h = Math.max(0.12, (n / max) * r.h);
-      const gauge = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.2, h), new THREE.MeshBasicMaterial({ color: n ? AMBER : 0x64748b, transparent: true, opacity: n ? 0.28 : 0.5, depthWrite: false }));
+      const gauge = new THREE.Mesh(new THREE.PlaneGeometry(r.w - 0.2, h), new THREE.MeshBasicMaterial({ color: n ? AMBER : hue.neutral500, transparent: true, opacity: n ? 0.28 : 0.5, depthWrite: false }));
       gauge.position.set(r.x, r.y - r.h / 2 + h / 2, 0.45);
       blocks.add(gauge);
     }
@@ -139,16 +140,16 @@ export function installWeightsView(tab) {
     const span = m.yTop - m.yBottom;
     let y = m.yBottom;
     const segments = [
-      ["Input (embedding)", m.counts.input, 0xf59e0b],
-      [`${cfg.n_layer} blocchi transformer`, m.counts.blocks, 0x38bdf8],
-      ["Output (ln_f + lm_head)", m.counts.output, 0xf472b6],
+      ["Input (embedding)", m.counts.input, hue.amber500],
+      [`${cfg.n_layer} blocchi transformer`, m.counts.blocks, hue.sky400],
+      ["Output (ln_f + lm_head)", m.counts.output, hue.pink400],
     ];
     for (const [name, n, color] of segments) {
       const h = (n / total) * span;
       const seg = new THREE.Mesh(new THREE.BoxGeometry(3, Math.max(h, 0.5), 0.4), new THREE.MeshBasicMaterial({ color }));
       seg.position.set(x, y + h / 2, 0);
       macro.add(seg);
-      const tag = label(`${name}: ${fmt(n)} (${pct(n, total)})`, { size: 2.6, color: "#e2e8f0" });
+      const tag = label(`${name}: ${fmt(n)} (${pct(n, total)})`, { size: 2.6, color: hue.neutral200 });
       tag.center.set(0, 0.5);
       // le due fette sottili (input, output) hanno l'etichetta spostata fuori dalla barra
       const ty = h < 6 ? (y < m.yBottom + 1 ? y - 2 : y + h + 2) : y + h / 2;
@@ -156,7 +157,7 @@ export function installWeightsView(tab) {
       macro.add(tag);
       y += h;
     }
-    const head = label(`Dove sono i ${fmt(total)} parametri`, { size: 3, color: "#fbbf24" });
+    const head = label(`Dove sono i ${fmt(total)} parametri`, { size: 3, color: hue.amber400 });
     head.center.set(0, 0.5);
     head.position.set(x - 1.5, m.yTop + 5, 0.5);
     macro.add(head);
@@ -206,7 +207,7 @@ export function installWeightsView(tab) {
           const r = remember(o.material);
           if (r) {
             r.color = o.material.color.getHex();
-            o.material.color.setHex(AMBER);
+            o.material.color.set(AMBER);
           }
         }
         return;
@@ -230,7 +231,7 @@ export function installWeightsView(tab) {
   function restoreDim() {
     for (const { material, base, color } of saved) {
       setBaseOpacity(material, base);
-      if (color !== undefined) material.color.setHex(color);
+      if (color !== undefined) material.color.set(color);
     }
     saved.length = 0;
     flow.packet.children.forEach((c) => c.isLight && c.userData.savedIntensity !== undefined && (c.intensity = c.userData.savedIntensity));
@@ -393,8 +394,8 @@ export function installWeightsView(tab) {
       el("h3", {}, "Dove stanno i parametri"),
       el("p", {}, `I ${fmt(total)} numeri che il modello ha imparato sono tutti in queste matrici e barre colorate: una cella per numero. Il resto della scena (token, somme, pattern di attention) non contiene niente di appreso: sono dati che cambiano a ogni prompt, per questo ora è opaco.`),
       legend([
-        { color: "#f59e0b", label: "bordo ambra: tensore appreso (parametro)" },
-        { color: "#94a3b8", dashed: true, label: "grigio tratteggiato: maschera tril, buffer NON appreso" },
+        { color: hue.amber500, label: "bordo ambra: tensore appreso (parametro)" },
+        { color: hue.neutral400, dashed: true, label: "grigio tratteggiato: maschera tril, buffer NON appreso" },
         { color: "rgba(148,163,184,0.25)", label: "opaco: dati e attivazioni (non sono pesi)" },
       ]),
       el("p", { className: "hint" }, "Passa col mouse su una matrice per leggerne nome e forma; clicca per vederne i valori."),

@@ -31,6 +31,7 @@ import { NEURON_LINKS, installNeuronsView } from "./views/neurons.js";
 import { BIRTH_VIEW_ID, installNumbersView } from "./views/numbers.js";
 import { installWeightsView } from "./views/weights.js";
 import { modelSummaryTable, weightsTable } from "./weightsTables.js";
+import { hue } from "../../core/theme.js";
 
 /** Schermi stretti (telefono): sidebar a cassetto, codice in basso, due file di comandi in alto (core.css). */
 const narrowScreen = () => window.matchMedia("(max-width: 900px)").matches;
@@ -111,7 +112,7 @@ export async function createTab(root, app) {
   const spec = await loadModelSpec();
 
   // --- scena di base
-  const grid = new THREE.GridHelper(220, 110, 0x1e293b, 0x111827);
+  const grid = new THREE.GridHelper(220, 110, hue.neutral800, hue.gray900);
   grid.position.y = -48;
   host.scene.add(grid);
   const arch = buildArchitecture(spec);

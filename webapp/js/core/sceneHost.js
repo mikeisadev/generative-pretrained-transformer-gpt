@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { prefersReducedMotion } from "./dom.js";
 import { frameDamping } from "./navMath.js";
+import { hue } from "./theme.js";
 
 /** Smorzamento delle OrbitControls a 60 fps (poi adattato al frame rate reale, vedi frameDamping). */
 const DAMPING_60FPS = 0.08;
@@ -47,7 +48,7 @@ export class SceneHost {
    * @param {number} [options.fov]
    * @param {boolean} [options.antialias] predefinito: sì con una GPU, no con il rendering software
    */
-  constructor(container, { background = 0x0d1117, coveredRight = () => 0, fov = 45, antialias = !isSoftwareRenderer() } = {}) {
+  constructor(container, { background = hue.night950, coveredRight = () => 0, fov = 45, antialias = !isSoftwareRenderer() } = {}) {
     this.container = container;
     this.coveredRight = coveredRight;
     this.updaters = new Set();

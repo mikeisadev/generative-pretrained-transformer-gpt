@@ -24,12 +24,13 @@ import { buildArrows, buildFrames, disposeFrames } from "./frames.js";
 import { LabelAtlas, disposeLabelMesh, labelMesh } from "./labels.js";
 import { CELL, Z_STEP, coveredBy, fmtInt, fmtPct, hitTest, macroItems, moduleItems, subtractRects } from "./layout.js";
 import { LAB_ROLES } from "./roles.js";
+import { hue } from "../../../core/theme.js";
 
 /** Budget della scena: oltre, le matrici più grandi diventano riquadri (i numeri restano nel pannello Tensore). */
 export const SCENE_LIMITS = Object.freeze({ maxCells: 8_000_000, maxCellsPerMatrix: 4_000_000, maxVeilCells: 1_048_576 });
 
-const ACCENT = "#38bdf8";
-const BACKGROUND = "#0d1117"; // lo sfondo della scena (SceneHost)
+const ACCENT = hue.sky400;
+const BACKGROUND = hue.night950; // lo sfondo della scena (SceneHost)
 const PX = { title: 30, code: 22, sub: 19, param: 20, big: 64, bigSub: 40 };
 const colorOf = (role) => (LAB_ROLES[role] ?? LAB_ROLES.other).color;
 const FRONT = new THREE.Vector3(0, 0.02, 1).normalize();
@@ -120,15 +121,15 @@ export class LabScene {
       if ((b.kind === "module" || b.kind === "virtual") && b.header) {
         const h = b.header;
         const color = lighten(colorOf(b.role));
-        const tagSeg = h.tag ? { text: h.tag, font: "code", px: Math.round(PX.title * 0.68), color: "#94a3b8" } : null;
+        const tagSeg = h.tag ? { text: h.tag, font: "code", px: Math.round(PX.title * 0.68), color: hue.neutral400 } : null;
         const lines = b.kind === "virtual"
-          ? [[{ text: h.title, font: "title", px: PX.title, color }], [{ text: h.code, font: "code", px: PX.code, color: "#cbd5e1", gap: PX.code }, tagSeg], [{ text: h.sub, font: "sub", px: PX.sub, color: "#94a3b8" }]]
-          : [[{ text: h.title, font: "title", px: PX.title, color, gap: PX.title * 0.6 }, tagSeg], h.code ? [{ text: h.code, font: "code", px: PX.code, color: "#e2e8f0" }] : [], [{ text: h.sub, font: "sub", px: PX.sub, color: "#94a3b8" }]];
+          ? [[{ text: h.title, font: "title", px: PX.title, color }], [{ text: h.code, font: "code", px: PX.code, color: hue.neutral300, gap: PX.code }, tagSeg], [{ text: h.sub, font: "sub", px: PX.sub, color: hue.neutral400 }]]
+          : [[{ text: h.title, font: "title", px: PX.title, color, gap: PX.title * 0.6 }, tagSeg], h.code ? [{ text: h.code, font: "code", px: PX.code, color: hue.neutral200 }] : [], [{ text: h.sub, font: "sub", px: PX.sub, color: hue.neutral400 }]];
         const key = atlas.add({ key: `h|${lines.flat().filter(Boolean).map((s) => s.text).join("|")}`, lines: lines.map((l) => l.filter(Boolean)).filter((l) => l.length) });
         // scala: il titolo alto h.titleH nel mondo; se il testo vero è più largo del previsto si stringe
         items.push({ key, x: b.headerBox.x0, y: b.headerBox.y1, scale: h.titleH / (PX.title * 1.28), maxW: b.headerBox.w, z: b.z + 0.004 });
       } else if ((b.kind === "param" || b.kind === "buffer") && b.label) {
-        const color = b.kind === "buffer" ? "#94a3b8" : "#cbd5e1";
+        const color = b.kind === "buffer" ? hue.neutral400 : hue.neutral300;
         const key = atlas.add({ key: `p|${b.label}`, lines: [[{ text: b.label, font: "code", px: PX.param, color }]] });
         items.push({ key, x: b.labelBox.x0, y: b.labelBox.y1, scale: b.labelBox.h / (PX.param * 1.28), maxW: Math.max(b.labelBox.w, b.matrix.w) * 1.4, z: b.z + 0.004 });
       }
@@ -202,7 +203,7 @@ export class LabScene {
 
   _placeholder(b) {
     const geometry = new THREE.PlaneGeometry(b.matrix.w, b.matrix.h);
-    const material = new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.9 });
+    const material = new THREE.MeshBasicMaterial({ color: hue.neutral800, transparent: true, opacity: 0.9 });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(b.matrix.cx, b.matrix.cy, b.z);
     mesh.userData.labPath = b.path;
@@ -213,7 +214,7 @@ export class LabScene {
 
   _buildModules(layout) {
     const mods = moduleItems(layout);
-    const rects = mods.map((n) => ({ x0: n.x0, x1: n.x1, y0: n.y0, y1: n.y1, z: n.z + 0.01, color: mix("#0b1220", colorOf(n.role), 0.18), alpha: 0.96, edge: 0 }));
+    const rects = mods.map((n) => ({ x0: n.x0, x1: n.x1, y0: n.y0, y1: n.y1, z: n.z + 0.01, color: mix(hue.night900, colorOf(n.role), 0.18), alpha: 0.96, edge: 0 }));
     const borders = mods.map((n) => ({ x0: n.x0, x1: n.x1, y0: n.y0, y1: n.y1, z: n.z + 0.012, color: colorOf(n.role), alpha: 0, edge: 0.95 }));
     const fills = buildFrames(rects, { opaque: true });
     fills.userData.lines.visible = false;
@@ -229,7 +230,7 @@ export class LabScene {
       const key = atlas.add({
         key: `m|${n.title}|${type}|${sub}`,
         align: "center",
-        lines: [[{ text: n.title, font: "big", px: PX.big, color: lighten(colorOf(n.role)) }], [{ text: type, font: "sub", px: PX.bigSub, color: "#e2e8f0" }], [{ text: sub, font: "sub", px: PX.bigSub, color: "#94a3b8" }]],
+        lines: [[{ text: n.title, font: "big", px: PX.big, color: lighten(colorOf(n.role)) }], [{ text: type, font: "sub", px: PX.bigSub, color: hue.neutral200 }], [{ text: sub, font: "sub", px: PX.bigSub, color: hue.neutral400 }]],
       });
       const titleH = Math.min(n.h * 0.22, 2.6);
       return { key, x: n.cx, y: n.cy, anchor: "center", scale: titleH / (PX.big * 1.28), maxW: n.w * 0.92, z: n.z + 0.03 };
@@ -243,7 +244,7 @@ export class LabScene {
   _buildMacro(layout) {
     const items = macroItems(layout);
     this.macro = items;
-    const rects = items.map((it) => ({ x0: it.x0, x1: it.x1, y0: it.y0, y1: it.y1, z: it.z + 0.02, color: mix("#0b1220", colorOf(it.role), it.role === "block" ? 0.05 : 0.22), alpha: 0.97, edge: 0 }));
+    const rects = items.map((it) => ({ x0: it.x0, x1: it.x1, y0: it.y0, y1: it.y1, z: it.z + 0.02, color: mix(hue.night900, colorOf(it.role), it.role === "block" ? 0.05 : 0.22), alpha: 0.97, edge: 0 }));
     const borders = items.map((it) => ({ x0: it.x0, x1: it.x1, y0: it.y0, y1: it.y1, z: it.z + 0.022, color: colorOf(it.role), alpha: 0, edge: 1 }));
     const fills = buildFrames(rects, { opaque: true });
     fills.userData.lines.visible = false;
@@ -269,7 +270,7 @@ export class LabScene {
       const small = w < 14;
       const title = small ? it.title.split(" · ")[0] : it.title;
       const sub = small ? fmtInt(it.params) : `${fmtInt(it.params)} parametri · ${fmtPct(it.share)}`;
-      const key = atlas.add({ key: `M|${title}|${sub}`, align: "center", lines: [[{ text: title, font: "big", px: PX.big, color: lighten(colorOf(it.role)) }], [{ text: sub, font: "sub", px: PX.bigSub, color: "#e2e8f0" }]] });
+      const key = atlas.add({ key: `M|${title}|${sub}`, align: "center", lines: [[{ text: title, font: "big", px: PX.big, color: lighten(colorOf(it.role)) }], [{ text: sub, font: "sub", px: PX.bigSub, color: hue.neutral200 }]] });
       // titolo alto 2,4 unità (era 1,7: ~7 px sullo schermo nella Panoramica, "Embedding" quasi illeggibile);
       // la larghezza resta quella dell'isola più poco, così le etichette vicine (ln_f, lm_head) non si toccano
       if (small) return { key, x: (it.x0 + it.x1) / 2, y: it.y1 + 0.5, anchor: "bottom-center", scale: 2.4 / (PX.big * 1.28), maxW: w + 1.2, z: it.z + 0.05 };
@@ -278,7 +279,7 @@ export class LabScene {
     });
     const title = this.run?.name ? `${layout.root.title} · ${this.run.name}` : layout.root.title;
     const head = `${fmtInt(layout.total)} parametri in ${fmtInt(layout.params.length)} tensori`;
-    const titleKey = atlas.add({ key: `T|${title}|${head}`, align: "center", lines: [[{ text: title, font: "big", px: PX.big, color: "#e0f2fe" }], [{ text: head, font: "sub", px: PX.bigSub, color: "#94a3b8" }]] });
+    const titleKey = atlas.add({ key: `T|${title}|${head}`, align: "center", lines: [[{ text: title, font: "big", px: PX.big, color: hue.sky100 }], [{ text: head, font: "sub", px: PX.bigSub, color: hue.neutral400 }]] });
     quads.push({ key: titleKey, x: r.cx, y: r.y1 + 0.6, anchor: "top-center", scale: Math.min(3.2, (r.x1 - r.x0) * 0.02) / (PX.big * 1.28), maxW: r.x1 - r.x0, z: 0.05 });
     // il riquadro del titolo sta sopra il modello: anche lui conta per l'inquadratura della Panoramica
     const labels = labelMesh(quads, atlas.build());

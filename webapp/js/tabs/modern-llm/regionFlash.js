@@ -4,6 +4,7 @@
  * viene mai scritta nella HBM); a destra la maschera a finestra scorrevole (Mistral 7B).
  */
 import { card, Cells, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 export const FLASH_N = 16;
 export const FLASH_TILE = 4;
@@ -20,8 +21,8 @@ const DEFAULT_NOTE = [
 ];
 
 export function buildFlash(group) {
-  text(group, "FlashAttention: a blocchi", LEFT_X, 8.9, { size: 0.5, color: "#5eead4" });
-  text(group, "Finestra scorrevole", RIGHT_X, 8.9, { size: 0.5, color: "#5eead4" });
+  text(group, "FlashAttention: a blocchi", LEFT_X, 8.9, { size: 0.5, color: hue.teal300 });
+  text(group, "Finestra scorrevole", RIGHT_X, 8.9, { size: 0.5, color: hue.teal300 });
   const left = new Cells(FLASH_N * FLASH_N, { w: CELL * 0.92, h: CELL * 0.92, d: 0.15 });
   const right = new Cells(FLASH_N * FLASH_N, { w: CELL * 0.92, h: CELL * 0.92, d: 0.15 });
   for (let i = 0; i < FLASH_N; i++)
@@ -31,7 +32,7 @@ export function buildFlash(group) {
     }
   group.add(left.mesh, right.mesh);
   text(group, "query ↓   key →", LEFT_X, -2.9, { size: 0.36, color: PALETTE.muted });
-  const sram = card(group, { x: -12.6, y: -5.6, w: 7.6, h: 1.8, title: "SRAM: veloce, piccola", color: "#5eead4", size: 0.36 });
+  const sram = card(group, { x: -12.6, y: -5.6, w: 7.6, h: 1.8, title: "SRAM: veloce, piccola", color: hue.teal300, size: 0.36 });
   const hbm = card(group, { x: -4.2, y: -5.6, w: 7.6, h: 1.8, title: "HBM: grande, lenta", color: PALETTE.muted, size: 0.36 });
   const windowNote = new Plate({ w: 16, h: 2, size: 0.55, align: "center" }).place(group, RIGHT_X, -4.6);
   const note = new Plate({ w: 34, h: 3.4, size: 0.57, align: "center" }).place(group, 0, -9.7);
@@ -44,14 +45,14 @@ export function buildFlash(group) {
         for (let j = 0; j < FLASH_N; j++) {
           const c = i * FLASH_N + j;
           if (j > i) {
-            left.color(c, "#111827");
+            left.color(c, hue.gray900);
             continue;
           }
           const b = Math.floor(i / FLASH_TILE) * per + Math.floor(j / FLASH_TILE);
-          if (k < 0) left.color(c, "#134e4a");
-          else if (b < k) left.color(c, "#0f766e");
-          else if (b === k) left.mix(c, "#0f766e", "#99f6e4", glowT);
-          else left.color(c, "#1f2937");
+          if (k < 0) left.color(c, hue.teal900);
+          else if (b < k) left.color(c, hue.teal700);
+          else if (b === k) left.mix(c, hue.teal700, hue.teal200, glowT);
+          else left.color(c, hue.gray800);
         }
       sram.set(k >= 0 ? glowT : 0);
       hbm.set(0);
@@ -62,7 +63,7 @@ export function buildFlash(group) {
         for (let j = 0; j < FLASH_N; j++) {
           const c = i * FLASH_N + j;
           const visible = j <= i && i - j < W;
-          right.color(c, visible ? (i === row ? "#99f6e4" : "#0f766e") : j <= i ? "#3f1d1d" : "#111827");
+          right.color(c, visible ? (i === row ? hue.teal200 : hue.teal700) : j <= i ? "#3f1d1d" : hue.gray900);
         }
       if (W === api.lastW) return;
       api.lastW = W;

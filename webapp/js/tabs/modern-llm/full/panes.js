@@ -14,6 +14,7 @@ import { enumerateCheckpoint } from "./tensors.js";
 import { addOnTotal, anchorsOf, formatCount, formatGB, formatShare, layerList, paramTotals } from "./model.js";
 import { DTYPE_COLORS } from "./sceneMacro.js";
 import { MODELS } from "./models/index.js";
+import { hue } from "../../../core/theme.js";
 
 const STATUS_TEXT = { present: "qui", absent: "qui vivrebbe, ma questo modello non lo usa", study: "non è un pezzo del modello" };
 
@@ -81,7 +82,7 @@ export function renderViews({ onLevel, onSection, onLayer, onToggleExpand, onMec
             return el(
               "li",
               { className: `mllm-mech ${m.status}` },
-              el("span", { className: "mllm-mech-num", style: { background: m.status === "absent" ? "#334155" : r.color } }, String(i + 1)),
+              el("span", { className: "mllm-mech-num", style: { background: m.status === "absent" ? hue.neutral700 : r.color } }, String(i + 1)),
               el("div", {}, el("strong", {}, r.title), el("small", {}, `${STATUS_TEXT[m.status]}: ${m.text}`)),
               el("span", { className: "mllm-mech-actions" }, el("button", { type: "button", onclick: () => onMechanism(r.id) }, "Mostra"), el("button", { type: "button", onclick: () => onOverview(r.id) }, "Vista d'insieme")),
             );
@@ -174,7 +175,7 @@ export function renderWeights() {
           el("span", { className: "mllm-bar-value" }, `${formatCount(c.params)} · ${formatShare(c.share, c.share < 0.001 ? 3 : 1)}`),
         ),
       );
-      const precision = (model.precision ?? []).map((p) => el("li", {}, el("span", { className: "mllm-dot", style: { background: DTYPE_COLORS[p.dtype] ?? "#94a3b8" } }), el("strong", {}, p.dtype), ` ${p.what}: ${formatGB(p.gb)}`));
+      const precision = (model.precision ?? []).map((p) => el("li", {}, el("span", { className: "mllm-dot", style: { background: DTYPE_COLORS[p.dtype] ?? hue.neutral400 } }), el("strong", {}, p.dtype), ` ${p.what}: ${formatGB(p.gb)}`));
       const doubt = (id) => model.unverified.find((u) => u.id === id);
       const checkpointLine = el(
         "p",
@@ -211,7 +212,7 @@ export function renderWeights() {
             "details",
             { className: "mllm-tensors" },
             el("summary", {}, g.label),
-            el("ul", {}, ...g.tensors.map(([name, shape, dtype]) => el("li", {}, el("code", {}, name), shape ? ` ${shape}` : "", dtype ? el("span", { className: "mllm-dtype", style: { color: DTYPE_COLORS[dtype.split(" ")[0]] ?? "#94a3b8" } }, ` ${dtype}`) : null))),
+            el("ul", {}, ...g.tensors.map(([name, shape, dtype]) => el("li", {}, el("code", {}, name), shape ? ` ${shape}` : "", dtype ? el("span", { className: "mllm-dtype", style: { color: DTYPE_COLORS[dtype.split(" ")[0]] ?? hue.neutral400 } }, ` ${dtype}`) : null))),
             g.note ? el("p", { className: "hint" }, g.note) : null,
           ),
         ),

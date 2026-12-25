@@ -20,8 +20,9 @@ import { residualArc } from "../architecture.js";
 import { KIND_COLORS } from "./archLevels.js";
 import { disposeTree, fitBlock } from "./lodBlocks.js";
 import { ROLE } from "./neuronModel.js";
+import { hue } from "../../../core/theme.js";
 
-export const HEAD_COLORS = ["#c084fc", "#34d399", "#f472b6", "#facc15"];
+export const HEAD_COLORS = [hue.purple400, hue.emerald400, hue.pink400, hue.yellow400];
 const POS = [251, 146, 60].map((v) => v / 255); // arancione: positivo (come le heatmap dei pesi)
 const NEG = [59, 130, 246].map((v) => v / 255); // blu: negativo
 const BASE = [0.3, 0.34, 0.42]; // neurone a zero: grigio visibile sullo sfondo scuro
@@ -248,7 +249,7 @@ export class NeuronScene {
       ["Q", "K", "V"].forEach((name, part) => {
         const a = positions[3 * (col.offset + part * C) + 1];
         const b = positions[3 * (col.offset + part * C + C - 1) + 1];
-        const tag = label(name, { size: 0.36, color: "#7dd3fc" });
+        const tag = label(name, { size: 0.36, color: hue.sky300 });
         tag.position.set(col.x - 0.55, (a + b) / 2, 0.1);
         this.detail.add(tag);
       });
@@ -256,7 +257,7 @@ export class NeuronScene {
     // Titoli delle righe
     for (const row of rows) {
       const first = columns.find((c) => c.row === row.index);
-      const tag = label(row.title, { size: 0.7, color: "#7dd3fc" });
+      const tag = label(row.title, { size: 0.7, color: hue.sky300 });
       tag.center.set(1, 0.5);
       tag.position.set(first.x - 1.4, row.y, 0);
       this.detail.add(tag);
@@ -276,7 +277,7 @@ export class NeuronScene {
     }
     const idGeo = new THREE.BufferGeometry();
     idGeo.setAttribute("position", new THREE.Float32BufferAttribute(seg, 3));
-    this.detail.add(new THREE.LineSegments(idGeo, new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45, depthWrite: false })));
+    this.detail.add(new THREE.LineSegments(idGeo, new THREE.LineBasicMaterial({ color: hue.neutral500, transparent: true, opacity: 0.45, depthWrite: false })));
 
     // Connessioni residue: archi sopra le colonne del blocco (peso fisso 1).
     for (let l = 0; l < this.spec.config.n_layer; l++) {
@@ -286,7 +287,7 @@ export class NeuronScene {
       const arcs = new THREE.Group();
       arcs.position.set(0, x.y + x.yTop + 1.1, 0.1);
       arcs.add(residualArc(x.x, r1.x, 1.6, { radius: 0.05, opacity: 0.8, z: 0 }), residualArc(r1.x, r2.x, 1.6, { radius: 0.05, opacity: 0.8, z: 0 }));
-      const tag = label("connessione residua: copia uno a uno, peso fisso 1", { size: 0.24, color: "#7dd3fc" });
+      const tag = label("connessione residua: copia uno a uno, peso fisso 1", { size: 0.24, color: hue.sky300 });
       tag.position.set((x.x + r2.x) / 2, 2.0, 0);
       arcs.add(tag);
       this.detail.add(arcs);
@@ -319,7 +320,7 @@ export class NeuronScene {
     }
     for (const row of rows) {
       const first = columns.find((c) => c.row === row.index);
-      const tag = label(row.title, { size: 1.1, color: "#7dd3fc" });
+      const tag = label(row.title, { size: 1.1, color: hue.sky300 });
       tag.center.set(1, 0.5);
       tag.position.set(first.x - 2, row.y, 0);
       this.blocks.add(tag);
@@ -361,7 +362,7 @@ export class NeuronScene {
         width: Math.max(12, x1 - x0),
         height: 14,
         maxScale: 6.5,
-        color: row.index === 0 ? KIND_COLORS.embedding : row.index > L ? KIND_COLORS.output : "#7dd3fc",
+        color: row.index === 0 ? KIND_COLORS.embedding : row.index > L ? KIND_COLORS.output : hue.sky300,
       });
       block.position.set((x0 + x1) / 2, row.y, 0);
       this.macro.add(block);
@@ -370,7 +371,7 @@ export class NeuronScene {
     for (let i = 1; i < blocksOut.length; i++) {
       const a = blocksOut[i - 1].position.y + 7;
       const b = blocksOut[i].position.y - 7;
-      this.macro.add(makeArrow(new THREE.Vector3(0, a + 0.1, 0.3), new THREE.Vector3(0, b - 0.1, 0.3), { color: 0x67e8f9, radius: 0.3, headLength: 1.3 }));
+      this.macro.add(makeArrow(new THREE.Vector3(0, a + 0.1, 0.3), new THREE.Vector3(0, b - 0.1, 0.3), { color: hue.cyan300, radius: 0.3, headLength: 1.3 }));
     }
   }
 
@@ -429,9 +430,9 @@ export class NeuronScene {
         ctx.fillStyle = src === t ? "rgba(56,189,248,0.25)" : "rgba(30,41,59,0.85)";
         ctx.fillRect(0, y + 1, canvas.width, 22);
         const ch = vocab[trace.ids[src]];
-        ctx.fillStyle = "#e2e8f0";
+        ctx.fillStyle = hue.neutral200;
         ctx.fillText(ch === " " ? "␣" : ch === "\n" ? "↵" : ch, 8, y + 12);
-        ctx.fillStyle = "#64748b";
+        ctx.fillStyle = hue.neutral500;
         ctx.fillText(String(src).padStart(2, " "), 30, y + 12);
         for (let h = 0; h < H; h++) {
           const w = trace.blocks[l].heads[h].att[t * T + src];

@@ -7,6 +7,7 @@ import { FLASH_N, FLASH_TILE } from "./regionFlash.js";
 import { SPEC_ROUNDS } from "./regionSpec.js";
 import { tokenText } from "./sim.js";
 import { phase } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 const shown = (s) => s.replace(/ /g, "␣");
 
@@ -147,7 +148,7 @@ function flashAction(tab) {
         enter() {
           r.tile(-1);
           r.window(FLASH_N);
-          r.note([{ text: "Matrice intera: T² numeri scritti e riletti dalla HBM.", bold: true }, { text: "Qui T = 16; con 128K token (131.072) sarebbero circa 17 miliardi di punteggi per head e per layer.", color: "#94a3b8" }]);
+          r.note([{ text: "Matrice intera: T² numeri scritti e riletti dalla HBM.", bold: true }, { text: "Qui T = 16; con 128K token (131.072) sarebbero circa 17 miliardi di punteggi per head e per layer.", color: hue.neutral400 }]);
         },
       },
       {
@@ -157,7 +158,7 @@ function flashAction(tab) {
         enter() {
           r.window(FLASH_N);
           r.tile(blocks[0], 0);
-          r.note([{ text: "Un blocco alla volta: la matrice intera non esiste mai in memoria.", bold: true }, { text: "Il risultato è identico all'attention normale (esatta, non approssimata).", color: "#94a3b8" }]);
+          r.note([{ text: "Un blocco alla volta: la matrice intera non esiste mai in memoria.", bold: true }, { text: "Il risultato è identico all'attention normale (esatta, non approssimata).", color: hue.neutral400 }]);
         },
         update(p) {
           const f = Math.min(blocks.length - 1e-6, p * blocks.length);
@@ -192,7 +193,7 @@ function flashAction(tab) {
         duration: 5,
         enter() {
           r.window(4);
-          r.note([{ text: "Contesti lunghi = attention efficiente + KV cache piccola + RoPE adattato.", bold: true }, { text: "Llama 3.1 e DeepSeek-V3: 128K token (model card e README ufficiali).", color: "#94a3b8" }]);
+          r.note([{ text: "Contesti lunghi = attention efficiente + KV cache piccola + RoPE adattato.", bold: true }, { text: "Llama 3.1 e DeepSeek-V3: 128K token (model card e README ufficiali).", color: hue.neutral400 }]);
         },
       },
     ],

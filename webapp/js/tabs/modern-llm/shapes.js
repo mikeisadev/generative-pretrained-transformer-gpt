@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { makeArrow, makeBlock } from "../../core/diagram.js";
 import { label } from "../../core/visuals.js";
 import { PALETTE } from "./palette.js";
+import { hue } from "../../core/theme.js";
 
 export { PALETTE }; // chi costruisce la scena li prende da qui insieme ai mattoni
 
@@ -22,7 +23,7 @@ const tmpObject = new THREE.Object3D();
 const tmpColor = new THREE.Color();
 
 /** Scatola con materiale proprio. `glow` (0..1) usa l'emissive per "accendere" un componente. */
-export function box({ w = 1, h = 1, d = 0.4, color = "#1e293b", emissive = "#000000", opacity = 1 } = {}) {
+export function box({ w = 1, h = 1, d = 0.4, color = hue.neutral800, emissive = "#000000", opacity = 1 } = {}) {
   const material = new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: 0, roughness: 0.55, transparent: opacity < 1, opacity });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
   mesh.userData.size = { w, h, d };
@@ -48,7 +49,7 @@ export function text(parent, value, x, y, { size = 0.6, color = PALETTE.text, su
  * "Card": scatola piatta con titolo (e sottotitolo) sopra. Restituisce { mesh, label, set(k) }
  * dove set(k) la accende con il colore della card.
  */
-export function card(parent, { x = 0, y = 0, w = 6, h = 2, title = "", sub = null, color = PALETTE.modern, size = 0.5, fill = "#111827" }) {
+export function card(parent, { x = 0, y = 0, w = 6, h = 2, title = "", sub = null, color = PALETTE.modern, size = 0.5, fill = hue.gray900 }) {
   const mesh = box({ w, h, d: 0.35, color: fill, emissive: color });
   mesh.position.set(x, y, 0);
   parent.add(mesh);
@@ -57,7 +58,7 @@ export function card(parent, { x = 0, y = 0, w = 6, h = 2, title = "", sub = nul
   // testo disegnato sulla faccia della card: dimensione in unità di scena, quindi proporzionato alla card
   const font = Math.min(size * 1.7, (h * 0.8) / (sub ? 2.3 : 1.35));
   const tag = title ? new Plate({ w: w - 0.2, h: h - 0.1, size: font, align: "center" }).place(parent, x, y, 0.2) : null;
-  tag?.set(sub ? [{ text: title, bold: true, color: "#f8fafc" }, { text: sub, color: "#cbd5e1", scale: 0.68 }] : [{ text: title, bold: true, color: "#f8fafc" }]);
+  tag?.set(sub ? [{ text: title, bold: true, color: hue.neutral50 }, { text: sub, color: hue.neutral300, scale: 0.68 }] : [{ text: title, bold: true, color: hue.neutral50 }]);
   return {
     mesh,
     label: tag?.mesh ?? null,
@@ -69,7 +70,7 @@ export function card(parent, { x = 0, y = 0, w = 6, h = 2, title = "", sub = nul
 }
 
 /** Freccia lungo una polilinea [[x,y], …] con la punta solo sull'ultimo tratto. */
-export function arrow(parent, points, { color = 0x67e8f9, radius = 0.06, head = 0.45, z = 0.1 } = {}) {
+export function arrow(parent, points, { color = hue.cyan300, radius = 0.06, head = 0.45, z = 0.1 } = {}) {
   const group = new THREE.Group();
   for (let i = 1; i < points.length; i++) {
     const [x1, y1] = points[i - 1];
@@ -91,7 +92,7 @@ export function bigBlock(parent, spec, { x, y, w, h, S }) {
 }
 
 /** Cornice rettangolare sottile (contorno di una regione). */
-export function frame(parent, w, h, color = "#334155") {
+export function frame(parent, w, h, color = hue.neutral700) {
   const shape = new THREE.Shape();
   const r = 0.8;
   shape.moveTo(-w / 2 + r, -h / 2);
@@ -106,7 +107,7 @@ export function frame(parent, w, h, color = "#334155") {
   const points = shape.getPoints(6).map((p) => new THREE.Vector3(p.x, p.y, -0.3));
   const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color }));
   line.userData.noBounds = true;
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: "#0b1220", transparent: true, opacity: 0.55, depthWrite: false }));
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: hue.night900, transparent: true, opacity: 0.55, depthWrite: false }));
   back.position.z = -0.35;
   back.userData.isFrame = true;
   line.userData.back = back; // per "accendere" la regione su cui si trova lo studente (regionCompass.js)
@@ -200,7 +201,7 @@ export class Plate {
  * hide(i) la nasconde con scala zero (niente ricostruzioni di geometria).
  */
 export class Cells {
-  constructor(count, { w = 1, h = 1, d = 0.3, color = "#334155", emissive = "#000000", emissiveIntensity = 0 } = {}) {
+  constructor(count, { w = 1, h = 1, d = 0.3, color = hue.neutral700, emissive = "#000000", emissiveIntensity = 0 } = {}) {
     this.mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: "#ffffff", emissive, emissiveIntensity, roughness: 0.5 }), count);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.count = count;
@@ -296,7 +297,7 @@ export class Links {
 }
 
 /** Sfera "pacchetto" che si muove lungo i percorsi (dati, messaggi, token). */
-export function packet(color = "#fde047", radius = 0.35) {
+export function packet(color = hue.yellow300, radius = 0.35) {
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 20, 14), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.8 }));
   mesh.userData.noBounds = true;
   return mesh;
@@ -373,12 +374,12 @@ export class TokenStrip {
       for (const { t, w } of row) {
         ctx.beginPath();
         ctx.roundRect(x, y, w, boxH, fontPx * 0.25);
-        ctx.fillStyle = t.fill ?? "#1e293b";
+        ctx.fillStyle = t.fill ?? hue.neutral800;
         ctx.fill();
         ctx.lineWidth = t.strokeWidth ?? 2;
-        ctx.strokeStyle = t.stroke ?? "#475569";
+        ctx.strokeStyle = t.stroke ?? hue.neutral600;
         ctx.stroke();
-        ctx.fillStyle = t.color ?? "#f1f5f9";
+        ctx.fillStyle = t.color ?? hue.neutral100;
         ctx.fillText(t.text, x + w / 2, y + boxH / 2 + 1);
         x += w + gapPx;
       }

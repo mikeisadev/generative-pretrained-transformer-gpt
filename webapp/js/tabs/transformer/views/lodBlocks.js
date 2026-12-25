@@ -13,6 +13,7 @@
  */
 import * as THREE from "three";
 import { makeBlock } from "../../../core/diagram.js";
+import { hue } from "../../../core/theme.js";
 
 // Costanti di core/diagram.js (makeBlock): se cambiano là, vanno aggiornate qui.
 const PX_PER_UNIT = 96;
@@ -91,7 +92,7 @@ export function fitBlock({ width, height, maxScale = 3, depth = 0.2, bodyOpacity
 }
 
 /** Contorno rettangolare (per evidenziare il blocco attivo): una sola LineSegments riusabile. */
-export function makeOutline(color = 0x67e8f9) {
+export function makeOutline(color = hue.cyan300) {
   const geometry = new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1));
   const outline = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 1 }));
   outline.visible = false;

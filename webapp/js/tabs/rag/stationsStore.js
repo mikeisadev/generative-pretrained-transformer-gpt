@@ -7,6 +7,7 @@ import { fmt } from "../../core/dom.js";
 import { tokenize } from "../../shared/rag/index.js";
 import { Board, CHUNK_RGB, MONO, panel, paragraph, pill, richText, roundRect } from "./board.js";
 import { VectorGrid, arcLerp, bigBlock, ease, makeStation, phase } from "./scene3d.js";
+import { hue } from "../../core/theme.js";
 
 /** Carta di un chunk: anteprima del testo e conteggio dei token. */
 function drawChunkCard(ctx, W, H, record, k) {
@@ -23,9 +24,9 @@ function drawChunkCard(ctx, W, H, record, k) {
   ctx.textBaseline = "top";
   ctx.fillText(`pag. ${m.page_number} · chunk ${m.chunk_index} · ${record.tokens} token`, 20, 14, W - 40);
   ctx.font = `600 30px ${MONO}`;
-  ctx.fillStyle = m.flagged ? "#fdba74" : "#94a3b8";
+  ctx.fillStyle = m.flagged ? hue.orange300 : hue.neutral400;
   ctx.fillText(`${record.entry.text.length} caratteri${m.flagged ? " · SEGNALATO in pulizia" : ""}`, 20, 68, W - 40);
-  richText(ctx, record.entry.text, { x: 20, y: 112, w: W - 40, h: H - 126 }, { cols: 40, color: "#cbd5e1", lineGap: 1.25 });
+  richText(ctx, record.entry.text, { x: 20, y: 112, w: W - 40, h: H - 126 }, { cols: 40, color: hue.neutral300, lineGap: 1.25 });
 }
 
 // ------------------------------------------------------------------ 4 · Chunking
@@ -59,7 +60,7 @@ export function buildChunk(kb) {
       const box = panel(ctx, W, H, {
         title: `Pagina ${page.metadata.page_number} · ${totalTokens} token`,
         subtitle: `finestre di ${chunkSize} token · taglio all'ultimo . ? ! o a capo oltre ${config.splitterPreset.options.minChunkSizeChars} caratteri`,
-        border: "#475569",
+        border: hue.neutral600,
       });
       const ranges = [];
       const markers = [];
@@ -110,7 +111,7 @@ export function buildEmbed(kb) {
   const { featured, inserts, embedder } = kb;
   const records = featured.chunks.map((c) => inserts.find((r) => r.entry.id === c.id));
   const card = new Board({ width: 12.2, height: 5.6, ppu: 56 });
-  const model = bigBlock({ title: "EmbeddingModel", subtitle: "text-embedding-3-small", text: "Qui simulato nel browser: niente rete neurale.", color: "#c084fc" }, { w: 12, h: 6.4, S: 2.2 });
+  const model = bigBlock({ title: "EmbeddingModel", subtitle: "text-embedding-3-small", text: "Qui simulato nel browser: niente rete neurale.", color: hue.purple400 }, { w: 12, h: 6.4, S: 2.2 });
   model.position.set(-8, 1, 0);
   const grid = new VectorGrid({ dims: embedder.dimensions, size: 12.5 });
   grid.group.position.set(7.4, 3, 0);
@@ -119,7 +120,7 @@ export function buildEmbed(kb) {
   const arrow = new Board({ width: 3, height: 1.6, ppu: 60 });
   arrow.mesh.position.set(-1.1, 1, 0.2);
   arrow.redraw("a", (ctx, W, H) => {
-    ctx.fillStyle = "#c084fc";
+    ctx.fillStyle = hue.purple400;
     ctx.font = `700 ${H * 0.8}px Inter, sans-serif`;
     ctx.textBaseline = "middle";
     ctx.fillText("→", W * 0.2, H / 2);
@@ -131,11 +132,11 @@ export function buildEmbed(kb) {
 
   function drawNumbers(record, k) {
     numbers.redraw(`N${k}`, (ctx, W, H) => {
-      const box = panel(ctx, W, H, { title: `Il vettore: ${embedder.dimensions} numeri (griglia 16 × 16)`, border: "#c084fc", accent: "#d8b4fe" });
+      const box = panel(ctx, W, H, { title: `Il vettore: ${embedder.dimensions} numeri (griglia 16 × 16)`, border: hue.purple400, accent: hue.purple300 });
       const v = record.vector;
       const shown = [...v.slice(0, 8)].map((x) => x.toFixed(3)).join(", ");
-      paragraph(ctx, `[${shown}, …]`, box.x, box.y, box.w, { px: 30, color: "#f5d0fe", font: MONO, maxLines: 1 });
-      paragraph(ctx, "Simulazione didattica, lunghezza 1. Il vero text-embedding-3-small dà 1536 numeri: per questo la L17 imposta dimensions=1536.", box.x, box.y + 46, box.w, { px: 28, color: "#cbd5e1", maxLines: 2 });
+      paragraph(ctx, `[${shown}, …]`, box.x, box.y, box.w, { px: 30, color: hue.fuchsia200, font: MONO, maxLines: 1 });
+      paragraph(ctx, "Simulazione didattica, lunghezza 1. Il vero text-embedding-3-small dà 1536 numeri: per questo la L17 imposta dimensions=1536.", box.x, box.y + 46, box.w, { px: 28, color: hue.neutral300, maxLines: 2 });
     });
   }
 
@@ -173,7 +174,7 @@ export function buildTable(kb) {
       const box = panel(ctx, W, H, {
         title: `vector_store · ${fmt(n)} ${n === 1 ? "riga" : "righe"}`,
         subtitle: "INSERT INTO vector_store (id, content, metadata, embedding) VALUES (?, ?, ?::jsonb, ?) …",
-        border: "#38bdf8",
+        border: hue.sky400,
       });
       const cols = [
         { name: "id", w: 0.2 },
@@ -183,10 +184,10 @@ export function buildTable(kb) {
       ];
       const rowH = 70;
       let y = box.y + 6;
-      ctx.fillStyle = "#1e293b";
+      ctx.fillStyle = hue.neutral800;
       ctx.fillRect(box.x, y, box.w, rowH);
       ctx.font = `700 32px Inter, sans-serif`;
-      ctx.fillStyle = "#7dd3fc";
+      ctx.fillStyle = hue.sky300;
       ctx.textBaseline = "middle";
       let x = box.x + 10;
       for (const c of cols) {
@@ -195,8 +196,8 @@ export function buildTable(kb) {
       }
       y += rowH;
       if (n === 0) {
-        paragraph(ctx, "Tabella vuota. Spring AI la crea all'avvio (initialize-schema=true) insieme all'indice HNSW:", box.x + 10, y + 30, box.w - 20, { px: 36, color: "#94a3b8" });
-        paragraph(ctx, "CREATE INDEX ON vector_store USING HNSW (embedding vector_cosine_ops)", box.x + 10, y + 150, box.w - 20, { px: 32, color: "#bae6fd", font: MONO });
+        paragraph(ctx, "Tabella vuota. Spring AI la crea all'avvio (initialize-schema=true) insieme all'indice HNSW:", box.x + 10, y + 30, box.w - 20, { px: 36, color: hue.neutral400 });
+        paragraph(ctx, "CREATE INDEX ON vector_store USING HNSW (embedding vector_cosine_ops)", box.x + 10, y + 150, box.w - 20, { px: 32, color: hue.sky200, font: MONO });
       }
       const first = Math.max(0, n - VISIBLE_ROWS);
       ctx.font = `400 28px ${MONO}`;
@@ -212,7 +213,7 @@ export function buildTable(kb) {
           `{"original_filename":"${m.original_filename}","page_number":${m.page_number}${m.flagged ? ',"flagged":true' : ""}}`,
           `[${r.vector[0].toFixed(2)}, ${r.vector[1].toFixed(2)}, …]`,
         ];
-        ctx.fillStyle = newest ? "#f0f9ff" : m.flagged ? "#fdba74" : "#cbd5e1";
+        ctx.fillStyle = newest ? hue.sky50 : m.flagged ? hue.orange300 : hue.neutral300;
         x = box.x + 10;
         cells.forEach((cell, j) => {
           ctx.fillText(clip(ctx, cell, cols[j].w * box.w - 18), x, y + rowH / 2);
@@ -221,11 +222,11 @@ export function buildTable(kb) {
         y += rowH;
       }
       if (first > 0) {
-        ctx.fillStyle = "#64748b";
+        ctx.fillStyle = hue.neutral500;
         ctx.fillText(`… e altre ${first} righe più vecchie`, box.x + 10, y + 30);
       }
       ctx.textBaseline = "top";
-      if (n > 0) pill(ctx, `SELECT COUNT(*) FROM vector_store; → ${n}`, box.x, H - box.pad - 54, { px: 32, bg: "#38bdf8" });
+      if (n > 0) pill(ctx, `SELECT COUNT(*) FROM vector_store; → ${n}`, box.x, H - box.pad - 54, { px: 32, bg: hue.sky400 });
     });
   }
   set(0);

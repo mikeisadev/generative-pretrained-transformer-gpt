@@ -6,6 +6,7 @@
  */
 import * as THREE from "three";
 import { arrow, bigBlock, Plate } from "../shapes.js";
+import { hue } from "../../../core/theme.js";
 
 export { arrow, bigBlock };
 
@@ -46,7 +47,7 @@ export function wrapText(text, width, size) {
 }
 
 /** Rettangolo di contorno (LineLoop) nel piano z; `dashed` per ciò che è riusato o assente. */
-export function outline(parent, { x, y, w, h }, { color = "#334155", z = 0, dashed = false, opacity = 1 } = {}) {
+export function outline(parent, { x, y, w, h }, { color = hue.neutral700, z = 0, dashed = false, opacity = 1 } = {}) {
   const pts = [new THREE.Vector3(x - w / 2, y - h / 2, z), new THREE.Vector3(x + w / 2, y - h / 2, z), new THREE.Vector3(x + w / 2, y + h / 2, z), new THREE.Vector3(x - w / 2, y + h / 2, z)];
   const geometry = new THREE.BufferGeometry().setFromPoints(pts);
   const material = dashed
@@ -60,7 +61,7 @@ export function outline(parent, { x, y, w, h }, { color = "#334155", z = 0, dash
 }
 
 /** Pannello pieno (sfondo di un riquadro), dietro al testo: non entra nei confini della camera. */
-export function backPlane(parent, { x, y, w, h }, { color = "#0b1220", opacity = 0.7, z = -0.4 } = {}) {
+export function backPlane(parent, { x, y, w, h }, { color = hue.night900, opacity = 0.7, z = -0.4 } = {}) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
   mesh.position.set(x, y, z);
   mesh.userData.isFrame = true;
@@ -69,7 +70,7 @@ export function backPlane(parent, { x, y, w, h }, { color = "#0b1220", opacity =
 }
 
 /** Tanti segmenti di un colore in un solo LineSegments: [[x1, y1, x2, y2], …] alla quota z. */
-export function segments(parent, list, { color = "#475569", z = 0, opacity = 1 } = {}) {
+export function segments(parent, list, { color = hue.neutral600, z = 0, opacity = 1 } = {}) {
   const positions = new Float32Array(list.length * 6);
   list.forEach(([x1, y1, x2, y2], i) => positions.set([x1, y1, z, x2, y2, z], i * 6));
   const geometry = new THREE.BufferGeometry();
@@ -81,12 +82,12 @@ export function segments(parent, list, { color = "#475569", z = 0, opacity = 1 }
 }
 
 /** Parentesi orizzontale sopra un gruppo di blocchi: linea con due stanghette verso il basso. */
-export function bracket(parent, x0, x1, y, { color = "#94a3b8", tick = 2.2, z = 0.2 } = {}) {
+export function bracket(parent, x0, x1, y, { color = hue.neutral400, tick = 2.2, z = 0.2 } = {}) {
   return segments(parent, [[x0, y, x1, y], [x0, y, x0, y - tick], [x1, y, x1, y - tick]], { color, z });
 }
 
 /** Scatola piatta colorata (barre, celle singole) con materiale proprio. */
-export function flatBox(parent, { x, y, w, h, d = 0.3 }, { color = "#1e293b", emissive = "#000000", intensity = 0, opacity = 1 } = {}) {
+export function flatBox(parent, { x, y, w, h, d = 0.3 }, { color = hue.neutral800, emissive = "#000000", intensity = 0, opacity = 1 } = {}) {
   const mesh = new THREE.Mesh(
     new THREE.BoxGeometry(w, h, d),
     new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: intensity, roughness: 0.6, transparent: opacity < 1, opacity }),
@@ -113,20 +114,20 @@ export function markerSprite(number, label, color, status = "present", height = 
   const cx = r + 6;
   const cy = canvas.height / 2;
   const absent = status === "absent";
-  const tint = absent ? "#64748b" : status === "study" ? "#c084fc" : color;
+  const tint = absent ? hue.neutral500 : status === "study" ? hue.purple400 : color;
   // pillola di fondo: il nome resta leggibile anche sopra un blocco colorato
   ctx.fillStyle = "rgba(11, 18, 32, 0.9)";
   ctx.beginPath();
   ctx.roundRect(2, 4, canvas.width - 4, canvas.height - 8, (canvas.height - 8) / 2);
   ctx.fill();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = absent ? "#475569" : tint;
+  ctx.strokeStyle = absent ? hue.neutral600 : tint;
   if (absent) ctx.setLineDash([8, 6]);
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath();
   ctx.arc(cx, cy, r - 4, 0, Math.PI * 2);
-  ctx.fillStyle = absent ? "#1e293b" : tint;
+  ctx.fillStyle = absent ? hue.neutral800 : tint;
   ctx.fill();
   if (status === "study") {
     ctx.fillStyle = "#1e1b2e";
@@ -134,14 +135,14 @@ export function markerSprite(number, label, color, status = "present", height = 
     ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = absent ? "#cbd5e1" : status === "study" ? "#f5f3ff" : "#0b1220";
+  ctx.fillStyle = absent ? hue.neutral300 : status === "study" ? hue.violet50 : hue.night900;
   ctx.font = `800 ${font * 0.7}px Inter, system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(String(number), cx, cy + 2);
   ctx.textAlign = "left";
   ctx.font = `600 ${font * 0.62}px Inter, system-ui, sans-serif`;
-  ctx.fillStyle = absent ? "#94a3b8" : "#f1f5f9";
+  ctx.fillStyle = absent ? hue.neutral400 : hue.neutral100;
   ctx.fillText(label, 2 * r + 14, cy + 2);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

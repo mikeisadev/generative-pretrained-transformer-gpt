@@ -25,6 +25,7 @@ import { ARC_KIND } from "./links.js";
 import { occluderOpacity } from "./occlusion.js";
 import { ScreenIndex } from "./pickIndex.js";
 import { createSharedUniforms } from "./shaders.js";
+import { hue } from "../theme.js";
 
 /** Soglie del LOD in pixel di distanza tra neuroni vicini sullo schermo. */
 export const LOD_PX = Object.freeze({ pointsFrom: 2.4, pointsFull: 4.6, slabsFrom: 3.2, slabsUntil: 6.4 });
@@ -80,8 +81,8 @@ export class NetworkScene {
     this.sliceLinks = links.sliceSegments.count ? this.buildSliceLinks() : null;
     const struct = structure(model, this.uniforms);
     this.axes = axesGizmo(model);
-    this.selection = outline(12, "#e0f2fe", 0.9);
-    this.sliceMarker = outline(4 * net.sections.length, "#67e8f9", 0.7); // un taglio per sezione
+    this.selection = outline(12, hue.sky100, 0.9);
+    this.sliceMarker = outline(4 * net.sections.length, hue.cyan300, 0.7); // un taglio per sezione
     this.root.add(this.slabs.mesh, this.neurons, this.links, this.arcs, this.axes.group, this.selection, this.sliceMarker);
     if (this.crossArcs) this.root.add(this.crossArcs);
     if (this.sliceLinks) this.root.add(this.sliceLinks);
@@ -252,15 +253,15 @@ export class NetworkScene {
         continue;
       }
       const z = this.sliceZ(t);
-      const left = labels.add({ text: names[t], position: [this.sliceRun.x0 - 0.7, 0, z], anchor: [1, 0.5], world: 0.27, px: [12.5, 16], priority: 3, ref: { kind: "slice", index: t }, color: "#a5f3fc" });
-      const right = labels.add({ text: names[t], position: [this.sliceRun.x1 + 0.7, 0, z], anchor: [0, 0.5], world: 0.27, px: [12.5, 16], priority: 3, ref: { kind: "slice", index: t }, color: "#a5f3fc" });
+      const left = labels.add({ text: names[t], position: [this.sliceRun.x0 - 0.7, 0, z], anchor: [1, 0.5], world: 0.27, px: [12.5, 16], priority: 3, ref: { kind: "slice", index: t }, color: hue.cyan200 });
+      const right = labels.add({ text: names[t], position: [this.sliceRun.x1 + 0.7, 0, z], anchor: [0, 0.5], world: 0.27, px: [12.5, 16], priority: 3, ref: { kind: "slice", index: t }, color: hue.cyan200 });
       this.sliceLabels[t] = [left, right];
     }
     // assi: etichette corte (il testo intero è nella legenda della scheda)
     const tips = this.axes.tips;
-    labels.add({ text: "x · flusso", position: tips.x.toArray(), anchor: [0, 0.5], world: 0.26, px: [12.5, 16], priority: 1, color: "#e2e8f0" });
-    labels.add({ text: `y · ${shortAxis(net.axes.y)}`, position: tips.y.toArray(), anchor: [0, 0], world: 0.26, px: [12.5, 16], priority: 1, color: "#cbd5e1" });
-    if (net.slices.count > 1) labels.add({ text: `z · ${shortAxis(net.axes.z)}`, position: tips.z.toArray(), anchor: [0, 1], world: 0.26, px: [12.5, 16], priority: 1, color: "#a5f3fc" });
+    labels.add({ text: "x · flusso", position: tips.x.toArray(), anchor: [0, 0.5], world: 0.26, px: [12.5, 16], priority: 1, color: hue.neutral200 });
+    labels.add({ text: `y · ${shortAxis(net.axes.y)}`, position: tips.y.toArray(), anchor: [0, 0], world: 0.26, px: [12.5, 16], priority: 1, color: hue.neutral300 });
+    if (net.slices.count > 1) labels.add({ text: `z · ${shortAxis(net.axes.z)}`, position: tips.z.toArray(), anchor: [0, 1], world: 0.26, px: [12.5, 16], priority: 1, color: hue.cyan200 });
     labels.build();
     return labels;
   }

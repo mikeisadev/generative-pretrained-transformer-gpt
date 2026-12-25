@@ -5,6 +5,7 @@
  */
 import { fillTemplate } from "../../core/dom.js";
 import { arrow, box, card, ease, PALETTE, Plate, text } from "./shapes.js";
+import { hue } from "../../core/theme.js";
 
 /**
  * Ogni riga: il pezzo del nostro GPT e quello moderno. `same` = non cambia.
@@ -41,7 +42,7 @@ export function buildCompare(group, vars) {
     const y = rowY(i);
     ours.push(card(group, { x: X_OURS, y, w: CARD_W, h: CARD_H, title: row.ours[0], sub: row.ours[1], color: PALETTE.ours, size: 0.46 }));
     modern.push(card(group, { x: X_MODERN, y, w: CARD_W, h: CARD_H, title: row.modern[0], sub: row.modern[1], color: row.same ? PALETTE.muted : PALETTE.modern, size: 0.46 }));
-    if (!row.same) arrow(group, [[-0.95, y], [0.95, y]], { color: 0x38bdf8, radius: 0.07, head: 0.5 });
+    if (!row.same) arrow(group, [[-0.95, y], [0.95, y]], { color: hue.sky400, radius: 0.07, head: 0.5 });
     else text(group, "=", 0, y, { size: 0.7, color: PALETTE.muted });
   });
 
@@ -49,7 +50,7 @@ export function buildCompare(group, vars) {
   note.set("Stessa ossatura (norm → attention → residuo → norm → MLP → residuo): cambiano i pezzi.");
 
   // "Fantasma": copia del componente vecchio che vola verso il nuovo durante l'azione
-  const ghost = box({ w: CARD_W, h: CARD_H, d: 0.36, color: "#f59e0b", emissive: "#f59e0b", opacity: 0.55 });
+  const ghost = box({ w: CARD_W, h: CARD_H, d: 0.36, color: hue.amber500, emissive: hue.amber500, opacity: 0.55 });
   ghost.visible = false;
   ghost.userData.noBounds = true;
   group.add(ghost);
@@ -77,8 +78,8 @@ export function buildCompare(group, vars) {
       ghost.visible = i >= 0 && t > 0 && t < 1;
       const k = ease(t);
       ghost.position.set(X_OURS + (X_MODERN - X_OURS) * k, rowY(i), 0.4 + Math.sin(Math.PI * k) * 2.5);
-      ghost.material.color.set(k < 0.5 ? "#f59e0b" : "#38bdf8");
-      ghost.material.emissive.set(k < 0.5 ? "#f59e0b" : "#38bdf8");
+      ghost.material.color.set(k < 0.5 ? hue.amber500 : hue.sky400);
+      ghost.material.emissive.set(k < 0.5 ? hue.amber500 : hue.sky400);
       ghost.material.emissiveIntensity = 0.6;
     },
     reset() {

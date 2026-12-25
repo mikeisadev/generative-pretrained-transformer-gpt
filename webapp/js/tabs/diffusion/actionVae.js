@@ -4,6 +4,7 @@
 import { avgPool } from "./imagery.js";
 import { ensureLab, focusLab, latentGrid } from "./lab.js";
 import { RGBTexture } from "./textures.js";
+import { hue } from "../../core/theme.js";
 
 export function vaeAction(tab) {
   const { lab, vae, reference } = tab;
@@ -36,8 +37,8 @@ export function vaeAction(tab) {
         const tex = lab.own(new RGBTexture(vae.size / d.f, { nearest: d.f > 1 }).set(avgPool(reference, vae.size, d.f)));
         return lab.panel(`s${i}`, { texture: tex.texture, x: d.x, y: 0, w: d.w, title: d.title, titleHeight: 0.8 });
       });
-      lab.text("title", "VAE decoder: la risoluzione sale, i canali scendono", -4.5, 12.5, { height: 1.3, color: "#7dd3fc" });
-      lab.text("note", "Simulazione didattica: le feature vere hanno centinaia di canali;\nqui vediamo solo l'immagine a quella risoluzione.", -4.5, -8.6, { height: 0.75, color: "#94a3b8" });
+      lab.text("title", "VAE decoder: la risoluzione sale, i canali scendono", -4.5, 12.5, { height: 1.3, color: hue.sky300 });
+      lab.text("note", "Simulazione didattica: le feature vere hanno centinaia di canali;\nqui vediamo solo l'immagine a quella risoluzione.", -4.5, -8.6, { height: 0.75, color: hue.neutral400 });
       lab.show();
       reveal(-1);
       ctx.data.view = "lab";

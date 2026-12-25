@@ -38,6 +38,7 @@ import { LODController } from "../../core/lod.js";
 import { buildArchitectureLevels } from "./views/archLevels.js";
 import { makeOutline } from "./views/lodBlocks.js";
 import { topChartsSection } from "./views/panel.js";
+import { hue } from "../../core/theme.js";
 
 /** Soglie dell'architettura (pila alta ~75 unità; la vista d'insieme sta a ~110-125 unità). */
 export const ARCH_DISTANCES = { detail: 42, blocks: 150 };
@@ -64,7 +65,7 @@ export function setBaseOpacity(material, opacity) {
 class FlowHighlight {
   constructor(parent, rects) {
     this.rects = rects;
-    this.color = new THREE.Color(0x67e8f9);
+    this.color = new THREE.Color(hue.cyan300);
     this.outline = makeOutline(this.color.getHex());
     this.outline.renderOrder = 5;
     parent.add(this.outline);
