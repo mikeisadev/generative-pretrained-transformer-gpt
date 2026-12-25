@@ -142,6 +142,9 @@ export const quadro = {
 ```
 `key` è la proprietà dello stato che cambia.
 
+**Suono.** Un quadro può restituire anche `clips: [{ id: "originale", label: "Il brano originale" }, …]` e `sound(id) → Promise<{ samples: Float32Array, sampleRate }>`; un adattatore (§6) può offrire le stesse due cose per le scene di oggi.
+Il margine (o Esplora) disegna i pulsanti con nome e durata; `js/core/sound.js` suona, uno per tutta l'app: mai da solo, un suono per volta, si ferma cambiando battuta. Per la testina che scorre: `ctx.sound.position(id)`, in secondi, `null` se non sta suonando.
+
 **Regole.** (1) `set` dichiara tutto lo stato, mai la differenza. (2) Con `animate: false` nessuna animazione resta in corso. (3) Le animazioni passano da `motion`, così `finish()` le completa.
 (4) Una cosa sola illuminata: il centro dell'attenzione è un'ancora. (5) Nessuna scritta sotto i 13 px alla vista predefinita: i nomi vanno nelle etichette. (6) Unità di scena: l'oggetto principale sta in
 circa 10 unità. (7) Oltre 20.000 pezzi uguali si disegna nello shader. (8) `create` finisce in meno di 300 ms sul thread principale, oppure cede il passo.
@@ -188,6 +191,7 @@ const stop = {
     truth: "vero", source: "webapp/data/weights.json",
     figure: { value: "3.072", unit: "pesi in una head" },
     widget: "temperature",                            // un comando del quadro aperto, mostrato nel margine
+    listen: ["originale"],                            // suoni da offrire in questa battuta (§4, Suono)
     alt: "Tre matrici una dietro l'altra; dalla tessera «r» partono tre fili.",       // obbligatorio
   }, … ],
   analogy: { say: "In biblioteca la query è la tua domanda…", holds: "…", breaks: "…", at: 2 },      // at: battuta in cui compare (predefinita l'ultima)
